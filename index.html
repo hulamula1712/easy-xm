@@ -4,303 +4,416 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Easy XM | Student Portal</title>
-
+<title>Easy XM</title>
 <style>
-:root {
-  --primary: #7162d9;
-  --light: #eeeaff;
-  --bg: #f7f6fc;
-  --text: #29243f;
+:root{
+ --purple:#7561d8;
+ --deep:#4f3da8;
+ --lav:#f1edff;
+ --bg:#f8f7fc;
+ --ink:#29243e;
+ --muted:#77718c;
+ --white:#fff;
 }
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: var(--bg);
-  color: var(--text);
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--ink);
+ font:15px Arial,sans-serif;
 }
-header {
-  background: var(--primary);
-  color: white;
-  padding: 17px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+button,input,select,textarea{font:inherit}
+button{
+ border:0;
+ cursor:pointer;
+ border-radius:12px;
+ padding:11px 14px;
+ background:var(--lav);
+ color:var(--deep);
+ font-weight:600;
 }
-header h1 { margin: 0; font-size: 23px; }
-.container {
-  display: flex;
-  min-height: 90vh;
+button.primary{
+ background:var(--purple);
+ color:white;
 }
-.sidebar {
-  width: 220px;
-  background: white;
-  padding: 15px;
-  border-right: 1px solid #eee;
+input,select,textarea{
+ width:100%;
+ padding:12px;
+ border:1px solid #e3dff0;
+ border-radius:11px;
+ margin:7px 0;
+ background:white;
+ color:var(--ink);
 }
-.sidebar button {
-  display: block;
-  width: 100%;
-  margin: 6px 0;
-  text-align: left;
+textarea{min-height:100px}
+.hidden{display:none!important}
+.wrap{max-width:1050px;margin:auto;padding:18px}
+.card{
+ background:white;
+ border:1px solid #eeeaf7;
+ border-radius:18px;
+ padding:17px;
+ margin:12px 0;
+ box-shadow:0 5px 18px #3020600a;
 }
-main {
-  flex: 1;
-  padding: 20px;
-  min-width: 0;
+h1,h2,h3,p{margin-top:0}
+h2{font-size:21px}
+.muted{color:var(--muted);font-size:13px}
+#loginScreen{
+ min-height:100vh;
+ display:grid;
+ place-items:center;
+ padding:20px;
+ background:linear-gradient(145deg,#f4f0ff,#fff);
 }
-button, select, input, textarea {
-  font: inherit;
-  padding: 11px;
-  border-radius: 9px;
-  border: 1px solid #ddd;
+.login-card{
+ width:min(420px,100%);
+ background:white;
+ border-radius:24px;
+ padding:28px;
+ box-shadow:0 15px 50px #46358b18;
 }
-button {
-  cursor: pointer;
-  background: var(--light);
-  color: var(--primary);
-  border: 0;
+.wordmark{
+ font-size:25px;
+ font-weight:800;
+ letter-spacing:-1px;
+ color:var(--deep);
 }
-button:hover { opacity: .85; }
-.primary {
-  background: var(--primary);
-  color: white;
+.wordmark span{color:var(--purple)}
+#app{display:none}
+.topbar{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ margin-bottom:22px;
 }
-.card {
-  background: white;
-  padding: 18px;
-  border-radius: 14px;
-  margin-bottom: 15px;
-  box-shadow: 0 3px 12px #30206010;
+.top-actions{display:flex;align-items:center;gap:12px}
+.icon-btn{
+ width:42px;height:42px;
+ border-radius:50%;
+ display:grid;place-items:center;
+ background:white;font-size:19px;
+ position:relative;
 }
-.page { display: none; }
-.page.active { display: block; }
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(160px,1fr));
-  gap: 12px;
+.dot{
+ position:absolute;right:7px;top:6px;
+ width:8px;height:8px;
+ background:#ed6b86;border-radius:50%;
 }
-input, select, textarea {
-  width: 100%;
-  margin: 7px 0;
+.avatar{
+ width:42px;height:42px;
+ border-radius:50%;
+ background:#e8e1ff;
+ color:var(--deep);
+ font-weight:700;
+ display:grid;place-items:center;
+ cursor:pointer;border:2px solid white;
 }
-textarea { min-height: 100px; }
-.option {
-  display: block;
-  width: 100%;
-  text-align: left;
-  margin: 8px 0;
-  background: white;
-  border: 2px solid #ddd;
+.welcome{color:var(--muted);margin-bottom:18px}
+.reward-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:11px;
 }
-.option.selected {
-  background: #7162d9;
-  color: white;
+.reward{
+ padding:16px 10px;
+ text-align:center;
+ border-radius:17px;
+ background:white;
+ border:1px solid #eeeaf7;
 }
-.option.correct {
-  background: #d8f7df;
-  color: #14652a;
+.reward strong{
+ display:block;font-size:25px;
+ color:var(--deep);margin:7px 0;
 }
-.option.wrong {
-  background: #ffe0e0;
-  color: #9c2020;
+.reward small{color:var(--muted)}
+.progress{
+ height:8px;background:#e9e4f7;
+ border-radius:20px;overflow:hidden;
+ margin-top:12px;
 }
-footer {
-  text-align: center;
-  padding: 20px;
-  color: #777;
+.progress>div{
+ height:100%;width:0;
+ background:var(--purple);
+ border-radius:20px;
 }
-@media(max-width:700px) {
-  .container { display: block; }
-  .sidebar {
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(2,1fr);
-  }
-  main { padding: 12px; }
+.quick-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+}
+.quick{
+ display:flex;align-items:center;
+ gap:12px;text-align:left;
+ background:white;
+ border:1px solid #eeeaf7;
+ padding:16px;min-height:76px;
+ color:var(--ink);
+}
+.quick .symbol{
+ width:39px;height:39px;
+ border-radius:12px;
+ background:var(--lav);
+ display:grid;place-items:center;
+ font-size:19px;
+}
+.page{display:none}
+.page.active{display:block}
+.bottom-nav{
+ position:fixed;bottom:0;left:0;right:0;
+ background:#ffffffed;
+ backdrop-filter:blur(12px);
+ border-top:1px solid #eeeaf7;
+ display:flex;justify-content:space-around;
+ padding:9px 5px calc(9px + env(safe-area-inset-bottom));
+ z-index:5;
+}
+.bottom-nav button{
+ background:transparent;padding:7px 12px;
+ color:#89839a;font-size:12px;
+}
+.bottom-nav button.active{
+ color:var(--deep);background:var(--lav);
+}
+main{padding-bottom:90px}
+.row{display:flex;gap:9px;align-items:center}
+.row>*{flex:1}
+.list-item{
+ padding:12px;
+ border-bottom:1px solid #eeeaf7;
+}
+.question{
+ padding:13px;
+ background:#faf9ff;
+ border-radius:12px;
+ margin:9px 0;
+}
+.dark{
+ --bg:#171526;
+ --ink:#f5f2ff;
+ --muted:#b7b0ca;
+}
+.dark .card,.dark .reward,.dark .quick,
+.dark .bottom-nav,.dark .icon-btn{
+ background:#28253b;
+ color:var(--ink);
+ border-color:#39344f;
+}
+.dark input,.dark select,.dark textarea{
+ background:#28253b;
+ color:white;
+ border-color:#49435e;
+}
+@media(max-width:560px){
+ .wrap{padding:14px}
+ .reward-grid{gap:7px}
+ .reward{padding:13px 5px}
+ .reward strong{font-size:21px}
+ .quick{padding:12px 10px;font-size:13px}
+ .quick .symbol{width:34px;height:34px}
 }
 </style>
 </head>
-
 <body>
-<header>
-  <h1>Easy XM</h1>
-  <span>Student Portal</span>
-</header>
 
-<div class="container">
-<aside class="sidebar">
-  <h3>MAIN MENU</h3>
-  <button onclick="showPage('home')">Home</button>
-  <button onclick="showPage('profile')">My Profile</button>
-  <button onclick="showPage('buddy')">Study Buddy</button>
+<!-- PART 2: LOGIN PAGE + APP HEADER -->
 
-  <h3>LEARNING</h3>
-  <button onclick="showPage('books')">Textbooks</button>
-  <button onclick="showPage('quiz')">MCQ Practice</button>
-  <button onclick="showPage('sq')">SQ Practice</button>
-  <button onclick="showPage('cq')">CQ Practice</button>
-  <button onclick="showPage('exam')">Exam Preparation</button>
+<section id="loginScreen">
+  <div class="login-card">
+    <div class="wordmark">Easy <span>XM</span></div>
 
-  <h3>MY ACTIVITY</h3>
-  <button onclick="showPage('results')">Results</button>
-  <button onclick="showPage('notifications')">Notifications</button>
-  <button onclick="showPage('homework')">Homework</button>
-  <button onclick="showPage('achievements')">Achievements</button>
-  <button onclick="showPage('notes')">My Notes</button>
-  <button onclick="showPage('settings')">Settings</button>
-</aside>
+    <p class="muted" style="margin-top:8px">
+      Your learning space. Your progress.
+    </p>
 
+    <h2 style="margin-top:28px">Welcome back</h2>
+    <p class="muted">
+      Log in to continue to your student dashboard.
+    </p>
 
-<!-- PART 2: HOME PAGE, PROFILE AND STUDY BUDDY -->
+    <input id="loginName" placeholder="Student name">
+    <input id="loginPassword" type="password"
+      placeholder="Password">
 
-<section class="page active" id="home">
-  <h2>Your Dashboard</h2>
-  <p>Keep learning and track your progress.</p>
+    <button class="primary" style="width:100%;margin-top:8px"
+      onclick="login()">Log in</button>
+
+    <p id="loginMessage" class="muted"
+      style="margin-top:12px"></p>
+
+    <div class="muted">
+      New here?
+      <button onclick="signup()">Create account</button>
+    </div>
+
+    <p class="muted" style="margin-top:18px">
+      Demo account data is stored on this device.
+      Secure Google/Firebase sign-in is not connected yet.
+    </p>
+  </div>
+</section>
+
+<!-- MAIN APP -->
+
+<div id="app">
+  <div class="wrap">
+
+    <header class="topbar">
+      <div class="wordmark">Easy <span>XM</span></div>
+
+      <div class="top-actions">
+        <button class="icon-btn"
+          aria-label="Notifications"
+          onclick="showPage('notifications')">
+          🔔<i class="dot"></i>
+        </button>
+
+        <button class="avatar" id="avatar"
+          aria-label="Profile"
+          onclick="showPage('profile')">S</button>
+      </div>
+    </header>
+
+    <main>
+
+      <!-- HOMEPAGE STARTS IN PART 3 -->
+
+<!-- PART 3: HOMEPAGE -->
+
+<section id="homePage" class="page active">
+
+  <!-- WELCOME -->
+
+  <div class="welcome-section">
+    <div>
+      <p class="muted">YOUR STUDENT SPACE</p>
+      <h1>Welcome back!</h1>
+      <p class="muted">
+        Ready to learn something new today?
+      </p>
+    </div>
+  </div>
+
+  <!-- POINTS AND AWARDS -->
 
   <div class="stats-grid">
-    <div class="card">
-      <h2 id="quizCount">0</h2>
-      <p>Quizzes Completed</p>
+
+    <div class="stat-card">
+      <span>⭐ Points</span>
+      <h2 id="points">0</h2>
     </div>
-    <div class="card">
-      <h2 id="averageScore">0%</h2>
-      <p>Average Score</p>
+
+    <div class="stat-card">
+      <span>🏅 Medals</span>
+      <h2 id="medals">0</h2>
     </div>
-    <div class="card">
-      <h2 id="booksRead">0</h2>
-      <p>Books Read</p>
+
+    <div class="stat-card">
+      <span>🏆 Big Awards</span>
+      <h2 id="awards">0</h2>
     </div>
-    <div class="card">
-      <h2 id="achievementCount">0</h2>
-      <p>Achievements</p>
-    </div>
+
   </div>
 
-  <h2>Quick Access</h2>
+  <!-- WORKSPACE -->
+
+  <h2 class="section-title">Your Workspace</h2>
+
   <div class="feature-grid">
-    <div class="card" onclick="showPage('textbooks')">
-      <h3>📚 Textbooks</h3>
-      <p>Read NCTB books</p>
-    </div>
-    <div class="card" onclick="showPage('quizzes')">
-      <h3>📝 MCQ Practice</h3>
-      <p>Chapter-wise quizzes</p>
-    </div>
-    <div class="card" onclick="showPage('sq')">
-      <h3>✏️ SQ Practice</h3>
-      <p>Practice short questions</p>
-    </div>
-    <div class="card" onclick="showPage('cq')">
-      <h3>📖 CQ Practice</h3>
-      <p>Practice creative questions</p>
-    </div>
-    <div class="card" onclick="showPage('exam')">
-      <h3>📄 Exam Papers</h3>
-      <p>Prepare for exams</p>
-    </div>
-    <div class="card" onclick="showPage('homework')">
-      <h3>✍️ Homework Help</h3>
+
+    <!-- HOMEWORK HELP -->
+
+    <button class="feature-card"
+      onclick="showPage('homework')">
+      <span>📝</span>
+      <h3>Homework Help</h3>
       <p>Get help with homework</p>
-    </div>
-    <div class="card" onclick="showPage('studybuddy')">
-      <h3>🤖 Study Buddy</h3>
-      <p>Your study companion</p>
-    </div>
-    <div class="card" onclick="showPage('notes')">
-      <h3>📒 My Notes</h3>
-      <p>Your saved notes</p>
-    </div>
+    </button>
+
+    <!-- STUDY BUDDY -->
+
+    <button class="feature-card"
+      onclick="showPage('buddy')">
+      <span>🤖</span>
+      <h3>Study Buddy</h3>
+      <p>Your AI study companion</p>
+    </button>
+
+    <!-- QUIZZES -->
+
+    <button class="feature-card"
+      onclick="showPage('quizzes')">
+      <span>📚</span>
+      <h3>Quizzes</h3>
+      <p>Chapter-wise practice</p>
+    </button>
+
+    <!-- EXAMS -->
+
+    <button class="feature-card"
+      onclick="showPage('exams')">
+      <span>📋</span>
+      <h3>Exam</h3>
+      <p>Prepare for exams</p>
+    </button>
+
+    <!-- CQ -->
+
+    <button class="feature-card"
+      onclick="showPage('cq')">
+      <span>✍️</span>
+      <h3>CQ Practice</h3>
+      <p>Creative questions and answers</p>
+    </button>
+
+    <!-- SQ -->
+
+    <button class="feature-card"
+      onclick="showPage('sq')">
+      <span>📝</span>
+      <h3>SQ Practice</h3>
+      <p>Short questions and answers</p>
+    </button>
+
+    <!-- NOTES -->
+
+    <button class="feature-card"
+      onclick="showPage('notes')">
+      <span>📖</span>
+      <h3>Notes</h3>
+      <p>Your study notes</p>
+    </button>
+
+    <!-- TEXTBOOKS -->
+
+    <button class="feature-card"
+      onclick="showPage('textbooks')">
+      <span>📕</span>
+      <h3>Textbooks</h3>
+      <p>NCTB textbooks</p>
+    </button>
+
   </div>
+
 </section>
 
-<section class="page" id="profile">
-  <h2>My Profile</h2>
-  <div class="card">
-    <label>Student Name</label>
-    <input id="studentName" placeholder="Enter your name">
-    <label>Class</label>
-    <select id="studentClass">
-      <option value="6">Class 6</option>
-      <option value="7">Class 7</option>
-      <option value="8">Class 8</option>
-      <option value="9">Class 9</option>
-      <option value="10">Class 10</option>
-    </select>
-    <button onclick="saveProfile()">Save Profile</button>
-  </div>
-</section>
+<!-- END OF PART 3 -->
 
-<section class="page" id="studybuddy">
-  <h2>🤖 Study Buddy</h2>
-  <div class="card">
-    <p>Your personal study companion.</p>
-    <div id="buddyMessages">
-      <p><b>Study Buddy:</b> Hello! What are you studying today?</p>
-    </div>
-    <input id="buddyInput" placeholder="Ask your Study Buddy...">
-    <button onclick="sendBuddyMessage()">Send</button>
-  </div>
-</section>
-<!-- END PART 2 -->
+<!-- PART 4: QUIZ, SQ AND CQ -->
 
-<!-- TEXTBOOK PAGE -->
-<section id="books" class="page">
-  <h2>NCTB Textbooks</h2>
-  <div class="card">
-    <label>Select Class</label>
-    <select id="bookClass">
-      <option value="">Choose Class</option>
-      <option value="6">Class 6</option>
-      <option value="7">Class 7</option>
-      <option value="8">Class 8</option>
-      <option value="9">Class 9</option>
-      <option value="10">Class 10</option>
-    </select>
+<!-- MCQ QUIZZES -->
 
-    <label>Select Version</label>
-    <select id="bookVersion">
-      <option value="">Choose Version</option>
-      <option value="bangla">Bangla Version</option>
-      <option value="english">English Version</option>
-    </select>
+<section id="quizzes" class="page">
 
-    <label>Select Book</label>
-    <select id="bookSubject">
-      <option value="">Choose Book</option>
-      <option value="Bangla 1st Paper">Bangla 1st Paper</option>
-      <option value="Bangla 2nd Paper">Bangla 2nd Paper</option>
-      <option value="English">English</option>
-      <option value="Mathematics">Mathematics</option>
-      <option value="Science">Science</option>
-      <option value="BGS">Bangladesh and Global Studies</option>
-      <option value="ICT">ICT</option>
-      <option value="Islam and Moral Education">Islam and Moral Education</option>
-    </select>
+  <h1>MCQ Practice</h1>
+  <p class="muted">Practice chapter-wise questions.</p>
 
-    <button class="primary" onclick="findBook()">Find Textbook</button>
-  </div>
+  <div class="feature-card">
 
-  <div id="bookDisplay" class="card">
-    <p>Select your class, version and book to find your textbook.</p>
-  </div>
-
-  <div class="card">
-    <h3>Official NCTB Website</h3>
-    <p>Find published textbooks and PDFs from NCTB.</p>
-    <a href="https://nctb.gov.bd/" target="_blank">
-      <button>Visit NCTB Website</button>
-    </a>
-  </div>
-</section>
-<!-- MCQ PRACTICE -->
-<section id="quiz" class="page">
-  <h2>MCQ Practice</h2>
-  <div class="card">
     <label>Select Class</label>
     <select id="quizClass">
-      <option value="">Select Class</option>
+      <option value="">Choose Class</option>
       <option>Class 6</option>
       <option>Class 7</option>
       <option>Class 8</option>
@@ -310,11 +423,11 @@ footer {
 
     <label>Select Subject</label>
     <select id="quizSubject">
-      <option value="">Select Subject</option>
-      <option>Science</option>
-      <option>Mathematics</option>
-      <option>English</option>
+      <option value="">Choose Subject</option>
       <option>Bangla</option>
+      <option>English</option>
+      <option>Mathematics</option>
+      <option>Science</option>
       <option>BGS</option>
       <option>ICT</option>
       <option>Islam</option>
@@ -322,7 +435,7 @@ footer {
 
     <label>Select Chapter</label>
     <select id="quizChapter">
-      <option value="">Select Chapter</option>
+      <option value="">Choose Chapter</option>
       <option value="1">Chapter 1</option>
       <option value="2">Chapter 2</option>
       <option value="3">Chapter 3</option>
@@ -335,853 +448,913 @@ footer {
       <option value="10">Chapter 10</option>
     </select>
 
-    <button class="primary" onclick="startQuiz()">Start 5-Question Quiz</button>
+    <button class="primary"
+      onclick="startQuiz()">
+      Start Quiz
+    </button>
+
   </div>
 
-  <div id="quizArea" class="card" style="display:none">
-    <p id="quizProgress"></p>
-    <h3 id="quizQuestion"></h3>
-    <div id="quizOptions"></div>
-    <p id="quizFeedback"></p>
-    <button id="confirmAnswer" class="primary" onclick="confirmQuizAnswer()">Confirm Answer</button>
-    <button id="nextQuestion" onclick="nextQuizQuestion()" style="display:none">Next Question</button>
-  </div>
+  <div id="quizArea"></div>
+  <div id="quizResult"></div>
 
-  <div id="quizResult" class="card" style="display:none">
-    <h3>Quiz Completed!</h3>
-    <p id="quizFinalScore"></p>
-    <p id="quizMessage"></p>
-    <button class="primary" onclick="startQuiz()">Try Again</button>
-  </div>
 </section>
+
 
 <!-- SQ PRACTICE -->
+
 <section id="sq" class="page">
-  <h2>Short Questions (SQ)</h2>
-  <div class="card">
+
+  <h1>SQ Practice</h1>
+  <p class="muted">Practice short questions.</p>
+
+  <div class="feature-card">
+
     <label>Select Class</label>
     <select id="sqClass">
-      <option value="">Select Class</option>
-      <option>Class 6</option><option>Class 7</option>
-      <option>Class 8</option><option>Class 9</option>
+      <option value="">Choose Class</option>
+      <option>Class 6</option>
+      <option>Class 7</option>
+      <option>Class 8</option>
+      <option>Class 9</option>
       <option>Class 10</option>
     </select>
+
     <label>Select Subject</label>
     <select id="sqSubject">
-      <option value="">Select Subject</option>
-      <option>Science</option><option>Mathematics</option>
-      <option>English</option><option>Bangla</option>
-      <option>BGS</option><option>ICT</option><option>Islam</option>
+      <option value="">Choose Subject</option>
+      <option>Bangla</option>
+      <option>English</option>
+      <option>Mathematics</option>
+      <option>Science</option>
+      <option>BGS</option>
+      <option>ICT</option>
+      <option>Islam</option>
     </select>
+
     <label>Select Chapter</label>
     <select id="sqChapter">
-      <option value="">Select Chapter</option>
-      <option>Chapter 1</option><option>Chapter 2</option>
-      <option>Chapter 3</option><option>Chapter 4</option>
-      <option>Chapter 5</option><option>Chapter 6</option>
-      <option>Chapter 7</option><option>Chapter 8</option>
-      <option>Chapter 9</option><option>Chapter 10</option>
+      <option value="">Choose Chapter</option>
+      <option value="1">Chapter 1</option>
+      <option value="2">Chapter 2</option>
+      <option value="3">Chapter 3</option>
+      <option value="4">Chapter 4</option>
+      <option value="5">Chapter 5</option>
+      <option value="6">Chapter 6</option>
+      <option value="7">Chapter 7</option>
+      <option value="8">Chapter 8</option>
+      <option value="9">Chapter 9</option>
+      <option value="10">Chapter 10</option>
     </select>
-    <button class="primary" onclick="openQuestionType('sq')">Open SQ Questions</button>
+
+    <button class="primary"
+      onclick="openQuestionType('sq')">
+      Find SQ Questions
+    </button>
+
   </div>
-  <div id="sqQuestions" class="card"></div>
+
+  <div id="sqQuestions"></div>
+
 </section>
+
 
 <!-- CQ PRACTICE -->
+
 <section id="cq" class="page">
-  <h2>Creative Questions (CQ)</h2>
-  <div class="card">
+
+  <h1>CQ Practice</h1>
+  <p class="muted">Practice creative questions.</p>
+
+  <div class="feature-card">
+
     <label>Select Class</label>
     <select id="cqClass">
-      <option value="">Select Class</option>
-      <option>Class 6</option><option>Class 7</option>
-      <option>Class 8</option><option>Class 9</option>
+      <option value="">Choose Class</option>
+      <option>Class 6</option>
+      <option>Class 7</option>
+      <option>Class 8</option>
+      <option>Class 9</option>
       <option>Class 10</option>
     </select>
+
     <label>Select Subject</label>
     <select id="cqSubject">
-      <option value="">Select Subject</option>
-      <option>Science</option><option>Mathematics</option>
-      <option>English</option><option>Bangla</option>
-      <option>BGS</option><option>ICT</option><option>Islam</option>
+      <option value="">Choose Subject</option>
+      <option>Bangla</option>
+      <option>English</option>
+      <option>Mathematics</option>
+      <option>Science</option>
+      <option>BGS</option>
+      <option>ICT</option>
+      <option>Islam</option>
     </select>
+
     <label>Select Chapter</label>
     <select id="cqChapter">
-      <option value="">Select Chapter</option>
-      <option>Chapter 1</option><option>Chapter 2</option>
-      <option>Chapter 3</option><option>Chapter 4</option>
-      <option>Chapter 5</option><option>Chapter 6</option>
-      <option>Chapter 7</option><option>Chapter 8</option>
-      <option>Chapter 9</option><option>Chapter 10</option>
+      <option value="">Choose Chapter</option>
+      <option value="1">Chapter 1</option>
+      <option value="2">Chapter 2</option>
+      <option value="3">Chapter 3</option>
+      <option value="4">Chapter 4</option>
+      <option value="5">Chapter 5</option>
+      <option value="6">Chapter 6</option>
+      <option value="7">Chapter 7</option>
+      <option value="8">Chapter 8</option>
+      <option value="9">Chapter 9</option>
+      <option value="10">Chapter 10</option>
     </select>
-    <button class="primary" onclick="openQuestionType('cq')">Open CQ Questions</button>
+
+    <button class="primary"
+      onclick="openQuestionType('cq')">
+      Find CQ Questions
+    </button>
+
   </div>
-  <div id="cqQuestions" class="card"></div>
+
+  <div id="cqQuestions"></div>
+
 </section>
 
-<!-- RESULTS PAGE -->
-<section id="results" class="page">
-  <h2>My Results</h2>
-  <div class="card">
-    <h3>Quiz History</h3>
-    <div id="resultHistory">
-      <p>No quiz results yet.</p>
-    </div>
-    <h3>Total Quizzes</h3>
-    <p id="totalQuizzes">0</p>
-    <h3>Average Score</h3>
-    <p id="averageScore">0%</p>
+<!-- PART 5: EXAM, NOTES AND TEXTBOOKS -->
+
+<!-- EXAM PAGE -->
+
+<section id="exams" class="page">
+
+  <h1>Exam Preparation</h1>
+  <p class="muted">Prepare for your school exams.</p>
+
+  <div class="feature-card">
+
+    <label>Select Class</label>
+    <select id="examClass">
+      <option value="">Choose Class</option>
+      <option>Class 6</option>
+      <option>Class 7</option>
+      <option>Class 8</option>
+      <option>Class 9</option>
+      <option>Class 10</option>
+    </select>
+
+    <label>Select Subject</label>
+    <select id="examSubject">
+      <option value="">Choose Subject</option>
+      <option>Bangla</option>
+      <option>English</option>
+      <option>Mathematics</option>
+      <option>Science</option>
+      <option>BGS</option>
+      <option>ICT</option>
+      <option>Islam</option>
+    </select>
+
+    <button class="primary"
+      onclick="startExam()">
+      Start Exam
+    </button>
+
   </div>
+
+  <div id="examArea"></div>
+
 </section>
 
-<!-- NOTIFICATIONS PAGE -->
-<section id="notifications" class="page">
-  <h2>Notifications</h2>
-  <div class="card">
-    <div id="notificationList">
-      <p>No new notifications.</p>
-    </div>
-  </div>
-</section>
 
-<!-- HOMEWORK PAGE -->
-<section id="homework" class="page">
-  <h2>My Homework</h2>
-  <div class="card">
-    <label>Homework Title</label>
-    <input id="homeworkTitle" placeholder="Enter homework title">
-    <label>Due Date</label>
-    <input id="homeworkDate" type="date">
-    <label>Details</label>
-    <textarea id="homeworkDetails" placeholder="Write homework details"></textarea>
-    <button class="primary" onclick="addHomework()">Add Homework</button>
-  </div>
-  <div class="card">
-    <h3>Homework List</h3>
-    <div id="homeworkList">
-      <p>No homework added.</p>
-    </div>
-  </div>
-</section>
+<!-- NOTES PAGE -->
 
-<!-- ACHIEVEMENTS PAGE -->
-<section id="achievements" class="page">
-  <h2>Achievements</h2>
-  <div class="grid">
-    <div class="card">
-      <h3>First Quiz</h3>
-      <p id="firstQuizBadge">Not unlocked</p>
-    </div>
-    <div class="card">
-      <h3>Perfect Score</h3>
-      <p id="perfectBadge">Not unlocked</p>
-    </div>
-    <div class="card">
-      <h3>Quiz Explorer</h3>
-      <p id="explorerBadge">Not unlocked</p>
-    </div>
-  </div>
-</section>
-
-<!-- MY NOTES PAGE -->
 <section id="notes" class="page">
-  <h2>My Notes</h2>
-  <div class="card">
-    <label>Note Title</label>
-    <input id="noteTitle" placeholder="Enter note title">
-    <label>Write Notes</label>
-    <textarea id="noteContent" placeholder="Write your study notes here..."></textarea>
-    <button class="primary" onclick="saveNote()">Save Note</button>
+
+  <h1>My Notes</h1>
+  <p class="muted">Write and save your study notes.</p>
+
+  <div class="feature-card">
+
+    <input id="noteTitle"
+      placeholder="Note title">
+
+    <textarea id="noteText"
+      placeholder="Write your notes here..."
+      rows="6"></textarea>
+
+    <button class="primary"
+      onclick="saveNote()">
+      Save Note
+    </button>
+
   </div>
-  <div class="card">
-    <h3>Saved Notes</h3>
-    <div id="notesList">No notes saved.</div>
-  </div>
+
+  <h2 class="section-title">Saved Notes</h2>
+
+  <div id="notesList"></div>
+
 </section>
 
-<!-- SETTINGS PAGE -->
+
+<!-- TEXTBOOKS PAGE -->
+
+<section id="textbooks" class="page">
+
+  <h1>NCTB Textbooks</h1>
+
+  <p class="muted">
+    Choose your class and book version.
+  </p>
+
+  <div class="feature-card">
+
+    <label>Select Class</label>
+
+    <select id="bookClass">
+      <option value="">Choose Class</option>
+      <option>Class 6</option>
+      <option>Class 7</option>
+      <option>Class 8</option>
+      <option>Class 9</option>
+      <option>Class 10</option>
+    </select>
+
+    <label>Select Version</label>
+
+    <select id="bookVersion">
+      <option value="">Choose Version</option>
+      <option value="Bangla">Bangla Version</option>
+      <option value="English">English Version</option>
+    </select>
+
+    <label>Select Book</label>
+
+    <select id="bookSubject">
+      <option value="">Choose Book</option>
+      <option>Bangla</option>
+      <option>English</option>
+      <option>Mathematics</option>
+      <option>Science</option>
+      <option>BGS</option>
+      <option>ICT</option>
+      <option>Islam</option>
+    </select>
+
+    <button class="primary"
+      onclick="openTextbook()">
+      Open Textbook
+    </button>
+
+  </div>
+
+  <div id="textbookArea"></div>
+
+</section>
+
+<!-- END OF PART 5 -->
+
+<!-- END OF PART 4 -->
+
+<!-- PART 6: HOMEWORK, STUDY BUDDY, PROFILE -->
+
+<!-- HOMEWORK HELP -->
+
+<section id="homework" class="page">
+
+  <h1>Homework Help</h1>
+  <p class="muted">Get help with your schoolwork.</p>
+
+  <div class="feature-card">
+
+    <label>Choose Subject</label>
+
+    <select id="homeworkSubject">
+      <option>Bangla</option>
+      <option>English</option>
+      <option>Mathematics</option>
+      <option>Science</option>
+      <option>BGS</option>
+      <option>ICT</option>
+      <option>Islam</option>
+    </select>
+
+    <textarea id="homeworkQuestion"
+      rows="5"
+      placeholder="Write your homework question...">
+    </textarea>
+
+    <button class="primary"
+      onclick="getHomeworkHelp()">
+      Get Help
+    </button>
+
+    <div id="homeworkAnswer"></div>
+
+  </div>
+
+</section>
+
+
+<!-- STUDY BUDDY -->
+
+<section id="buddy" class="page">
+
+  <h1>Study Buddy</h1>
+  <p class="muted">Your personal AI study companion.</p>
+
+  <div class="feature-card">
+
+    <div id="buddyChat"
+      style="min-height:180px;padding:10px">
+      <p class="muted">
+        Hello! What would you like to study today?
+      </p>
+    </div>
+
+    <textarea id="buddyMessage"
+      rows="3"
+      placeholder="Ask your Study Buddy...">
+    </textarea>
+
+    <button class="primary"
+      onclick="sendBuddyMessage()">
+      Send Message
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- STUDENT PROFILE -->
+
+<section id="profile" class="page">
+
+  <h1>Student Profile</h1>
+
+  <div class="feature-card">
+
+    <div class="avatar"
+      style="margin:auto;width:75px;height:75px">
+      S
+    </div>
+
+    <h2 id="profileName">Student</h2>
+
+    <p class="muted">Easy XM Student</p>
+
+    <label>Student Name</label>
+
+    <input id="editStudentName"
+      placeholder="Enter your name">
+
+    <button class="primary"
+      onclick="updateProfile()">
+      Save Profile
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- NOTIFICATIONS -->
+
+<section id="notifications" class="page">
+
+  <h1>Notifications</h1>
+
+  <p class="muted">
+    Your latest updates and announcements.
+  </p>
+
+  <div id="notificationList"
+    class="feature-card">
+    <p class="muted">No notifications yet.</p>
+  </div>
+
+  <button class="secondary"
+    onclick="clearNotifications()">
+    Clear Notifications
+  </button>
+
+</section>
+
+
+<!-- SETTINGS -->
+
 <section id="settings" class="page">
-  <h2>Settings</h2>
-  <div class="card">
+
+  <h1>Settings</h1>
+
+  <div class="feature-card">
+
     <h3>Appearance</h3>
-    <button onclick="toggleTheme()">Change Theme</button>
+
+    <label>Choose Theme</label>
+
+    <select id="themeSelect"
+      onchange="changeTheme(this.value)">
+      <option value="purple">Purple</option>
+      <option value="pink">Pink</option>
+      <option value="blue">Blue</option>
+      <option value="dark">Dark</option>
+    </select>
+
   </div>
-  <div class="card">
-    <h3>Account Data</h3>
-    <p>Your saved information is stored in this browser.</p>
-    <button onclick="clearData()">Clear All Data</button>
+
+  <div class="feature-card">
+
+    <h3>Account</h3>
+
+    <button class="secondary"
+      onclick="logout()">
+      Log Out
+    </button>
+
   </div>
+
+  <div class="feature-card">
+
+    <h3>About Easy XM</h3>
+
+    <p class="muted">
+      Your learning space. Your progress.
+    </p>
+
+    <p>Easy XM Version 1.0</p>
+
+  </div>
+
 </section>
 
-<script>
-// PAGE NAVIGATION
-function showPage(id) {
-  document.querySelectorAll('.page').forEach(p =>
-    p.classList.remove('active')
-  );
-  document.getElementById(id).classList.add('active');
-  window.scrollTo(0,0);
+<!-- END OF PART 6 -->
+
+// PART 7: APP FUNCTIONS
+
+// NOTES
+function saveNote() {
+  const title = document.getElementById('noteTitle').value;
+  const content = document.getElementById('noteText').value;
+
+  if (!title.trim() || !content.trim()) {
+    alert('Please enter your note.');
+    return;
+  }
+
+  let notes = JSON.parse(localStorage.getItem('notes') || '[]');
+
+  notes.unshift({ title, content });
+
+  localStorage.setItem('notes', JSON.stringify(notes));
+
+  document.getElementById('noteTitle').value = '';
+  document.getElementById('noteText').value = '';
+
+  renderNotes();
+}
+
+function renderNotes() {
+  const notes = JSON.parse(localStorage.getItem('notes') || '[]');
+  const area = document.getElementById('notesList');
+
+  area.innerHTML = notes.map((n, i) => `
+    <div class="feature-card">
+      <h3>${escapeHTML(n.title)}</h3>
+      <p>${escapeHTML(n.content)}</p>
+      <button onclick="deleteNote(${i})">Delete</button>
+    </div>
+  `).join('');
+}
+
+function deleteNote(i) {
+  let notes = JSON.parse(localStorage.getItem('notes') || '[]');
+  notes.splice(i, 1);
+  localStorage.setItem('notes', JSON.stringify(notes));
+  renderNotes();
+}
+
+// SAFE TEXT DISPLAY
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, c => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[c]);
 }
 
 // PROFILE
-function saveProfile() {
-  localStorage.setItem('studentName',
-    document.getElementById('studentName').value);
-  localStorage.setItem('studentClass',
-    document.getElementById('studentClass').value);
-  localStorage.setItem('schoolName',
-    document.getElementById('schoolName').value);
-  document.getElementById('profileMessage').textContent =
-    'Profile saved successfully!';
-}
+function updateProfile() {
+  const name = document.getElementById('editStudentName').value.trim();
 
-// LOAD PROFILE
-window.addEventListener('load', () => {
-  studentName.value = localStorage.getItem('studentName') || '';
-  studentClass.value = localStorage.getItem('studentClass') || '';
-  schoolName.value = localStorage.getItem('schoolName') || '';
-});
-
-// STUDY BUDDY
-function askBuddy() {
-  let q = document.getElementById('buddyQuestion').value.trim();
-  if (!q) return alert('Write a question first!');
-  document.getElementById('buddyAnswer').textContent =
-    'Your question: ' + q +
-    '. Study Buddy connection will be added later.';
-}
-
-// TEXTBOOK SELECTOR
-function findBook() {
-  let c = bookClass.value;
-  let v = bookVersion.value;
-  let s = bookSubject.value;
-  if (!c || !v || !s) {
-    alert('Please select class, version and book.');
-    return;
-  }
-  let version = v === 'bangla' ?
-    'Bangla Version' : 'English Version';
-  bookDisplay.innerHTML = `
-    <h3>Class ${c} — ${s}</h3>
-    <p>${version}</p>
-    <p>Find the official textbook PDF from NCTB.</p>
-    <a href="https://nctb.gov.bd/" target="_blank">
-      <button class="primary">Find Official PDF</button>
-    </a>`;
-}
-
-// CHAPTER-WISE QUESTION BANK
-// Sample questions demonstrate the system.
-// Add verified textbook questions in Part 7.
-const questionBank = {
-  "Class 6": {
-    Science: {
-      "1": [
-        {q:"Which is a living thing?",o:["Stone","Tree","Water","Air"],a:1},
-        {q:"Which part absorbs water?",o:["Leaf","Flower","Root","Fruit"],a:2},
-        {q:"Which is a plant?",o:["Mango tree","Chair","Book","Pen"],a:0},
-        {q:"Which part makes food?",o:["Root","Leaf","Stem","Flower"],a:1},
-        {q:"What do plants need for photosynthesis?",o:["Sunlight","Plastic","Sand only","Oil"],a:0}
-      ],
-      "2": [
-        {q:"Which is a source of energy?",o:["Sun","Stone","Chair","Book"],a:0},
-        {q:"Which is a natural resource?",o:["Water","Plastic toy","Pen","Glass"],a:0},
-        {q:"Which gas do humans breathe in?",o:["Oxygen","Smoke","Helium","Methane"],a:0},
-        {q:"Which is a renewable resource?",o:["Sunlight","Coal","Petroleum","Natural gas"],a:0},
-        {q:"Which helps save water?",o:["Closing taps","Leaving taps open","Wasting water","Polluting rivers"],a:0}
-      ],
-      "3": [
-        {q:"Which organ pumps blood?",o:["Lungs","Heart","Brain","Stomach"],a:1},
-        {q:"Which organ helps us breathe?",o:["Lungs","Kidney","Heart","Eye"],a:0},
-        {q:"Which organ controls the body?",o:["Brain","Liver","Skin","Ear"],a:0},
-        {q:"Which carries blood?",o:["Blood vessels","Bones","Hair","Nails"],a:0},
-        {q:"Which protects the brain?",o:["Skull","Ribs","Skin","Muscle"],a:0}
-      ],
-      "4": [
-        {q:"What is a flowering plant?",o:["A plant that bears flowers","A stone","A fungus","A metal"],a:0},
-        {q:"Which part absorbs water?",o:["Root","Leaf","Flower","Fruit"],a:0},
-        {q:"Which part supports a plant?",o:["Stem","Seed","Fruit","Petal"],a:0},
-        {q:"Which part usually makes food?",o:["Leaf","Root","Flower","Seed"],a:0},
-        {q:"Which is a plant organ?",o:["Leaf","Rock","Water","Air"],a:0}
-      ]
-    }
-  }
-};
-
-// QUIZ VARIABLES
-let quizQuestions = [];
-let quizIndex = 0;
-let quizScore = 0;
-let selectedAnswer = null;
-let answerConfirmed = false;
-
-// START QUIZ
-function startQuiz() {
-  let c = quizClass.value;
-  let s = quizSubject.value;
-  let ch = quizChapter.value;
-
-  if (!c || !s || !ch) {
-    alert('Select class, subject and chapter first!');
+  if (!name) {
+    alert('Enter your name.');
     return;
   }
 
-  let questions = questionBank[c]?.[s]?.[ch];
+  localStorage.setItem('studentName', name);
+  renderProfile();
+}
 
-  if (!questions || questions.length < 5) {
-    alert('Questions for this chapter are not available yet.');
+function renderProfile() {
+  const name = localStorage.getItem('studentName') || 'Student';
+
+  document.getElementById('profileName').textContent = name;
+  document.getElementById('avatar').textContent = name.charAt(0).toUpperCase();
+  document.getElementById('editStudentName').value = name;
+}
+
+// NOTIFICATIONS
+function addNotification(message) {
+  let list = JSON.parse(localStorage.getItem('notifications') || '[]');
+
+  list.unshift({
+    message,
+    date: new Date().toLocaleString()
+  });
+
+  localStorage.setItem('notifications', JSON.stringify(list));
+  renderNotifications();
+}
+
+function renderNotifications() {
+  const list = JSON.parse(localStorage.getItem('notifications') || '[]');
+  const area = document.getElementById('notificationList');
+
+  area.innerHTML = list.length
+    ? list.map(n => `
+      <div class="feature-card">
+        <p>${escapeHTML(n.message)}</p>
+        <small>${escapeHTML(n.date)}</small>
+      </div>
+    `).join('')
+    : '<p class="muted">No notifications yet.</p>';
+}
+
+function clearNotifications() {
+  localStorage.removeItem('notifications');
+  renderNotifications();
+}
+
+// THEMES
+function changeTheme(theme) {
+  document.body.dataset.theme = theme;
+  localStorage.setItem('theme', theme);
+}
+
+function loadTheme() {
+  const theme = localStorage.getItem('theme') || 'purple';
+  document.body.dataset.theme = theme;
+  document.getElementById('themeSelect').value = theme;
+}
+
+// SQ AND CQ
+function openQuestionType(type) {
+  const prefix = type === 'sq' ? 'sq' : 'cq';
+
+  const cls = document.getElementById(prefix + 'Class').value;
+  const subject = document.getElementById(prefix + 'Subject').value;
+  const chapter = document.getElementById(prefix + 'Chapter').value;
+
+  if (!cls || !subject || !chapter) {
+    alert('Please select class, subject and chapter.');
     return;
   }
 
-  quizQuestions = questions.slice(0,5);
-  quizIndex = 0;
-  quizScore = 0;
+  const area = document.getElementById(prefix + 'Questions');
 
-  quizResult.style.display = 'none';
-  quizArea.style.display = 'block';
-  showQuizQuestion();
+  area.innerHTML = `
+    <div class="feature-card">
+      <h3>${type.toUpperCase()} Questions</h3>
+      <p>${escapeHTML(cls)} · ${escapeHTML(subject)} · Chapter ${escapeHTML(chapter)}</p>
+      <p class="muted">The chapter question bank will be connected in Part 8.</p>
+    </div>
+  `;
 }
 
-// SHOW QUESTION
-function showQuizQuestion() {
-  selectedAnswer = null;
-  answerConfirmed = false;
+// EXAM
+function startExam() {
+  const cls = document.getElementById('examClass').value;
+  const subject = document.getElementById('examSubject').value;
 
-  let q = quizQuestions[quizIndex];
-  quizProgress.textContent =
-    'Question ' + (quizIndex + 1) + ' of 5';
-  quizQuestion.textContent = q.q;
-  quizOptions.innerHTML = '';
-  quizFeedback.textContent = '';
-  confirmAnswer.style.display = 'block';
-  nextQuestion.style.display = 'none';
+  if (!cls || !subject) {
+    alert('Select your class and subject.');
+    return;
+  }
 
-  q.o.forEach((option, i) => {
-    let b = document.createElement('button');
-    b.className = 'option';
-    b.textContent = String.fromCharCode(65+i) + '. ' + option;
-    b.onclick = () => selectQuizAnswer(i);
-    quizOptions.appendChild(b);
+  document.getElementById('examArea').innerHTML = `
+    <div class="feature-card">
+      <h3>Exam Selected</h3>
+      <p>${escapeHTML(cls)} - ${escapeHTML(subject)}</p>
+      <p class="muted">Exam questions will be connected in Part 8.</p>
+    </div>
+  `;
+}
+
+// TEXTBOOKS
+function openTextbook() {
+  const cls = document.getElementById('bookClass').value;
+  const version = document.getElementById('bookVersion').value;
+  const subject = document.getElementById('bookSubject').value;
+
+  if (!cls || !version || !subject) {
+    alert('Please select all textbook options.');
+    return;
+  }
+
+  document.getElementById('textbookArea').innerHTML = `
+    <div class="feature-card">
+      <h3>${escapeHTML(subject)}</h3>
+      <p>${escapeHTML(cls)} · ${escapeHTML(version)} Version</p>
+      <p class="muted">Textbook links will be connected in Part 8.</p>
+    </div>
+  `;
+}
+
+// PAGE LOADING
+function loadAppData() {
+  renderNotes();
+  renderProfile();
+  renderNotifications();
+  loadTheme();
+}
+
+document.addEventListener('DOMContentLoaded', loadAppData);
+
+// END OF PART 7
+
+<!-- PART 8: FINAL CONNECTIONS -->
+
+<script>
+
+// NAVIGATION
+function showPage(id) {
+  const aliases = {
+    home: 'homePage',
+    quiz: 'quizzes',
+    mcq: 'quizzes',
+    exam: 'exams',
+    books: 'textbooks'
+  };
+
+  id = aliases[id] || id;
+
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+
+  const page = document.getElementById(id);
+
+  if (page) {
+    page.classList.add('active');
+    window.scrollTo(0, 0);
+  } else {
+    alert('This page is not available yet.');
+  }
+}
+
+// ACCOUNT
+function signup() {
+  const name = prompt('Enter your student name:');
+  if (!name || !name.trim()) return;
+
+  const password = prompt('Create a password:');
+  if (!password) return;
+
+  if (localStorage.getItem('easyAccount')) {
+    alert('An account already exists on this device.');
+    return;
+  }
+
+  localStorage.setItem('easyAccount', JSON.stringify({
+    name: name.trim(),
+    password: password
+  }));
+
+  alert('Account created! Please log in.');
+}
+
+function login() {
+  const name = document.getElementById('loginName').value.trim();
+  const password = document.getElementById('loginPassword').value;
+
+  const account = JSON.parse(
+    localStorage.getItem('easyAccount') || 'null'
+  );
+
+  if (!account || account.name !== name ||
+      account.password !== password) {
+    document.getElementById('loginMessage').textContent =
+      'Incorrect name or password.';
+    return;
+  }
+
+  localStorage.setItem('easyLoggedIn', 'true');
+  localStorage.setItem('studentName', account.name);
+
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+
+  renderProfile();
+  showPage('home');
+}
+
+function logout() {
+  localStorage.removeItem('easyLoggedIn');
+
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('loginScreen').style.display = 'flex';
+}
+
+// LOGIN PROTECTION
+function checkLogin() {
+  const loggedIn =
+    localStorage.getItem('easyLoggedIn') === 'true';
+
+  document.getElementById('loginScreen').style.display =
+    loggedIn ? 'none' : 'flex';
+
+  document.getElementById('app').style.display =
+    loggedIn ? 'block' : 'none';
+
+  if (loggedIn) {
+    renderProfile();
+    showPage('home');
+  }
+}
+
+// POINTS AND REWARDS
+function addPoints(amount) {
+  let points = Number(localStorage.getItem('points') || 0);
+  points += amount;
+
+  localStorage.setItem('points', points);
+
+  const medals = Math.floor(points / 20);
+  const awards = Math.floor(medals / 10);
+
+  localStorage.setItem('medals', medals);
+  localStorage.setItem('awards', awards);
+
+  document.getElementById('points').textContent = points;
+  document.getElementById('medals').textContent = medals;
+  document.getElementById('awards').textContent = awards;
+}
+
+function loadRewards() {
+  ['points', 'medals', 'awards'].forEach(id => {
+    document.getElementById(id).textContent =
+      localStorage.getItem(id) || 0;
   });
 }
 
-// SELECT ANSWER
-function selectQuizAnswer(i) {
-  if (answerConfirmed) return;
-  selectedAnswer = i;
-  document.querySelectorAll('#quizOptions .option')
-    .forEach((b, n) =>
-      b.classList.toggle('selected', n === i)
-    );
-}
+// CHAPTER-WISE QUESTION BANK
+// Add verified textbook questions here.
+// Format: class|subject|chapter
 
-// CONFIRM ANSWER
-function confirmQuizAnswer() {
-  if (selectedAnswer === null) {
-    alert('Please select an answer!');
+const questionBank = {};
+
+// QUIZ SYSTEM
+let currentQuestions = [];
+let currentQuestion = 0;
+let quizScore = 0;
+
+function startQuiz() {
+  const cls = document.getElementById('quizClass').value;
+  const subject = document.getElementById('quizSubject').value;
+  const chapter = document.getElementById('quizChapter').value;
+
+  if (!cls || !subject || !chapter) {
+    alert('Select class, subject and chapter.');
     return;
   }
 
-  answerConfirmed = true;
-  let correct = quizQuestions[quizIndex].a;
+  const key = `${cls}|${subject}|${chapter}`;
+  const questions = questionBank[key];
 
-  document.querySelectorAll('#quizOptions .option')
-    .forEach((b, i) => {
-      b.disabled = true;
-      b.classList.remove('selected');
-      if (i === correct) b.classList.add('correct');
-      if (i === selectedAnswer && i !== correct)
-        b.classList.add('wrong');
-    });
-
-  if (selectedAnswer === correct) {
-    quizScore++;
-    quizFeedback.textContent = 'Correct answer!';
-  } else {
-    quizFeedback.textContent = 'Incorrect answer. The correct answer is ' +
-      quizQuestions[quizIndex].o[correct] + '.';
+  if (!questions || questions.length < 5) {
+    document.getElementById('quizArea').innerHTML =
+      '<p class="muted">Five verified questions for this chapter have not been added yet.</p>';
+    return;
   }
 
-  confirmAnswer.style.display = 'none';
-  nextQuestion.style.display = 'inline-block';
+  currentQuestions = questions.slice(0, 5);
+  currentQuestion = 0;
+  quizScore = 0;
+
+  document.getElementById('quizResult').innerHTML = '';
+  showQuizQuestion();
 }
 
-// NEXT QUESTION
-function nextQuizQuestion() {
-  quizIndex++;
-  if (quizIndex < 5) {
+function showQuizQuestion() {
+  const q = currentQuestions[currentQuestion];
+
+  document.getElementById('quizArea').innerHTML = `
+    <div class="feature-card">
+      <p>Question ${currentQuestion + 1} of 5</p>
+      <h3>${escapeHTML(q.question)}</h3>
+
+      ${q.options.map((option, i) => `
+        <button class="secondary"
+          style="display:block;width:100%;margin:8px 0"
+          onclick="answerQuiz(${i})">
+          ${escapeHTML(option)}
+        </button>
+      `).join('')}
+    </div>
+  `;
+}
+
+function answerQuiz(answer) {
+  const q = currentQuestions[currentQuestion];
+
+  if (answer === q.answer) quizScore++;
+
+  currentQuestion++;
+
+  if (currentQuestion < 5) {
     showQuizQuestion();
   } else {
     finishQuiz();
   }
 }
 
-// SAVE QUIZ RESULT
 function finishQuiz() {
-  quizArea.style.display = 'none';
-  quizResult.style.display = 'block';
+  addPoints(quizScore);
 
-  let percent = quizScore * 20;
-  quizFinalScore.textContent =
-    'Your score: ' + quizScore + '/5 (' + percent + '%)';
-  quizMessage.textContent =
-    percent >= 80 ? 'Excellent work!' :
-    percent >= 60 ? 'Good effort!' :
-    'Keep practising!';
+  document.getElementById('quizArea').innerHTML = '';
 
-  let history = JSON.parse(
-    localStorage.getItem('quizHistory') || '[]'
-  );
-  history.push({
-    className: quizClass.value,
-    subject: quizSubject.value,
-    chapter: quizChapter.value,
-    score: quizScore,
-    percent: percent,
-    date: new Date().toLocaleDateString()
-  });
-  localStorage.setItem('quizHistory', JSON.stringify(history));
-  updateResults();
-  updateAchievements();
+  document.getElementById('quizResult').innerHTML = `
+    <div class="feature-card">
+      <h2>Quiz Completed!</h2>
+      <h3>Your score: ${quizScore}/5</h3>
+      <p>You earned ${quizScore} points!</p>
+      <button class="primary" onclick="startQuiz()">
+        Try Again
+      </button>
+    </div>
+  `;
 }
 
-// CQ AND SQ QUESTION BANK
-const examBank = {
-  sq: {
-    "Class 6": {
-      Science: {
-        "Chapter 1": [
-          "What is a living organism?",
-          "What is photosynthesis?",
-          "Name two parts of a plant."
-        ]
-      }
-    }
-  },
-  cq: {
-    "Class 6": {
-      Science: {
-        "Chapter 1": [
-          "Read the situation and answer the following questions.",
-          "Explain the importance of plants in our environment."
-        ]
-      }
-    }
-  }
-};
+// HOMEWORK HELP
+function getHomeworkHelp() {
+  const question =
+    document.getElementById('homeworkQuestion').value.trim();
 
-let currentQuestionType = 'sq';
+  const subject =
+    document.getElementById('homeworkSubject').value;
 
-// OPEN CQ OR SQ
-function openQuestionType(type) {
-  currentQuestionType = type;
-
-  let prefix = type === 'cq' ? 'cq' : 'sq';
-  let c = document.getElementById(prefix + 'Class').value;
-  let s = document.getElementById(prefix + 'Subject').value;
-  let ch = document.getElementById(prefix + 'Chapter').value;
-
-  if (!c || !s || !ch) {
-    alert('Select class, subject and chapter first!');
+  if (!question) {
+    alert('Write your homework question first.');
     return;
   }
 
-  let area = document.getElementById(prefix + 'Questions');
-  let bank = examBank[type]?.[c]?.[s]?.[ch] || [];
-  let saved = JSON.parse(
-    localStorage.getItem(type + 'Custom') || '[]'
-  );
-
-  area.innerHTML = '<h3>Ready-made Questions</h3>';
-
-  if (!bank.length) {
-    area.innerHTML += '<p>No ready-made questions available for this selection yet.</p>';
-  } else {
-    bank.forEach((q,i) => {
-      area.innerHTML += `
-        <div class="card">
-          <b>${i+1}. ${q}</b>
-        </div>`;
-    });
-  }
-
-  area.innerHTML += `
-    <h3>Your Own Questions</h3>
-    <textarea id="customQuestion" placeholder="Write your own question..."></textarea>
-    <button class="primary" onclick="saveExamQuestion()">Save Question</button>
-    <div id="customQuestionList"></div>`;
-
-  renderCustomQuestions();
+  document.getElementById('homeworkAnswer').innerHTML = `
+    <div class="feature-card">
+      <h3>Homework Question</h3>
+      <p>${escapeHTML(subject)}</p>
+      <p>${escapeHTML(question)}</p>
+      <p class="muted">
+        Connect your AI service to receive an answer here.
+      </p>
+    </div>
+  `;
 }
 
-// SAVE OWN QUESTION
-function saveExamQuestion() {
-  let text = document.getElementById('customQuestion').value.trim();
-  if (!text) return alert('Write a question first!');
+// STUDY BUDDY
+function sendBuddyMessage() {
+  const input = document.getElementById('buddyMessage');
+  const message = input.value.trim();
 
-  let type = currentQuestionType;
-  let prefix = type;
-  let item = {
-    className: document.getElementById(prefix+'Class').value,
-    subject: document.getElementById(prefix+'Subject').value,
-    chapter: document.getElementById(prefix+'Chapter').value,
-    question: text
-  };
+  if (!message) return;
 
-  let saved = JSON.parse(
-    localStorage.getItem(type+'Custom') || '[]'
-  );
-  saved.push(item);
-  localStorage.setItem(type+'Custom', JSON.stringify(saved));
+  const chat = document.getElementById('buddyChat');
 
-  document.getElementById('customQuestion').value = '';
-  renderCustomQuestions();
+  const bubble = document.createElement('p');
+  bubble.textContent = 'You: ' + message;
+  chat.appendChild(bubble);
+
+  input.value = '';
+
+  const reply = document.createElement('p');
+  reply.textContent =
+    'Study Buddy: Connect your AI API to activate my replies!';
+  chat.appendChild(reply);
 }
 
-// SHOW OWN QUESTIONS
-function renderCustomQuestions() {
-  let type = currentQuestionType;
-  let prefix = type;
-  let c = document.getElementById(prefix+'Class').value;
-  let s = document.getElementById(prefix+'Subject').value;
-  let ch = document.getElementById(prefix+'Chapter').value;
-
-  let saved = JSON.parse(
-    localStorage.getItem(type+'Custom') || '[]'
-  );
-
-  let list = saved.filter(x =>
-    x.className === c &&
-    x.subject === s &&
-    x.chapter === ch
-  );
-
-  let area = document.getElementById('customQuestionList');
-  if (!area) return;
-
-  area.innerHTML = '<h3>Saved Questions</h3>';
-
-  if (!list.length) {
-    area.innerHTML += '<p>No personal questions saved.</p>';
-    return;
-  }
-
-  list.forEach((x,i) => {
-    area.innerHTML += `
-      <div class="card">
-        <p>${i+1}. ${escapeText(x.question)}</p>
-        <button onclick="deleteExamQuestion('${type}','${i}')">Delete</button>
-      </div>`;
-  });
-}
-
-// SAFE TEXT DISPLAY
-function escapeText(value) {
-  return String(value).replace(/[&<>"']/g, ch => ({
-    '&':'&amp;','<':'&lt;','>':'&gt;',
-    '"':'&quot;',"'":'&#39;'
-  }[ch]));
-}
-
-// DELETE OWN QUESTION
-function deleteExamQuestion(type, visibleIndex) {
-  let prefix = type;
-  let c = document.getElementById(prefix+'Class').value;
-  let s = document.getElementById(prefix+'Subject').value;
-  let ch = document.getElementById(prefix+'Chapter').value;
-
-  let saved = JSON.parse(
-    localStorage.getItem(type+'Custom') || '[]'
-  );
-
-  let matches = saved.map((x,i) => ({...x,index:i})).filter(x =>
-    x.className === c &&
-    x.subject === s &&
-    x.chapter === ch
-  );
-
-  if (!matches[visibleIndex]) return;
-
-  saved.splice(matches[visibleIndex].index,1);
-  localStorage.setItem(type+'Custom',JSON.stringify(saved));
-  renderCustomQuestions();
-}
-
-// UPDATE RESULTS
-function updateResults() {
-  let history = JSON.parse(
-    localStorage.getItem('quizHistory') || '[]'
-  );
-
-  resultHistory.innerHTML = '';
-  let total = 0;
-
-  history.forEach(x => {
-    total += x.percent;
-    resultHistory.innerHTML += `
-      <div class="card">
-        <b>${escapeText(x.subject)}</b>
-        <p>${escapeText(x.className)} — Chapter ${escapeText(x.chapter)}</p>
-        <p>Score: ${x.score}/5 (${x.percent}%)</p>
-        <small>${escapeText(x.date)}</small>
-      </div>`;
-  });
-
-  if (!history.length) {
-    resultHistory.innerHTML = '<p>No quiz results yet.</p>';
-  }
-
-  totalQuizzes.textContent = history.length;
-  averageScore.textContent = history.length ?
-    Math.round(total/history.length) + '%' : '0%';
-}
-
-// ACHIEVEMENTS
-function updateAchievements() {
-  let history = JSON.parse(
-    localStorage.getItem('quizHistory') || '[]'
-  );
-
-  firstQuizBadge.textContent =
-    history.length >= 1 ? 'Unlocked!' : 'Not unlocked';
-
-  perfectBadge.textContent =
-    history.some(x => x.score === 5) ?
-    'Unlocked!' : 'Not unlocked';
-
-  explorerBadge.textContent =
-    history.length >= 5 ? 'Unlocked!' : 'Not unlocked';
-}
-
-// HOMEWORK
-function addHomework() {
-  let title = homeworkTitle.value.trim();
-  if (!title) return alert('Enter homework title!');
-
-  let items = JSON.parse(
-    localStorage.getItem('homework') || '[]'
-  );
-
-  items.push({
-    title:title,
-    date:homeworkDate.value,
-    details:homeworkDetails.value,
-    done:false
-  });
-
-  localStorage.setItem('homework',JSON.stringify(items));
-  homeworkTitle.value = '';
-  homeworkDate.value = '';
-  homeworkDetails.value = '';
-  renderHomework();
-}
-
-function renderHomework() {
-  let items = JSON.parse(
-    localStorage.getItem('homework') || '[]'
-  );
-
-  homeworkList.innerHTML = '';
-
-  if (!items.length) {
-    homeworkList.textContent = 'No homework added.';
-    return;
-  }
-
-  items.forEach((x,i) => {
-    let div = document.createElement('div');
-    div.className = 'card';
-
-    let title = document.createElement('b');
-    title.textContent = x.title;
-    div.appendChild(title);
-
-    let details = document.createElement('p');
-    details.textContent = x.details;
-    div.appendChild(details);
-
-    let date = document.createElement('p');
-    date.textContent = x.date ? 'Due: ' + x.date : 'No due date';
-    div.appendChild(date);
-
-    let done = document.createElement('input');
-    done.type = 'checkbox';
-    done.checked = x.done;
-    done.onchange = () => {
-      items[i].done = done.checked;
-      localStorage.setItem('homework',JSON.stringify(items));
-      renderHomework();
-    };
-    div.appendChild(done);
-    div.append(' Completed');
-
-    let remove = document.createElement('button');
-    remove.textContent = 'Delete';
-    remove.onclick = () => {
-      items.splice(i,1);
-      localStorage.setItem('homework',JSON.stringify(items));
-      renderHomework();
-    };
-    div.appendChild(remove);
-    homeworkList.appendChild(div);
-  });
-}
-
-// MY NOTES
-function saveNote() {
-  let title = noteTitle.value.trim();
-  let content = noteContent.value.trim();
-
-  if (!title || !content) {
-    alert('Enter a title and your notes!');
-    return;
-  }
-
-  let notes = JSON.parse(
-    localStorage.getItem('myNotes') || '[]'
-  );
-
-  notes.push({title,content});
-  localStorage.setItem('myNotes',JSON.stringify(notes));
-
-  noteTitle.value = '';
-  noteContent.value = '';
-  renderNotes();
-}
-
-function renderNotes() {
-  let notes = JSON.parse(
-    localStorage.getItem('myNotes') || '[]'
-  );
-
-  notesList.innerHTML = '';
-
-  if (!notes.length) {
-    notesList.textContent = 'No notes saved.';
-    return;
-  }
-
-  notes.forEach((x,i) => {
-    let div = document.createElement('div');
-    div.className = 'card';
-
-    let heading = document.createElement('b');
-    heading.textContent = x.title;
-    div.appendChild(heading);
-
-    let body = document.createElement('p');
-    body.textContent = x.content;
-    div.appendChild(body);
-
-    let remove = document.createElement('button');
-    remove.textContent = 'Delete';
-    remove.onclick = () => {
-      notes.splice(i,1);
-      localStorage.setItem('myNotes',JSON.stringify(notes));
-      renderNotes();
-    };
-    div.appendChild(remove);
-    notesList.appendChild(div);
-  });
-}
-
-// NOTIFICATIONS
-function addNotification(message) {
-  let list = JSON.parse(
-    localStorage.getItem('notifications') || '[]'
-  );
-  list.unshift({
-    message: message,
-    date: new Date().toLocaleString()
-  });
-  localStorage.setItem('notifications',JSON.stringify(list));
-  renderNotifications();
-}
-
-function renderNotifications() {
-  let list = JSON.parse(
-    localStorage.getItem('notifications') || '[]'
-  );
-
-  notificationList.innerHTML = '';
-
-  if (!list.length) {
-    notificationList.textContent = 'No new notifications.';
-    return;
-  }
-
-  list.forEach(x => {
-    let div = document.createElement('div');
-    div.className = 'card';
-
-    let message = document.createElement('p');
-    message.textContent = x.message;
-    div.appendChild(message);
-
-    let date = document.createElement('small');
-    date.textContent = x.date;
-    div.appendChild(date);
-
-    notificationList.appendChild(div);
-  });
-}
-
-// THEME
-function toggleTheme() {
-  document.body.classList.toggle('dark');
-
-  let dark = document.body.classList.contains('dark');
-  document.body.style.background = dark ? '#171526' : 'var(--bg)';
-  document.body.style.color = dark ? 'white' : 'var(--text)';
-
-  document.querySelectorAll('.card').forEach(card => {
-    card.style.background = dark ? '#29263d' : 'white';
-    card.style.color = dark ? 'white' : 'var(--text)';
-  });
-
-  localStorage.setItem('darkTheme',dark);
-}
-
-function loadTheme() {
-  if (localStorage.getItem('darkTheme') === 'true') {
-    toggleTheme();
-  }
-}
-
-// CLEAR DATA
-function clearData() {
-  if (!confirm('Are you sure you want to clear all Easy XM data?'))
-    return;
-
-  localStorage.clear();
-  location.reload();
-}
-
-// INITIALIZE EVERYTHING
-function initializeEasyXM() {
-  updateResults();
-  updateAchievements();
-  renderHomework();
+// STARTUP
+window.addEventListener('DOMContentLoaded', () => {
+  checkLogin();
+  loadRewards();
   renderNotes();
   renderNotifications();
   loadTheme();
-}
+});
 
-// START
-initializeEasyXM();
+// END OF PART 8
 
 </script>
 
-<footer>
-  <p>Easy XM — Learn • Practise • Succeed</p>
-  <small>Student Learning Portal</small>
-</footer>
-
 </main>
 </div>
+</div>
+
 </body>
 </html>
-
-
-<main>
