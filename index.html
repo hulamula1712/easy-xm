@@ -4,1398 +4,3342 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Easy XM</title>
+<title>Easy XM | Learn · Practice · Excel</title>
+
 <style>
-:root{
- --purple:#7561d8;
- --deep:#4f3da8;
- --lav:#f1edff;
- --bg:#f8f7fc;
- --ink:#29243e;
- --muted:#77718c;
- --white:#fff;
-}
-*{box-sizing:border-box}
-body{
- margin:0;
- background:var(--bg);
- color:var(--ink);
- font:15px Arial,sans-serif;
-}
-button,input,select,textarea{font:inherit}
-button{
- border:0;
- cursor:pointer;
- border-radius:12px;
- padding:11px 14px;
- background:var(--lav);
- color:var(--deep);
- font-weight:600;
-}
-button.primary{
- background:var(--purple);
- color:white;
-}
-input,select,textarea{
- width:100%;
- padding:12px;
- border:1px solid #e3dff0;
- border-radius:11px;
- margin:7px 0;
- background:white;
- color:var(--ink);
-}
-textarea{min-height:100px}
-.hidden{display:none!important}
-.wrap{max-width:1050px;margin:auto;padding:18px}
-.card{
- background:white;
- border:1px solid #eeeaf7;
- border-radius:18px;
- padding:17px;
- margin:12px 0;
- box-shadow:0 5px 18px #3020600a;
-}
-h1,h2,h3,p{margin-top:0}
-h2{font-size:21px}
-.muted{color:var(--muted);font-size:13px}
-#loginScreen{
- min-height:100vh;
- display:grid;
- place-items:center;
- padding:20px;
- background:linear-gradient(145deg,#f4f0ff,#fff);
-}
-.login-card{
- width:min(420px,100%);
- background:white;
- border-radius:24px;
- padding:28px;
- box-shadow:0 15px 50px #46358b18;
-}
-.wordmark{
- font-size:25px;
- font-weight:800;
- letter-spacing:-1px;
- color:var(--deep);
-}
-.wordmark span{color:var(--purple)}
-#app{display:none}
-.topbar{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:12px;
- margin-bottom:22px;
-}
-.top-actions{display:flex;align-items:center;gap:12px}
-.icon-btn{
- width:42px;height:42px;
- border-radius:50%;
- display:grid;place-items:center;
- background:white;font-size:19px;
- position:relative;
-}
-.dot{
- position:absolute;right:7px;top:6px;
- width:8px;height:8px;
- background:#ed6b86;border-radius:50%;
-}
-.avatar{
- width:42px;height:42px;
- border-radius:50%;
- background:#e8e1ff;
- color:var(--deep);
- font-weight:700;
- display:grid;place-items:center;
- cursor:pointer;border:2px solid white;
-}
-.welcome{color:var(--muted);margin-bottom:18px}
-.reward-grid{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:11px;
-}
-.reward{
- padding:16px 10px;
- text-align:center;
- border-radius:17px;
- background:white;
- border:1px solid #eeeaf7;
-}
-.reward strong{
- display:block;font-size:25px;
- color:var(--deep);margin:7px 0;
-}
-.reward small{color:var(--muted)}
-.progress{
- height:8px;background:#e9e4f7;
- border-radius:20px;overflow:hidden;
- margin-top:12px;
-}
-.progress>div{
- height:100%;width:0;
- background:var(--purple);
- border-radius:20px;
-}
-.quick-grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:12px;
-}
-.quick{
- display:flex;align-items:center;
- gap:12px;text-align:left;
- background:white;
- border:1px solid #eeeaf7;
- padding:16px;min-height:76px;
- color:var(--ink);
-}
-.quick .symbol{
- width:39px;height:39px;
- border-radius:12px;
- background:var(--lav);
- display:grid;place-items:center;
- font-size:19px;
-}
-.page{display:none}
-.page.active{display:block}
-.bottom-nav{
- position:fixed;bottom:0;left:0;right:0;
- background:#ffffffed;
- backdrop-filter:blur(12px);
- border-top:1px solid #eeeaf7;
- display:flex;justify-content:space-around;
- padding:9px 5px calc(9px + env(safe-area-inset-bottom));
- z-index:5;
-}
-.bottom-nav button{
- background:transparent;padding:7px 12px;
- color:#89839a;font-size:12px;
-}
-.bottom-nav button.active{
- color:var(--deep);background:var(--lav);
-}
-main{padding-bottom:90px}
-.row{display:flex;gap:9px;align-items:center}
-.row>*{flex:1}
-.list-item{
- padding:12px;
- border-bottom:1px solid #eeeaf7;
-}
-.question{
- padding:13px;
- background:#faf9ff;
- border-radius:12px;
- margin:9px 0;
-}
-.dark{
- --bg:#171526;
- --ink:#f5f2ff;
- --muted:#b7b0ca;
-}
-.dark .card,.dark .reward,.dark .quick,
-.dark .bottom-nav,.dark .icon-btn{
- background:#28253b;
- color:var(--ink);
- border-color:#39344f;
-}
-.dark input,.dark select,.dark textarea{
- background:#28253b;
- color:white;
- border-color:#49435e;
-}
-@media(max-width:560px){
- .wrap{padding:14px}
- .reward-grid{gap:7px}
- .reward{padding:13px 5px}
- .reward strong{font-size:21px}
- .quick{padding:12px 10px;font-size:13px}
- .quick .symbol{width:34px;height:34px}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --purple:#7950B5;
+  --dark:#57358C;
+  --light:#F5F0FC;
+  --pale:#EDE4F8;
+  --white:#FFFFFF;
+  --text:#292333;
+  --muted:#81798C;
+  --border:#E9E2F0;
+  --success:#299B70;
+  --danger:#D95364;
 }
 
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
 
-/* TWO-COLUMN HOMEPAGE */
+body {
+  font-family:'Inter',sans-serif;
+  background:#F8F6FB;
+  color:var(--text);
+  min-height:100vh;
+}
 
-.feature-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+button,input,textarea,select {
+  font:inherit;
+}
+
+button {
+  cursor:pointer;
+}
+
+button:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+.hidden {
+  display:none !important;
+}
+
+/* LOGIN PAGE */
+
+#loginPage {
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:25px;
+  background:linear-gradient(135deg,#F7F2FD,#EAE0F7);
+}
+
+.login-container {
+  width:100%;
+  max-width:460px;
+  background:white;
+  border-radius:22px;
+  padding:35px;
+  box-shadow:0 12px 45px rgba(70,40,110,.10);
+}
+
+.login-logo {
+  display:block;
+  width:175px;
+  max-width:80%;
+  height:auto;
+  object-fit:contain;
+  margin:0 auto 20px;
+}
+
+.login-heading {
+  text-align:center;
+  font-size:27px;
+  color:var(--dark);
+  font-weight:800;
+  margin-bottom:8px;
+}
+
+.login-subtitle {
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:28px;
+}
+
+.login-label {
+  display:block;
+  font-size:13px;
+  font-weight:600;
+  margin:17px 0 8px;
+}
+
+.login-input-wrap {
+  display:flex;
+  align-items:center;
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:0 13px;
+  background:#FCFAFE;
+}
+
+.login-input-wrap input {
+  width:100%;
+  border:0;
+  outline:0;
+  padding:14px 4px;
+  background:transparent;
+  color:var(--text);
+  font-size:14px;
+}
+
+.login-input-wrap:focus-within {
+  border-color:var(--purple);
+}
+
+.show-password {
+  border:0;
+  background:transparent;
+  color:var(--purple);
+  font-size:12px;
+  font-weight:600;
+}
+
+.forgot-link {
+  display:block;
+  text-align:right;
+  color:var(--purple);
+  font-size:12px;
+  margin:12px 0 20px;
+  cursor:pointer;
+}
+
+.primary-btn {
+  width:100%;
+  border:0;
+  border-radius:11px;
+  padding:14px;
+  background:var(--purple);
+  color:white;
+  font-weight:700;
+  transition:.2s;
+}
+
+.primary-btn:hover {
+  background:var(--dark);
+}
+
+.google-btn {
+  width:100%;
+  padding:13px;
+  margin-top:13px;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:11px;
+  color:var(--text);
+  font-weight:600;
+}
+
+.login-divider {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin:20px 0;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.login-divider::before,
+.login-divider::after {
+  content:"";
+  height:1px;
+  background:var(--border);
+  flex:1;
+}
+
+.create-account {
+  text-align:center;
+  font-size:13px;
+  margin-top:22px;
+  color:var(--muted);
+}
+
+.create-account span {
+  color:var(--purple);
+  font-weight:700;
+  cursor:pointer;
+}
+
+.login-error {
+  color:var(--danger);
+  font-size:12px;
+  margin-top:12px;
+  text-align:center;
+}
+
+/* COMMON APP STYLES */
+
+.app-page {
+  min-height:100vh;
+  padding-bottom:85px;
+}
+
+.card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:18px;
+}
+
+.section-title {
+  font-size:19px;
+  font-weight:700;
+  margin-bottom:16px;
+}
+
+.purple {
+  color:var(--purple);
+}
+
+.muted {
+  color:var(--muted);
+  font-size:13px;
+}
+
+input:focus,textarea:focus,select:focus {
+  outline-color:var(--purple);
+}
+
+@media(max-width:480px) {
+  .login-container {
+    padding:25px 20px;
+    border-radius:17px;
+  }
+
+  .login-heading {
+    font-size:24px;
+  }
+}
+
+ 
+/* FULL SCREEN LOGIN LAYOUT */
+
+#loginPage,
+#signupPage,
+#forgotPage {
+  min-height:100vh;
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:30px 20px;
+  box-sizing:border-box;
+}
+
+#loginPage.hidden,
+#signupPage.hidden,
+#forgotPage.hidden {
+  display:none !important;
+}
+
+.login-container {
+  width:100%;
+  max-width:460px;
+  margin:auto;
+}
+
+</style>
+</head>
+ 
+<body>
+
+<!-- LOGIN PAGE -->
+<section id="loginPage">
+
+  <div class="login-container">
+
+    <img
+      src="easy-xm-logo.png"
+      class="login-logo"
+      alt="Easy XM Logo"
+    >
+
+    <h1 class="login-heading">
+      Welcome to Easy XM!
+    </h1>
+
+    <p class="login-subtitle">
+      Learn · Practice · Excel
+    </p>
+
+    <form id="loginForm">
+
+      <label class="login-label">
+        Email Address
+      </label>
+
+      <div class="login-input-wrap">
+        <input
+          type="email"
+          id="emailInput"
+          placeholder="Enter your email"
+          required
+        >
+      </div>
+
+      <label class="login-label">
+        Password
+      </label>
+
+      <div class="login-input-wrap">
+        <input
+          type="password"
+          id="passwordInput"
+          placeholder="Enter your password"
+          required
+        >
+
+        <button
+          type="button"
+          class="show-password"
+          id="togglePassword"
+        >
+          Show
+        </button>
+      </div>
+
+      <span
+        class="forgot-link"
+        id="forgotLink"
+      >
+        Forgot password?
+      </span>
+
+      <button
+        type="submit"
+        class="primary-btn"
+      >
+        Log In
+      </button>
+
+      <p
+        class="login-error"
+        id="loginError"
+      ></p>
+
+    </form>
+
+    <div class="login-divider">
+      OR
+    </div>
+
+    <button
+      class="google-btn"
+      id="googleBtn"
+      type="button"
+    >
+      Continue with Google
+    </button>
+
+    <div class="create-account">
+      Don't have an account?
+      <span id="createAccount">
+        Create Account
+      </span>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- CREATE ACCOUNT PAGE -->
+<section id="signupPage" class="hidden">
+
+  <div class="login-container">
+
+    <img
+      src="easy-xm-logo.png"
+      class="login-logo"
+      alt="Easy XM Logo"
+    >
+
+    <h2 class="login-heading">
+      Create Account
+    </h2>
+
+    <p class="login-subtitle">
+      Join Easy XM
+    </p>
+
+    <form id="signupForm">
+
+      <label class="login-label">
+        Student Name
+      </label>
+
+      <div class="login-input-wrap">
+        <input
+          type="text"
+          id="signupName"
+          placeholder="Your name"
+          required
+        >
+      </div>
+
+      <label class="login-label">
+        Email Address
+      </label>
+
+      <div class="login-input-wrap">
+        <input
+          type="email"
+          id="signupEmail"
+          placeholder="Your email"
+          required
+        >
+      </div>
+
+      <label class="login-label">
+        Password
+      </label>
+
+      <div class="login-input-wrap">
+        <input
+          type="password"
+          id="signupPassword"
+          placeholder="Create password"
+          minlength="8"
+          required
+        >
+      </div>
+
+      <button
+        type="submit"
+        class="primary-btn"
+        style="margin-top:22px"
+      >
+        Create Account
+      </button>
+
+      <p id="signupError" class="login-error"></p>
+
+    </form>
+
+    <div class="create-account">
+      Already registered?
+      <span id="backToLogin">
+        Log In
+      </span>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- FORGOT PASSWORD PAGE -->
+<section id="forgotPage" class="hidden">
+
+  <div class="login-container">
+
+    <h2 class="login-heading">
+      Reset Password
+    </h2>
+
+    <p class="login-subtitle">
+      Enter your registered email address.
+    </p>
+
+    <form id="resetForm">
+
+      <label class="login-label">
+        Email Address
+      </label>
+
+      <div class="login-input-wrap">
+        <input
+          type="email"
+          id="resetEmail"
+          placeholder="Enter your email"
+          required
+        >
+      </div>
+
+      <button
+        type="submit"
+        class="primary-btn"
+        style="margin-top:22px"
+      >
+        Send Reset Link
+      </button>
+
+      <p id="resetMessage" class="login-error"></p>
+
+    </form>
+
+    <div class="create-account">
+      <span id="resetBack">
+        Back to Login
+      </span>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- MAIN APPLICATION -->
+<main id="appRoot" class="hidden app-page">
+
+  
+<style>
+/* =====================================
+   EASY XM — PART 3
+   CUSTOM LAVENDER DASHBOARD
+===================================== */
+
+#home {
   width: 100%;
-  align-items: stretch;
-}
-
-.feature-card {
-  width: 100%;
-  min-width: 0;
+  min-height: 100vh;
+  padding: 28px;
+  margin: 0;
+  background: #f8f7fc;
+  color: #30283c;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
   box-sizing: border-box;
-  min-height: 125px;
-  border-radius: 18px;
-  padding: 18px 12px;
+  overflow-x: hidden;
+}
+
+#home *,
+#home *::before,
+#home *::after {
+  box-sizing: border-box;
+}
+
+#home button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+#home svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* HEADER */
+
+#home .xm-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 32px;
+}
+
+#home .xm-brand {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: #7551aa;
+}
+
+#home .xm-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+#home .xm-icon-button {
+  width: 44px;
+  height: 44px;
+  background: white;
+  color: #7654a9;
+  border: 1px solid #eee8f5;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+#home .xm-notification-dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d879a4;
+  top: 8px;
+  right: 8px;
+}
+
+#home .xm-profile-button {
+  width: 46px;
+  height: 46px;
+  border-radius: 15px;
+  overflow: hidden;
+  padding: 0;
+  border: 2px solid #e5d9f2;
+  background: #eee5f8;
+  display: grid;
+  place-items: center;
+}
+
+#home .xm-profile-button img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#home .xm-profile-fallback {
+  color: #7551aa;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+/* INTRODUCTION */
+
+#home .xm-intro {
+  margin-bottom: 26px;
+}
+
+#home .xm-intro h1 {
+  font-size: clamp(26px, 4vw, 35px);
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin: 0 0 8px;
+}
+
+#home .xm-intro p {
+  margin: 0;
+  color: #92899e;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* LAYOUT */
+
+#home .xm-dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(245px, .85fr);
+  gap: 22px;
+  align-items: start;
+}
+
+#home .xm-main-column,
+#home .xm-side-column {
+  min-width: 0;
+}
+
+/* CARDS */
+
+#home .xm-card {
+  background: #fff;
+  border: 1px solid #eee9f5;
+  border-radius: 20px;
+  padding: 21px;
+  margin-bottom: 20px;
+  box-shadow: 0 5px 24px rgba(63, 42, 91, .035);
+}
+
+#home .xm-section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 19px;
+}
+
+#home .xm-section-title h2 {
+  font-size: 17px;
+  font-weight: 750;
+  margin: 0;
+}
+
+#home .xm-section-title span {
+  color: #a096aa;
+  font-size: 11px;
+}
+
+/* ACHIEVEMENTS */
+
+#home .xm-reward-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+#home .xm-reward-box {
+  padding: 17px 8px;
+  border-radius: 16px;
+  background: #f7f2fc;
   text-align: center;
+}
+
+#home .xm-reward-box:nth-child(2) {
+  background: #f1effa;
+}
+
+#home .xm-reward-box:nth-child(3) {
+  background: #fbf1f6;
+}
+
+#home .xm-reward-icon {
+  width: 37px;
+  height: 37px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  margin: 0 auto 9px;
+  color: #7954ad;
+  background: white;
+}
+
+#home .xm-reward-box strong {
+  display: block;
+  font-size: 23px;
+  color: #68458f;
+}
+
+#home .xm-reward-box small {
+  display: block;
+  margin-top: 5px;
+  font-size: 11px;
+  color: #978ca2;
+}
+
+/* PROGRESS */
+
+#home .xm-progress-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+
+#home .xm-progress-info strong {
+  color: #7853a9;
+}
+
+#home .xm-progress-track {
+  width: 100%;
+  height: 9px;
+  background: #eee9f5;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+#home .xm-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #b49bd9, #7651aa);
+  border-radius: 20px;
+  transition: width .3s ease;
+}
+
+/* QUICK ACCESS */
+
+#home .xm-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+
+#home .xm-quick-item {
+  min-width: 0;
+  min-height: 112px;
+  padding: 16px 8px;
+  border: 1px solid #eee9f5;
+  border-radius: 17px;
+  background: white;
+  color: #383044;
+  text-align: center;
+  transition: .2s ease;
+}
+
+#home .xm-quick-item:hover {
+  background: #f9f5ff;
+  border-color: #d3c2e9;
+  transform: translateY(-3px);
+}
+
+#home .xm-quick-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 10px;
+  border-radius: 14px;
+  background: #f2ebfa;
+  color: #7652aa;
+}
+
+#home .xm-quick-item:nth-child(2) .xm-quick-icon,
+#home .xm-quick-item:nth-child(5) .xm-quick-icon {
+  background: #f8edf4;
+  color: #a15d86;
+}
+
+#home .xm-quick-item:nth-child(3n) .xm-quick-icon {
+  background: #f0effa;
+  color: #6e62a5;
+}
+
+#home .xm-quick-item strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* AWARDS */
+
+#home .xm-award-card {
+  background: linear-gradient(135deg, #7050a3, #9a7bc2);
+  color: white;
+  border-radius: 20px;
+  padding: 23px;
+  margin-bottom: 20px;
+}
+
+#home .xm-award-card h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+#home .xm-award-card p {
+  margin: 0;
+  color: #eee5fa;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+#home .xm-award-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  gap: 10px;
+}
+
+#home .xm-award-total strong {
+  font-size: 29px;
+}
+
+#home .xm-award-total span {
+  font-size: 11px;
+  color: #eee5fa;
+}
+
+/* SIDE STATISTICS */
+
+#home .xm-side-stat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid #f0edf4;
+}
+
+#home .xm-side-stat:last-child {
+  border-bottom: none;
+}
+
+#home .xm-side-stat-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 13px;
+  background: #f3edfa;
+  color: #7652aa;
+  display: grid;
+  place-items: center;
+}
+
+#home .xm-side-stat strong {
+  display: block;
+  font-size: 13px;
+}
+
+#home .xm-side-stat small {
+  display: block;
+  color: #9b92a5;
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+/* BOTTOM MENU */
+
+#home .xm-bottom-menu {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+  background: white;
+  border: 1px solid #eee9f5;
+  border-radius: 19px;
+  padding: 12px 7px;
+  margin-top: 8px;
+  box-shadow: 0 5px 22px rgba(65, 42, 103, .04);
+}
+
+#home .xm-bottom-menu button {
+  border: none;
+  background: transparent;
+  color: #9991a2;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
+  padding: 8px 2px;
+  font-size: 10px;
+  font-weight: 600;
 }
 
-.feature-card h3,
-.feature-card p {
-  margin: 0;
-  text-align: center;
+#home .xm-bottom-menu button.active {
+  color: #7652aa;
 }
 
-.feature-card p {
-  line-height: 1.5;
+#home .xm-bottom-menu button.active svg {
+  stroke-width: 2.3;
 }
- 
+
+#home .xm-bottom-menu button.exit {
+  color: #c16c87;
+}
+
+/* MOBILE */
+
+@media(max-width: 760px) {
+  #home {
+    padding: 19px 14px 24px;
+  }
+
+  #home .xm-dashboard-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  #home .xm-card {
+    padding: 17px;
+  }
+
+  #home .xm-quick-grid {
+    gap: 9px;
+  }
+
+  #home .xm-quick-item {
+    min-height: 105px;
+    padding: 13px 5px;
+  }
+
+  #home .xm-quick-item strong {
+    font-size: 11px;
+  }
+
+  #home .xm-bottom-menu {
+    padding: 10px 3px;
+  }
+
+  #home .xm-bottom-menu button {
+    font-size: 9px;
+  }
+}
+
+@media(max-width: 350px) {
+  #home .xm-quick-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 </style>
-</head>
-<body>
 
-<!-- PART 2: LOGIN PAGE + APP HEADER -->
+<!-- =====================================
+     HOME DASHBOARD
+===================================== -->
 
-<section id="loginScreen">
-  <div class="login-card">
-    <div class="wordmark">Easy <span>XM</span></div>
+<section id="home" class="page active">
 
-    <p class="muted" style="margin-top:8px">
-      Your learning space. Your progress.
-    </p>
+  <!-- HEADER -->
+  <header class="xm-header">
 
-    <h2 style="margin-top:28px">Welcome back</h2>
-    <p class="muted">
-      Log in to continue to your student dashboard.
-    </p>
+    <div class="xm-brand">Easy XM</div>
 
-    <input id="loginName" placeholder="Student name">
-    <input id="loginPassword" type="password"
-      placeholder="Password">
+    <div class="xm-header-actions">
 
-    <button class="primary" style="width:100%;margin-top:8px"
-      onclick="login()">Log in</button>
+      <!-- NOTIFICATIONS -->
+      <button class="xm-icon-button"
+        onclick="showPage('notifications')"
+        aria-label="Notifications">
 
-    <p id="loginMessage" class="muted"
-      style="margin-top:12px"></p>
+        <svg viewBox="0 0 24 24">
+          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+          <path d="M10 21h4"/>
+        </svg>
 
-    <div class="muted">
-      New here?
-      <button onclick="signup()">Create account</button>
+        <span class="xm-notification-dot"></span>
+      </button>
+
+      <!-- STUDENT PROFILE PICTURE -->
+      <button class="xm-profile-button"
+        onclick="showPage('profile')"
+        aria-label="Open student profile">
+
+        <img id="easyXMAvatar"
+          src=""
+          alt="Student profile picture"
+          style="display:none;">
+
+        <span class="xm-profile-fallback"
+          id="easyXMAvatarFallback">S</span>
+
+      </button>
+
+    </div>
+  </header>
+
+  <!-- INTRO -->
+  <div class="xm-intro">
+    <h1>Your Learning Space</h1>
+    <p>Everything you need to study, all in one place.</p>
+  </div>
+
+  <div class="xm-dashboard-grid">
+
+    <!-- MAIN COLUMN -->
+    <div class="xm-main-column">
+
+      <!-- REWARDS -->
+      <div class="xm-card">
+
+        <div class="xm-section-title">
+          <h2>Your Achievements</h2>
+          <span>Keep progressing</span>
+        </div>
+
+        <div class="xm-reward-grid">
+
+          <div class="xm-reward-box">
+            <div class="xm-reward-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 2v20M17 5H9a3 3 0 0 0 0 6h6a3 3 0 0 1 0 6H6"/>
+              </svg>
+            </div>
+            <strong id="studentPoints">0</strong>
+            <small>Points</small>
+          </div>
+
+          <div class="xm-reward-box">
+            <div class="xm-reward-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/>
+                <path d="M7 6H4v2a4 4 0 0 0 4 4M17 6h3v2a4 4 0 0 1-4 4"/>
+              </svg>
+            </div>
+            <strong id="studentMedals">0</strong>
+            <small>Medals</small>
+          </div>
+
+          <div class="xm-reward-box">
+            <div class="xm-reward-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/>
+              </svg>
+            </div>
+            <strong id="studentAwards">0</strong>
+            <small>Big Awards</small>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- PROGRESS -->
+      <div class="xm-card">
+
+        <div class="xm-section-title">
+          <h2>Study Progress</h2>
+          <span id="progressPercentage">0%</span>
+        </div>
+
+        <div class="xm-progress-info">
+          <span>Your learning journey</span>
+          <strong id="progressLabel">Getting started</strong>
+        </div>
+
+        <div class="xm-progress-track">
+          <div class="xm-progress-fill"
+            id="studyProgress"></div>
+        </div>
+
+      </div>
+
+      <!-- QUICK ACCESS -->
+      <div class="xm-card">
+
+        <div class="xm-section-title">
+          <h2>Quick Access</h2>
+          <span>Explore your tools</span>
+        </div>
+
+        <div class="xm-quick-grid">
+
+          <!-- HOMEWORK HELP -->
+          <button class="xm-quick-item"
+            onclick="showPage('homework')">
+
+            <div class="xm-quick-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 3v3M5.6 5.6l2.1 2.1M3 12h3"/>
+                <path d="M12 8a4 4 0 1 0 0 8"/>
+                <path d="M12 12h8v9H8v-5"/>
+                <path d="M14 16h3M14 19h3"/>
+              </svg>
+            </div>
+            <strong>Homework Help</strong>
+          </button>
+
+          <!-- STUDY BUDDY -->
+          <button class="xm-quick-item"
+            onclick="showPage('studybuddy')">
+
+            <div class="xm-quick-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 3a9 9 0 0 0-9 9v6a2 2 0 0 0 2 2h3v-7H5"/>
+                <path d="M12 3a9 9 0 0 1 9 9v6a2 2 0 0 1-2 2h-3v-7h3"/>
+                <path d="M9 21h6"/>
+              </svg>
+            </div>
+            <strong>Study Buddy</strong>
+          </button>
+
+          <!-- EXAMS -->
+          <button class="xm-quick-item"
+            onclick="showPage('exam')">
+
+            <div class="xm-quick-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M8 3h8l4 4v14H4V3z"/>
+                <path d="M8 3v5h8V3M8 13h8M8 17h5"/>
+              </svg>
+            </div>
+            <strong>Exams</strong>
+          </button>
+
+          <!-- TEXTBOOKS -->
+          <button class="xm-quick-item"
+            onclick="showPage('textbooks')">
+
+            <div class="xm-quick-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H12v17H5.5A2.5 2.5 0 0 0 3 22z"/>
+                <path d="M21 5.5A2.5 2.5 0 0 0 18.5 3H12v17h6.5a2.5 2.5 0 0 1 2.5 2z"/>
+              </svg>
+            </div>
+            <strong>NCTB Books</strong>
+          </button>
+
+          <!-- NOTES -->
+          <button class="xm-quick-item"
+            onclick="showPage('notes')">
+
+            <div class="xm-quick-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M6 3h12a2 2 0 0 1 2 2v14l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2z"/>
+                <path d="M8 8h8M8 12h8"/>
+              </svg>
+            </div>
+            <strong>My Notes</strong>
+          </button>
+
+          <!-- QUIZZES -->
+          <button class="xm-quick-item"
+            onclick="showPage('mcq')">
+
+            <div class="xm-quick-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M9 4h6M9 2h6v4H9z"/>
+                <rect x="4" y="4" width="16" height="18" rx="2"/>
+                <path d="m8 12 2 2 5-5M8 18h8"/>
+              </svg>
+            </div>
+            <strong>Quizzes</strong>
+          </button>
+
+          <!-- CQ -->
+          <button class="xm-quick-item"
+            onclick="showPage('cq')">
+
+            <div class="xm-quick-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M4 4h16v13H9l-5 4z"/>
+                <path d="M8 9h8M8 13h5"/>
+              </svg>
+            </div>
+            <strong>CQ Practice</strong>
+          </button>
+
+          <!-- SQ -->
+          <button class="xm-quick-item"
+            onclick="showPage('sq')">
+
+            <div class="xm-quick-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M5 4h14v16H5z"/>
+                <path d="M8 8h8M8 12h8M8 16h5"/>
+              </svg>
+            </div>
+            <strong>SQ Practice</strong>
+          </button>
+
+          <!-- MCQ -->
+          <button class="xm-quick-item"
+            onclick="showPage('mcq')">
+
+            <div class="xm-quick-icon">
+              <svg viewBox="0 0 24 24">
+                <circle cx="8" cy="8" r="2"/>
+                <circle cx="8" cy="16" r="2"/>
+                <path d="M14 8h5M14 16h5"/>
+              </svg>
+            </div>
+            <strong>MCQ Practice</strong>
+          </button>
+
+        </div>
+      </div>
+
     </div>
 
-    <p class="muted" style="margin-top:18px">
-      Demo account data is stored on this device.
-      Secure Google/Firebase sign-in is not connected yet.
-    </p>
-  </div>
-</section>
+    <!-- SIDE COLUMN -->
+    <aside class="xm-side-column">
 
-<!-- MAIN APP -->
+      <!-- AWARDS -->
+      <div class="xm-award-card">
+        <h3>Your Big Awards</h3>
+        <p>Collect medals and turn your achievements into big awards.</p>
 
-<div id="app">
-  <div class="wrap">
+        <div class="xm-award-total">
+          <strong id="bigAwardCount">0</strong>
+          <span>Big Awards earned</span>
+        </div>
+      </div>
 
-    <header class="topbar">
-      <div class="wordmark">Easy <span>XM</span></div>
+      <!-- REWARD RULES -->
+      <div class="xm-card">
 
-      <div class="top-actions">
-        <button class="icon-btn"
-          aria-label="Notifications"
-          onclick="showPage('notifications')">
-          🔔<i class="dot"></i>
+        <div class="xm-section-title">
+          <h2>Reward Goals</h2>
+        </div>
+
+        <div class="xm-side-stat">
+          <div class="xm-side-stat-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2v20M17 5H9a3 3 0 0 0 0 6h6a3 3 0 0 1 0 6H6"/>
+            </svg>
+          </div>
+          <div>
+            <strong>20 Points</strong>
+            <small>Earn 1 Medal</small>
+          </div>
+        </div>
+
+        <div class="xm-side-stat">
+          <div class="xm-side-stat-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/>
+              <path d="M7 6H4v2a4 4 0 0 0 4 4M17 6h3v2a4 4 0 0 1-4 4"/>
+            </svg>
+          </div>
+          <div>
+            <strong>10 Medals</strong>
+            <small>Earn 1 Big Award</small>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ACCOUNT SHORTCUTS -->
+      <div class="xm-card">
+
+        <div class="xm-section-title">
+          <h2>Account</h2>
+        </div>
+
+        <div class="xm-side-stat">
+          <div class="xm-side-stat-icon">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M4 21a8 8 0 0 1 16 0"/>
+            </svg>
+          </div>
+          <div>
+            <strong>My Profile</strong>
+            <small>Manage your student account</small>
+          </div>
+        </div>
+
+        <div class="xm-side-stat">
+          <div class="xm-side-stat-icon">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="m19.4 15 .1.1-1.7 2.9-2-.1-1.5 1.1h-3.4l-1.5-1.1-2 .1-1.7-2.9.1-2-1.1-1.5v-3.4l1.1-1.5-.1-2 2.9-1.7 2 .1 1.5-1.1h3.4l1.5 1.1 2-.1 1.7 2.9-.1 2 1.1 1.5v3.4z"/>
+            </svg>
+          </div>
+          <div>
+            <strong>Settings</strong>
+            <small>Customize your account</small>
+          </div>
+        </div>
+
+        <button
+          onclick="showPage('profile')"
+          style="width:100%;margin-top:13px;padding:11px;border:1px solid #e9e1f2;border-radius:12px;background:#faf7fe;color:#7652aa;font-weight:700;">
+          Open Profile
         </button>
 
-        <button class="avatar" id="avatar"
-          aria-label="Profile"
-          onclick="showPage('profile')">S</button>
+        <button
+          onclick="showPage('settings')"
+          style="width:100%;margin-top:9px;padding:11px;border:1px solid #e9e1f2;border-radius:12px;background:#faf7fe;color:#7652aa;font-weight:700;">
+          Open Settings
+        </button>
+
       </div>
-    </header>
 
-    <main>
-
-      <!-- HOMEPAGE STARTS IN PART 3 -->
-
-<!-- PART 3: HOMEPAGE -->
-
-<section id="homePage" class="page active">
-
-  <!-- WELCOME -->
-
-  <div class="welcome-section">
-    <div>
-      <p class="muted">YOUR STUDENT SPACE</p>
-      <h1>Welcome back!</h1>
-      <p class="muted">
-        Ready to learn something new today?
-      </p>
-    </div>
-  </div>
-
-  <!-- POINTS AND AWARDS -->
-
-  <div class="stats-grid">
-
-    <div class="stat-card">
-      <span>⭐ Points</span>
-      <h2 id="points">0</h2>
-    </div>
-
-    <div class="stat-card">
-      <span>🏅 Medals</span>
-      <h2 id="medals">0</h2>
-    </div>
-
-    <div class="stat-card">
-      <span>🏆 Big Awards</span>
-      <h2 id="awards">0</h2>
-    </div>
+    </aside>
 
   </div>
 
-  <!-- WORKSPACE -->
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="xm-bottom-menu">
 
-  <h2 class="section-title">Your Workspace</h2>
+    <button class="active"
+      onclick="showPage('home')">
 
-  <div class="feature-grid">
-
-    <!-- HOMEWORK HELP -->
-
-    <button class="feature-card"
-      onclick="showPage('homework')">
-      <span>📝</span>
-      <h3>Homework Help</h3>
-      <p>Get help with homework</p>
+      <svg viewBox="0 0 24 24">
+        <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/>
+      </svg>
+      Home
     </button>
 
-    <!-- STUDY BUDDY -->
-
-    <button class="feature-card"
-      onclick="showPage('buddy')">
-      <span>🤖</span>
-      <h3>Study Buddy</h3>
-      <p>Your AI study companion</p>
+    <button onclick="showPage('rewards')">
+      <svg viewBox="0 0 24 24">
+        <path d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/>
+      </svg>
+      Rewards
     </button>
 
-    <!-- QUIZZES -->
-
-    <button class="feature-card"
-      onclick="showPage('quizzes')">
-      <span>📚</span>
-      <h3>Quizzes</h3>
-      <p>Chapter-wise practice</p>
+    <button onclick="showPage('profile')">
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="4"/>
+        <path d="M4 21a8 8 0 0 1 16 0"/>
+      </svg>
+      Profile
     </button>
 
-    <!-- EXAMS -->
-
-    <button class="feature-card"
-      onclick="showPage('exams')">
-      <span>📋</span>
-      <h3>Exam</h3>
-      <p>Prepare for exams</p>
+    <button onclick="showPage('settings')">
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19 12a7 7 0 0 0-.1-1.2l1.4-1.1-1.5-2.6-1.7.6a7 7 0 0 0-2-1.2L15 4h-3l-.2 2.5a7 7 0 0 0-2 1.2l-1.7-.6-1.5 2.6L8 10.8A7 7 0 0 0 8 13l-1.4 1.1 1.5 2.6 1.7-.6a7 7 0 0 0 2 1.2L12 20h3l.2-2.5a7 7 0 0 0 2-1.2l1.7.6 1.5-2.6-1.4-1.1A7 7 0 0 0 19 12z"/>
+      </svg>
+      Settings
     </button>
 
-    <!-- CQ -->
-
-    <button class="feature-card"
-      onclick="showPage('cq')">
-      <span>✍️</span>
-      <h3>CQ Practice</h3>
-      <p>Creative questions and answers</p>
+    <button class="exit"
+      onclick="easyXMExit()">
+      <svg viewBox="0 0 24 24">
+        <path d="M10 17l5-5-5-5M15 12H3"/>
+        <path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/>
+      </svg>
+      Exit
     </button>
 
-    <!-- SQ -->
-
-    <button class="feature-card"
-      onclick="showPage('sq')">
-      <span>📝</span>
-      <h3>SQ Practice</h3>
-      <p>Short questions and answers</p>
-    </button>
-
-    <!-- NOTES -->
-
-    <button class="feature-card"
-      onclick="showPage('notes')">
-      <span>📖</span>
-      <h3>Notes</h3>
-      <p>Your study notes</p>
-    </button>
-
-    <!-- TEXTBOOKS -->
-
-    <button class="feature-card"
-      onclick="showPage('textbooks')">
-      <span>📕</span>
-      <h3>Textbooks</h3>
-      <p>NCTB textbooks</p>
-    </button>
-
-  </div>
+  </nav>
 
 </section>
 
-<!-- END OF PART 3 -->
-
-<!-- PART 4: QUIZ, SQ AND CQ -->
-
-<!-- MCQ QUIZZES -->
-
-<section id="quizzes" class="page">
-
-  <h1>MCQ Practice</h1>
-  <p class="muted">Practice chapter-wise questions.</p>
-
-  <div class="feature-card">
-
-    <label>Select Class</label>
-    <select id="quizClass">
-      <option value="">Choose Class</option>
-      <option>Class 6</option>
-      <option>Class 7</option>
-      <option>Class 8</option>
-      <option>Class 9</option>
-      <option>Class 10</option>
-    </select>
-
-    <label>Select Subject</label>
-    <select id="quizSubject">
-      <option value="">Choose Subject</option>
-      <option>Bangla</option>
-      <option>English</option>
-      <option>Mathematics</option>
-      <option>Science</option>
-      <option>BGS</option>
-      <option>ICT</option>
-      <option>Islam</option>
-    </select>
-
-    <label>Select Chapter</label>
-    <select id="quizChapter">
-      <option value="">Choose Chapter</option>
-      <option value="1">Chapter 1</option>
-      <option value="2">Chapter 2</option>
-      <option value="3">Chapter 3</option>
-      <option value="4">Chapter 4</option>
-      <option value="5">Chapter 5</option>
-      <option value="6">Chapter 6</option>
-      <option value="7">Chapter 7</option>
-      <option value="8">Chapter 8</option>
-      <option value="9">Chapter 9</option>
-      <option value="10">Chapter 10</option>
-    </select>
-
-    <button class="primary"
-      onclick="startQuiz()">
-      Start Quiz
-    </button>
-
-  </div>
-
-  <div id="quizArea"></div>
-  <div id="quizResult"></div>
-
-</section>
-
-
-<!-- SQ PRACTICE -->
-
-<section id="sq" class="page">
-
-  <h1>SQ Practice</h1>
-  <p class="muted">Practice short questions.</p>
-
-  <div class="feature-card">
-
-    <label>Select Class</label>
-    <select id="sqClass">
-      <option value="">Choose Class</option>
-      <option>Class 6</option>
-      <option>Class 7</option>
-      <option>Class 8</option>
-      <option>Class 9</option>
-      <option>Class 10</option>
-    </select>
-
-    <label>Select Subject</label>
-    <select id="sqSubject">
-      <option value="">Choose Subject</option>
-      <option>Bangla</option>
-      <option>English</option>
-      <option>Mathematics</option>
-      <option>Science</option>
-      <option>BGS</option>
-      <option>ICT</option>
-      <option>Islam</option>
-    </select>
-
-    <label>Select Chapter</label>
-    <select id="sqChapter">
-      <option value="">Choose Chapter</option>
-      <option value="1">Chapter 1</option>
-      <option value="2">Chapter 2</option>
-      <option value="3">Chapter 3</option>
-      <option value="4">Chapter 4</option>
-      <option value="5">Chapter 5</option>
-      <option value="6">Chapter 6</option>
-      <option value="7">Chapter 7</option>
-      <option value="8">Chapter 8</option>
-      <option value="9">Chapter 9</option>
-      <option value="10">Chapter 10</option>
-    </select>
-
-    <button class="primary"
-      onclick="openQuestionType('sq')">
-      Find SQ Questions
-    </button>
-
-  </div>
-
-  <div id="sqQuestions"></div>
-
-</section>
-
-
-<!-- CQ PRACTICE -->
-
-<section id="cq" class="page">
-
-  <h1>CQ Practice</h1>
-  <p class="muted">Practice creative questions.</p>
-
-  <div class="feature-card">
-
-    <label>Select Class</label>
-    <select id="cqClass">
-      <option value="">Choose Class</option>
-      <option>Class 6</option>
-      <option>Class 7</option>
-      <option>Class 8</option>
-      <option>Class 9</option>
-      <option>Class 10</option>
-    </select>
-
-    <label>Select Subject</label>
-    <select id="cqSubject">
-      <option value="">Choose Subject</option>
-      <option>Bangla</option>
-      <option>English</option>
-      <option>Mathematics</option>
-      <option>Science</option>
-      <option>BGS</option>
-      <option>ICT</option>
-      <option>Islam</option>
-    </select>
-
-    <label>Select Chapter</label>
-    <select id="cqChapter">
-      <option value="">Choose Chapter</option>
-      <option value="1">Chapter 1</option>
-      <option value="2">Chapter 2</option>
-      <option value="3">Chapter 3</option>
-      <option value="4">Chapter 4</option>
-      <option value="5">Chapter 5</option>
-      <option value="6">Chapter 6</option>
-      <option value="7">Chapter 7</option>
-      <option value="8">Chapter 8</option>
-      <option value="9">Chapter 9</option>
-      <option value="10">Chapter 10</option>
-    </select>
-
-    <button class="primary"
-      onclick="openQuestionType('cq')">
-      Find CQ Questions
-    </button>
-
-  </div>
-
-  <div id="cqQuestions"></div>
-
-</section>
-
-<!-- PART 5: EXAM, NOTES AND TEXTBOOKS -->
-
-<!-- EXAM PAGE -->
-
-<section id="exams" class="page">
-
-  <h1>Exam Preparation</h1>
-  <p class="muted">Prepare for your school exams.</p>
-
-  <div class="feature-card">
-
-    <label>Select Class</label>
-    <select id="examClass">
-      <option value="">Choose Class</option>
-      <option>Class 6</option>
-      <option>Class 7</option>
-      <option>Class 8</option>
-      <option>Class 9</option>
-      <option>Class 10</option>
-    </select>
-
-    <label>Select Subject</label>
-    <select id="examSubject">
-      <option value="">Choose Subject</option>
-      <option>Bangla</option>
-      <option>English</option>
-      <option>Mathematics</option>
-      <option>Science</option>
-      <option>BGS</option>
-      <option>ICT</option>
-      <option>Islam</option>
-    </select>
-
-    <button class="primary"
-      onclick="startExam()">
-      Start Exam
-    </button>
-
-  </div>
-
-  <div id="examArea"></div>
-
-</section>
-
-
-<!-- NOTES PAGE -->
-
-<section id="notes" class="page">
-
-  <h1>My Notes</h1>
-  <p class="muted">Write and save your study notes.</p>
-
-  <div class="feature-card">
-
-    <input id="noteTitle"
-      placeholder="Note title">
-
-    <textarea id="noteText"
-      placeholder="Write your notes here..."
-      rows="6"></textarea>
-
-    <button class="primary"
-      onclick="saveNote()">
-      Save Note
-    </button>
-
-  </div>
-
-  <h2 class="section-title">Saved Notes</h2>
-
-  <div id="notesList"></div>
-
-</section>
-
-
-<!-- TEXTBOOKS PAGE -->
-
-<section id="textbooks" class="page">
-
-  <h1>NCTB Textbooks</h1>
-
-  <p class="muted">
-    Choose your class and book version.
-  </p>
-
-  <div class="feature-card">
-
-    <label>Select Class</label>
-
-    <select id="bookClass">
-      <option value="">Choose Class</option>
-      <option>Class 6</option>
-      <option>Class 7</option>
-      <option>Class 8</option>
-      <option>Class 9</option>
-      <option>Class 10</option>
-    </select>
-
-    <label>Select Version</label>
-
-    <select id="bookVersion">
-      <option value="">Choose Version</option>
-      <option value="Bangla">Bangla Version</option>
-      <option value="English">English Version</option>
-    </select>
-
-    <label>Select Book</label>
-
-    <select id="bookSubject">
-      <option value="">Choose Book</option>
-      <option>Bangla</option>
-      <option>English</option>
-      <option>Mathematics</option>
-      <option>Science</option>
-      <option>BGS</option>
-      <option>ICT</option>
-      <option>Islam</option>
-    </select>
-
-    <button class="primary"
-      onclick="openTextbook()">
-      Open Textbook
-    </button>
-
-  </div>
-
-  <div id="textbookArea"></div>
-
-</section>
-
-<!-- END OF PART 5 -->
-
-<!-- END OF PART 4 -->
-
-<!-- PART 6: HOMEWORK, STUDY BUDDY, PROFILE -->
-
-<!-- HOMEWORK HELP -->
-
-<section id="homework" class="page">
-
-  <h1>Homework Help</h1>
-  <p class="muted">Get help with your schoolwork.</p>
-
-  <div class="feature-card">
-
-    <label>Choose Subject</label>
-
-    <select id="homeworkSubject">
-      <option>Bangla</option>
-      <option>English</option>
-      <option>Mathematics</option>
-      <option>Science</option>
-      <option>BGS</option>
-      <option>ICT</option>
-      <option>Islam</option>
-    </select>
-
-    <textarea id="homeworkQuestion"
-      rows="5"
-      placeholder="Write your homework question...">
-    </textarea>
-
-    <button class="primary"
-      onclick="getHomeworkHelp()">
-      Get Help
-    </button>
-
-    <div id="homeworkAnswer"></div>
-
-  </div>
-
-</section>
-
-
-<!-- STUDY BUDDY -->
-
-<section id="buddy" class="page">
-
-  <h1>Study Buddy</h1>
-  <p class="muted">Your personal AI study companion.</p>
-
-  <div class="feature-card">
-
-    <div id="buddyChat"
-      style="min-height:180px;padding:10px">
-      <p class="muted">
-        Hello! What would you like to study today?
-      </p>
-    </div>
-
-    <textarea id="buddyMessage"
-      rows="3"
-      placeholder="Ask your Study Buddy...">
-    </textarea>
-
-    <button class="primary"
-      onclick="sendBuddyMessage()">
-      Send Message
-    </button>
-
-  </div>
-
-</section>
-
-
-<!-- STUDENT PROFILE -->
-
-<section id="profile" class="page">
-
-  <h1>Student Profile</h1>
-
-  <div class="feature-card">
-
-    <div class="avatar"
-      style="margin:auto;width:75px;height:75px">
-      S
-    </div>
-
-    <h2 id="profileName">Student</h2>
-
-    <p class="muted">Easy XM Student</p>
-
-    <label>Student Name</label>
-
-    <input id="editStudentName"
-      placeholder="Enter your name">
-
-    <button class="primary"
-      onclick="updateProfile()">
-      Save Profile
-    </button>
-
-  </div>
-
-</section>
-
-
-<!-- NOTIFICATIONS -->
-
-<section id="notifications" class="page">
-
-  <h1>Notifications</h1>
-
-  <p class="muted">
-    Your latest updates and announcements.
-  </p>
-
-  <div id="notificationList"
-    class="feature-card">
-    <p class="muted">No notifications yet.</p>
-  </div>
-
-  <button class="secondary"
-    onclick="clearNotifications()">
-    Clear Notifications
-  </button>
-
-</section>
-
-
-<!-- SETTINGS -->
-
-<section id="settings" class="page">
-
-  <h1>Settings</h1>
-
-  <div class="feature-card">
-
-    <h3>Appearance</h3>
-
-    <label>Choose Theme</label>
-
-    <select id="themeSelect"
-      onchange="changeTheme(this.value)">
-      <option value="purple">Purple</option>
-      <option value="pink">Pink</option>
-      <option value="blue">Blue</option>
-      <option value="dark">Dark</option>
-    </select>
-
-  </div>
-
-  <div class="feature-card">
-
-    <h3>Account</h3>
-
-    <button class="secondary"
-      onclick="logout()">
-      Log Out
-    </button>
-
-  </div>
-
-  <div class="feature-card">
-
-    <h3>About Easy XM</h3>
-
-    <p class="muted">
-      Your learning space. Your progress.
-    </p>
-
-    <p>Easy XM Version 1.0</p>
-
-  </div>
-
-</section>
-
-<!-- END OF PART 6 -->
-     
-<script>
- 
-// PART 7: APP FUNCTIONS
-
-// NOTES
-function saveNote() {
-  const title = document.getElementById('noteTitle').value;
-  const content = document.getElementById('noteText').value;
-
-  if (!title.trim() || !content.trim()) {
-    alert('Please enter your note.');
-    return;
-  }
-
-  let notes = JSON.parse(localStorage.getItem('notes') || '[]');
-
-  notes.unshift({ title, content });
-
-  localStorage.setItem('notes', JSON.stringify(notes));
-
-  document.getElementById('noteTitle').value = '';
-  document.getElementById('noteText').value = '';
-
-  renderNotes();
-}
-
-function renderNotes() {
-  const notes = JSON.parse(localStorage.getItem('notes') || '[]');
-  const area = document.getElementById('notesList');
-
-  area.innerHTML = notes.map((n, i) => `
-    <div class="feature-card">
-      <h3>${escapeHTML(n.title)}</h3>
-      <p>${escapeHTML(n.content)}</p>
-      <button onclick="deleteNote(${i})">Delete</button>
-    </div>
-  `).join('');
-}
-
-function deleteNote(i) {
-  let notes = JSON.parse(localStorage.getItem('notes') || '[]');
-  notes.splice(i, 1);
-  localStorage.setItem('notes', JSON.stringify(notes));
-  renderNotes();
-}
-
-// SAFE TEXT DISPLAY
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, c => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;'
-  })[c]);
-}
-
-// PROFILE
-function updateProfile() {
-  const name = document.getElementById('editStudentName').value.trim();
-
-  if (!name) {
-    alert('Enter your name.');
-    return;
-  }
-
-  localStorage.setItem('studentName', name);
-  renderProfile();
-}
-
-function renderProfile() {
-  const name = localStorage.getItem('studentName') || 'Student';
-
-  document.getElementById('profileName').textContent = name;
-  document.getElementById('avatar').textContent = name.charAt(0).toUpperCase();
-  document.getElementById('editStudentName').value = name;
-}
-
-// NOTIFICATIONS
-function addNotification(message) {
-  let list = JSON.parse(localStorage.getItem('notifications') || '[]');
-
-  list.unshift({
-    message,
-    date: new Date().toLocaleString()
-  });
-
-  localStorage.setItem('notifications', JSON.stringify(list));
-  renderNotifications();
-}
-
-function renderNotifications() {
-  const list = JSON.parse(localStorage.getItem('notifications') || '[]');
-  const area = document.getElementById('notificationList');
-
-  area.innerHTML = list.length
-    ? list.map(n => `
-      <div class="feature-card">
-        <p>${escapeHTML(n.message)}</p>
-        <small>${escapeHTML(n.date)}</small>
-      </div>
-    `).join('')
-    : '<p class="muted">No notifications yet.</p>';
-}
-
-function clearNotifications() {
-  localStorage.removeItem('notifications');
-  renderNotifications();
-}
-
-// THEMES
-function changeTheme(theme) {
-  document.body.dataset.theme = theme;
-  localStorage.setItem('theme', theme);
-}
-
-function loadTheme() {
-  const theme = localStorage.getItem('theme') || 'purple';
-  document.body.dataset.theme = theme;
-  document.getElementById('themeSelect').value = theme;
-}
-
-// SQ AND CQ
-function openQuestionType(type) {
-  const prefix = type === 'sq' ? 'sq' : 'cq';
-
-  const cls = document.getElementById(prefix + 'Class').value;
-  const subject = document.getElementById(prefix + 'Subject').value;
-  const chapter = document.getElementById(prefix + 'Chapter').value;
-
-  if (!cls || !subject || !chapter) {
-    alert('Please select class, subject and chapter.');
-    return;
-  }
-
-  const area = document.getElementById(prefix + 'Questions');
-
-  area.innerHTML = `
-    <div class="feature-card">
-      <h3>${type.toUpperCase()} Questions</h3>
-      <p>${escapeHTML(cls)} · ${escapeHTML(subject)} · Chapter ${escapeHTML(chapter)}</p>
-      <p class="muted">The chapter question bank will be connected in Part 8.</p>
-    </div>
-  `;
-}
-
-// EXAM
-function startExam() {
-  const cls = document.getElementById('examClass').value;
-  const subject = document.getElementById('examSubject').value;
-
-  if (!cls || !subject) {
-    alert('Select your class and subject.');
-    return;
-  }
-
-  document.getElementById('examArea').innerHTML = `
-    <div class="feature-card">
-      <h3>Exam Selected</h3>
-      <p>${escapeHTML(cls)} - ${escapeHTML(subject)}</p>
-      <p class="muted">Exam questions will be connected in Part 8.</p>
-    </div>
-  `;
-}
-
-// TEXTBOOKS
-function openTextbook() {
-  const cls = document.getElementById('bookClass').value;
-  const version = document.getElementById('bookVersion').value;
-  const subject = document.getElementById('bookSubject').value;
-
-  if (!cls || !version || !subject) {
-    alert('Please select all textbook options.');
-    return;
-  }
-
-  document.getElementById('textbookArea').innerHTML = `
-    <div class="feature-card">
-      <h3>${escapeHTML(subject)}</h3>
-      <p>${escapeHTML(cls)} · ${escapeHTML(version)} Version</p>
-      <p class="muted">Textbook links will be connected in Part 8.</p>
-    </div>
-  `;
-}
-
-// PAGE LOADING
-function loadAppData() {
-  renderNotes();
-  renderProfile();
-  renderNotifications();
-  loadTheme();
-}
-
-document.addEventListener('DOMContentLoaded', loadAppData);
-
-// END OF PART 7
- 
-</script>
-     
-<!-- PART 8: FINAL CONNECTIONS -->
-
-<script>
-
-// NAVIGATION
-function showPage(id) {
-  const aliases = {
-    home: 'homePage',
-    quiz: 'quizzes',
-    mcq: 'quizzes',
-    exam: 'exams',
-    books: 'textbooks'
-  };
-
-  id = aliases[id] || id;
-
-  document.querySelectorAll('.page').forEach(page => {
-    page.classList.remove('active');
-  });
-
-  const page = document.getElementById(id);
-
-  if (page) {
-    page.classList.add('active');
-    window.scrollTo(0, 0);
-  } else {
-    alert('This page is not available yet.');
+/* =====================================
+   EASY XM — PART 3 JAVASCRIPT
+===================================== */
+
+// LOAD STUDENT PROFILE PICTURE
+function loadEasyXMAvatar() {
+  const avatar = document.getElementById('easyXMAvatar');
+  const fallback = document.getElementById('easyXMAvatarFallback');
+
+  if (!avatar || !fallback) return;
+
+  const picture =
+    localStorage.getItem('easyXMProfilePicture') ||
+    localStorage.getItem('profilePicture');
+
+  if (picture) {
+    avatar.src = picture;
+    avatar.style.display = 'block';
+    fallback.style.display = 'none';
+
+    avatar.onerror = function() {
+      avatar.style.display = 'none';
+      fallback.style.display = 'block';
+    };
   }
 }
 
-// ACCOUNT
-function signup() {
-  const name = prompt('Enter your student name:');
-  if (!name || !name.trim()) return;
-
-  const password = prompt('Create a password:');
-  if (!password) return;
-
-  if (localStorage.getItem('easyAccount')) {
-    alert('An account already exists on this device.');
-    return;
-  }
-
-  localStorage.setItem('easyAccount', JSON.stringify({
-    name: name.trim(),
-    password: password
-  }));
-
-  alert('Account created! Please log in.');
-}
-
-function login() {
-  const name = document.getElementById('loginName').value.trim();
-  const password = document.getElementById('loginPassword').value;
-
-  const account = JSON.parse(
-    localStorage.getItem('easyAccount') || 'null'
+// LOAD REWARDS
+function syncEasyXMRewards() {
+  const points = Number(
+    localStorage.getItem('easyXMTotalPoints') || 0
   );
-
-  if (!account || account.name !== name ||
-      account.password !== password) {
-    document.getElementById('loginMessage').textContent =
-      'Incorrect name or password.';
-    return;
-  }
-
-  localStorage.setItem('easyLoggedIn', 'true');
-  localStorage.setItem('studentName', account.name);
-
-  document.getElementById('loginScreen').style.display = 'none';
-  document.getElementById('app').style.display = 'block';
-
-  renderProfile();
-  showPage('home');
-}
-
-function logout() {
-  localStorage.removeItem('easyLoggedIn');
-
-  document.getElementById('app').style.display = 'none';
-  document.getElementById('loginScreen').style.display = 'flex';
-}
-
-// LOGIN PROTECTION
-function checkLogin() {
-  const loggedIn =
-    localStorage.getItem('easyLoggedIn') === 'true';
-
-  document.getElementById('loginScreen').style.display =
-    loggedIn ? 'none' : 'flex';
-
-  document.getElementById('app').style.display =
-    loggedIn ? 'block' : 'none';
-
-  if (loggedIn) {
-    renderProfile();
-    showPage('home');
-  }
-}
-
-// POINTS AND REWARDS
-function addPoints(amount) {
-  let points = Number(localStorage.getItem('points') || 0);
-  points += amount;
-
-  localStorage.setItem('points', points);
 
   const medals = Math.floor(points / 20);
   const awards = Math.floor(medals / 10);
 
-  localStorage.setItem('medals', medals);
-  localStorage.setItem('awards', awards);
+  document.getElementById('studentPoints').textContent = points;
+  document.getElementById('studentMedals').textContent = medals;
+  document.getElementById('studentAwards').textContent = awards;
+  document.getElementById('bigAwardCount').textContent = awards;
 
-  document.getElementById('points').textContent = points;
-  document.getElementById('medals').textContent = medals;
-  document.getElementById('awards').textContent = awards;
+  const progress = Math.min(100, Math.round(points / 10));
+
+  document.getElementById('progressPercentage').textContent =
+    progress + '%';
+
+  document.getElementById('studyProgress').style.width =
+    progress + '%';
+
+  document.getElementById('progressLabel').textContent =
+    progress >= 100 ? 'Excellent progress!' :
+    progress >= 50 ? 'Making progress' :
+    'Getting started';
 }
 
-function loadRewards() {
-  ['points', 'medals', 'awards'].forEach(id => {
-    document.getElementById(id).textContent =
-      localStorage.getItem(id) || 0;
+// ADD POINTS WHEN STUDENT COMPLETES ACTIVITIES
+function addEasyXMPoints(amount) {
+  const current = Number(
+    localStorage.getItem('easyXMTotalPoints') || 0
+  );
+
+  localStorage.setItem(
+    'easyXMTotalPoints',
+    current + Number(amount)
+  );
+
+  syncEasyXMRewards();
+}
+
+// EXIT / LOGOUT
+function easyXMExit() {
+  const confirmed = confirm(
+    'Are you sure you want to exit Easy XM?'
+  );
+
+  if (!confirmed) return;
+
+  const app = document.getElementById('appRoot');
+  const login = document.getElementById('loginPage');
+
+  if (app) app.classList.add('hidden');
+
+  if (login) {
+    login.classList.remove('hidden');
+    login.style.display = 'flex';
+  }
+}
+
+// INITIALIZE DASHBOARD
+document.addEventListener('DOMContentLoaded', function() {
+  loadEasyXMAvatar();
+  syncEasyXMRewards();
+});
+
+// MAKE FUNCTIONS AVAILABLE TO OTHER PARTS
+window.loadEasyXMAvatar = loadEasyXMAvatar;
+window.syncEasyXMRewards = syncEasyXMRewards;
+window.addEasyXMPoints = addEasyXMPoints;
+window.easyXMExit = easyXMExit;
+ 
+
+/* =====================================
+   EASY XM — PART 4 JAVASCRIPT
+   MCQ + SQ + CQ PRACTICE SYSTEM
+===================================== */
+
+// QUESTION BANK
+// Add questions using this format.
+
+window.easyXMQuestionBank =
+  window.easyXMQuestionBank || {
+    "Class 6": {}
+  };
+
+// QUIZ VARIABLES
+let easyXMQuizQuestions = [];
+let easyXMQuizIndex = 0;
+let easyXMQuizScore = 0;
+let easyXMSelectedAnswer = null;
+let easyXMQuizAnswered = false;
+
+
+// GET SELECTED QUIZ DETAILS
+function getEasyXMQuizDetails() {
+  return {
+    className:
+      document.getElementById('quizClass')?.value || '',
+
+    subject:
+      document.getElementById('quizSubject')?.value || '',
+
+    chapter:
+      document.getElementById('quizChapter')?.value || ''
+  };
+}
+
+
+// GET QUESTIONS
+function getEasyXMQuestions(className, subject, chapter) {
+  const bank = window.easyXMQuestionBank;
+
+  return bank?.[className]?.[subject]?.[chapter] || [];
+}
+
+
+// START MCQ QUIZ
+function startQuiz() {
+  const details = getEasyXMQuizDetails();
+
+  if (!details.className ||
+      !details.subject ||
+      !details.chapter) {
+    alert('Please select your class, subject and chapter.');
+    return;
+  }
+
+  const questions = getEasyXMQuestions(
+    details.className,
+    details.subject,
+    details.chapter
+  );
+
+  if (!questions.length) {
+    alert(
+      'No questions available for this chapter yet.'
+    );
+    return;
+  }
+
+  easyXMQuizQuestions = questions.slice(0, 20);
+
+  easyXMQuizIndex = 0;
+  easyXMQuizScore = 0;
+  easyXMSelectedAnswer = null;
+  easyXMQuizAnswered = false;
+
+  document.getElementById('quizResult').style.display =
+    'none';
+
+  document.getElementById('quizArea').style.display =
+    'block';
+
+  showEasyXMQuizQuestion();
+}
+
+
+// DISPLAY MCQ QUESTION
+function showEasyXMQuizQuestion() {
+  const question =
+    easyXMQuizQuestions[easyXMQuizIndex];
+
+  if (!question) return;
+
+  const progress =
+    ((easyXMQuizIndex + 1) /
+    easyXMQuizQuestions.length) * 100;
+
+  document.getElementById('quizProgress').style.width =
+    progress + '%';
+
+  document.getElementById('quizQuestion').textContent =
+    question.question;
+
+  document.getElementById('quizOptions').innerHTML = '';
+
+  document.getElementById('quizFeedback').textContent = '';
+
+  document.getElementById('quizMessage').textContent =
+    '';
+
+  easyXMQuizSelectedAnswer = null;
+  easyXMQuizAnswered = false;
+
+  question.options.forEach((option, index) => {
+    const button = document.createElement('button');
+
+    button.textContent = option;
+    button.className = 'quiz-option';
+
+    button.onclick = function() {
+      if (easyXMQuizAnswered) return;
+
+      easyXMQuizSelectedAnswer = index;
+
+      document.querySelectorAll('.quiz-option')
+        .forEach(btn => {
+          btn.classList.remove('selected');
+        });
+
+      button.classList.add('selected');
+    };
+
+    document.getElementById('quizOptions')
+      .appendChild(button);
   });
 }
 
-// CHAPTER-WISE QUESTION BANK
-// Add verified textbook questions here.
-// Format: class|subject|chapter
 
-const questionBank = {};
-
-// QUIZ SYSTEM
-let currentQuestions = [];
-let currentQuestion = 0;
-let quizScore = 0;
-
-function startQuiz() {
-  const cls = document.getElementById('quizClass').value;
-  const subject = document.getElementById('quizSubject').value;
-  const chapter = document.getElementById('quizChapter').value;
-
-  if (!cls || !subject || !chapter) {
-    alert('Select class, subject and chapter.');
+// CHECK ANSWER
+function confirmQuizAnswer() {
+  if (easyXMQuizSelectedAnswer === null) {
+    alert('Please select an answer first.');
     return;
   }
 
-  const key = `${cls}|${subject}|${chapter}`;
-  const questions = questionBank[key];
+  if (easyXMQuizAnswered) return;
 
-  if (!questions || questions.length < 5) {
-    document.getElementById('quizArea').innerHTML =
-      '<p class="muted">Five verified questions for this chapter have not been added yet.</p>';
-    return;
-  }
+  easyXMQuizAnswered = true;
 
-  currentQuestions = questions.slice(0, 5);
-  currentQuestion = 0;
-  quizScore = 0;
-
-  document.getElementById('quizResult').innerHTML = '';
-  showQuizQuestion();
-}
-
-function showQuizQuestion() {
-  const q = currentQuestions[currentQuestion];
-
-  document.getElementById('quizArea').innerHTML = `
-    <div class="feature-card">
-      <p>Question ${currentQuestion + 1} of 5</p>
-      <h3>${escapeHTML(q.question)}</h3>
-
-      ${q.options.map((option, i) => `
-        <button class="secondary"
-          style="display:block;width:100%;margin:8px 0"
-          onclick="answerQuiz(${i})">
-          ${escapeHTML(option)}
-        </button>
-      `).join('')}
-    </div>
-  `;
-}
-
-function answerQuiz(answer) {
-  const q = currentQuestions[currentQuestion];
-
-  if (answer === q.answer) quizScore++;
-
-  currentQuestion++;
-
-  if (currentQuestion < 5) {
-    showQuizQuestion();
-  } else {
-    finishQuiz();
-  }
-}
-
-function finishQuiz() {
-  addPoints(quizScore);
-
-  document.getElementById('quizArea').innerHTML = '';
-
-  document.getElementById('quizResult').innerHTML = `
-    <div class="feature-card">
-      <h2>Quiz Completed!</h2>
-      <h3>Your score: ${quizScore}/5</h3>
-      <p>You earned ${quizScore} points!</p>
-      <button class="primary" onclick="startQuiz()">
-        Try Again
-      </button>
-    </div>
-  `;
-}
-
-// HOMEWORK HELP
-function getHomeworkHelp() {
   const question =
-    document.getElementById('homeworkQuestion').value.trim();
+    easyXMQuizQuestions[easyXMQuizIndex];
+
+  const buttons =
+    document.querySelectorAll('.quiz-option');
+
+  const correct = Number(question.answer);
+
+  if (easyXMQuizSelectedAnswer === correct) {
+    easyXMQuizScore++;
+
+    document.getElementById('quizFeedback')
+      .textContent = 'Correct answer!';
+
+    document.getElementById('quizMessage')
+      .textContent = 'Well done!';
+  } else {
+    document.getElementById('quizFeedback')
+      .textContent =
+        'Correct answer: ' + question.options[correct];
+  }
+
+  buttons.forEach((button, index) => {
+    button.disabled = true;
+
+    if (index === correct) {
+      button.classList.add('correct');
+    } else if (index === easyXMQuizSelectedAnswer) {
+      button.classList.add('incorrect');
+    }
+  });
+}
+
+
+// NEXT QUESTION
+function nextQuizQuestion() {
+  if (!easyXMQuizAnswered) {
+    alert('Please check your answer first.');
+    return;
+  }
+
+  easyXMQuizIndex++;
+
+  if (easyXMQuizIndex >= easyXMQuizQuestions.length) {
+    finishQuiz();
+    return;
+  }
+
+  showEasyXMQuizQuestion();
+}
+
+
+// FINISH QUIZ
+function finishQuiz() {
+  document.getElementById('quizArea').style.display =
+    'none';
+
+  document.getElementById('quizResult').style.display =
+    'block';
+
+  const total = easyXMQuizQuestions.length;
+
+  document.getElementById('quizFinalScore')
+    .textContent =
+      easyXMQuizScore + ' / ' + total;
+
+  const percentage = Math.round(
+    (easyXMQuizScore / total) * 100
+  );
+
+  document.getElementById('quizMessage')
+    .textContent =
+      percentage >= 80 ? 'Excellent work!' :
+      percentage >= 50 ? 'Good effort! Keep practicing!' :
+      'Keep learning. You can improve!';
+
+  if (typeof window.addEasyXMPoints === 'function') {
+    window.addEasyXMPoints(easyXMQuizScore * 2);
+  }
+}
+
+
+// OPEN SQ OR CQ
+function openQuestionType(type) {
+  const sq = document.getElementById('sq');
+  const cq = document.getElementById('cq');
+
+  if (sq) sq.style.display =
+    type === 'sq' ? 'block' : 'none';
+
+  if (cq) cq.style.display =
+    type === 'cq' ? 'block' : 'none';
+
+  if (type === 'sq') {
+    renderEasyXMSQ();
+  }
+
+  if (type === 'cq') {
+    renderEasyXMCQ();
+  }
+}
+
+
+// GET SQ QUESTIONS
+function renderEasyXMSQ() {
+  const className =
+    document.getElementById('sqClass')?.value;
 
   const subject =
-    document.getElementById('homeworkSubject').value;
+    document.getElementById('sqSubject')?.value;
 
-  if (!question) {
-    alert('Write your homework question first.');
+  const chapter =
+    document.getElementById('sqChapter')?.value;
+
+  const output = document.getElementById('sqQuestions');
+
+  if (!output) return;
+
+  if (!className || !subject || !chapter) {
+    output.textContent =
+      'Select class, subject and chapter.';
     return;
   }
 
-  document.getElementById('homeworkAnswer').innerHTML = `
-    <div class="feature-card">
-      <h3>Homework Question</h3>
-      <p>${escapeHTML(subject)}</p>
-      <p>${escapeHTML(question)}</p>
-      <p class="muted">
-        Connect your AI service to receive an answer here.
-      </p>
-    </div>
-  `;
+  const questions = getEasyXMQuestions(
+    className, subject, chapter
+  );
+
+  const sqQuestions = questions.filter(
+    q => q.type === 'sq'
+  );
+
+  output.innerHTML = '';
+
+  if (!sqQuestions.length) {
+    output.textContent =
+      'No SQ questions available yet.';
+    return;
+  }
+
+  sqQuestions.forEach((question, index) => {
+    const card = document.createElement('div');
+
+    card.className = 'question-card';
+
+    const heading = document.createElement('h3');
+    heading.textContent = 'Question ' + (index + 1);
+
+    const text = document.createElement('p');
+    text.textContent = question.question;
+
+    card.append(heading, text);
+
+    output.appendChild(card);
+  });
 }
 
-// STUDY BUDDY
-function sendBuddyMessage() {
-  const input = document.getElementById('buddyMessage');
-  const message = input.value.trim();
+
+// GET CQ QUESTIONS
+function renderEasyXMCQ() {
+  const className =
+    document.getElementById('cqClass')?.value;
+
+  const subject =
+    document.getElementById('cqSubject')?.value;
+
+  const chapter =
+    document.getElementById('cqChapter')?.value;
+
+  const output = document.getElementById('cqQuestions');
+
+  if (!output) return;
+
+  if (!className || !subject || !chapter) {
+    output.textContent =
+      'Select class, subject and chapter.';
+    return;
+  }
+
+  const questions = getEasyXMQuestions(
+    className, subject, chapter
+  );
+
+  const cqQuestions = questions.filter(
+    q => q.type === 'cq'
+  );
+
+  output.innerHTML = '';
+
+  if (!cqQuestions.length) {
+    output.textContent =
+      'No CQ questions available yet.';
+    return;
+  }
+
+  cqQuestions.forEach((question, index) => {
+    const card = document.createElement('div');
+
+    card.className = 'question-card';
+
+    const heading = document.createElement('h3');
+    heading.textContent = 'Creative Question ' + (index + 1);
+
+    const text = document.createElement('p');
+    text.textContent = question.question;
+
+    card.append(heading, text);
+
+    output.appendChild(card);
+  });
+}
+
+
+// REFRESH QUESTION SECTIONS
+function refreshEasyXMQuestions() {
+  renderEasyXMSQ();
+  renderEasyXMCQ();
+}
+
+
+// MAKE FUNCTIONS AVAILABLE
+window.startQuiz = startQuiz;
+window.confirmQuizAnswer = confirmQuizAnswer;
+window.nextQuizQuestion = nextQuizQuestion;
+window.finishQuiz = finishQuiz;
+window.openQuestionType = openQuestionType;
+window.renderEasyXMSQ = renderEasyXMSQ;
+window.renderEasyXMCQ = renderEasyXMCQ;
+window.refreshEasyXMQuestions = refreshEasyXMQuestions;
+ 
+/* =====================================
+   EASY XM — PART 5 JAVASCRIPT
+   STUDY BUDDY + HOMEWORK HELP
+===================================== */
+
+// CONFIGURATION
+const EASYXM_AI_ENDPOINT = '/api/chat';
+
+// CHAT HISTORY
+let easyXMStudyHistory = JSON.parse(
+  localStorage.getItem('easyXMStudyHistory') || '[]'
+);
+
+let easyXMHomeworkHistory = JSON.parse(
+  localStorage.getItem('easyXMHomeworkHistory') || '[]'
+);
+
+
+// GET CHAT ELEMENTS
+function getEasyXMChatElements(type) {
+  const prefix = type === 'homework'
+    ? 'homework'
+    : 'studyBuddy';
+
+  return {
+    input: document.getElementById(prefix + 'Input'),
+    messages: document.getElementById(prefix + 'Messages'),
+    send: document.getElementById(prefix + 'Send'),
+    status: document.getElementById(prefix + 'Status')
+  };
+}
+
+
+// DISPLAY MESSAGE
+function addEasyXMChatMessage(type, role, message) {
+  const elements = getEasyXMChatElements(type);
+
+  if (!elements.messages) return;
+
+  const messageBox = document.createElement('div');
+
+  messageBox.className =
+    'chat-message ' + role;
+
+  messageBox.textContent = message;
+
+  elements.messages.appendChild(messageBox);
+
+  elements.messages.scrollTop =
+    elements.messages.scrollHeight;
+}
+
+
+// SAVE CHAT HISTORY
+function saveEasyXMChatHistory(type, role, message) {
+  const history = type === 'homework'
+    ? easyXMHomeworkHistory
+    : easyXMStudyHistory;
+
+  history.push({
+    role,
+    message,
+    time: new Date().toISOString()
+  });
+
+  if (type === 'homework') {
+    easyXMHomeworkHistory = history;
+    localStorage.setItem(
+      'easyXMHomeworkHistory',
+      JSON.stringify(history)
+    );
+  } else {
+    easyXMStudyHistory = history;
+    localStorage.setItem(
+      'easyXMStudyHistory',
+      JSON.stringify(history)
+    );
+  }
+}
+
+
+// RESTORE CHAT HISTORY
+function restoreEasyXMChat(type) {
+  const elements = getEasyXMChatElements(type);
+
+  if (!elements.messages) return;
+
+  const history = type === 'homework'
+    ? easyXMHomeworkHistory
+    : easyXMStudyHistory;
+
+  elements.messages.innerHTML = '';
+
+  history.forEach(item => {
+    addEasyXMChatMessage(
+      type,
+      item.role,
+      item.message
+    );
+  });
+}
+
+
+// SEND MESSAGE
+async function sendEasyXMMessage(type) {
+  const elements = getEasyXMChatElements(type);
+
+  if (!elements.input) return;
+
+  const message = elements.input.value.trim();
 
   if (!message) return;
 
-  const chat = document.getElementById('buddyChat');
+  elements.input.value = '';
 
-  const bubble = document.createElement('p');
-  bubble.textContent = 'You: ' + message;
-  chat.appendChild(bubble);
+  addEasyXMChatMessage(
+    type,
+    'user',
+    message
+  );
 
-  input.value = '';
+  saveEasyXMChatHistory(
+    type,
+    'user',
+    message
+  );
 
-  const reply = document.createElement('p');
-  reply.textContent =
-    'Study Buddy: Connect your AI API to activate my replies!';
-  chat.appendChild(reply);
+  if (elements.send) {
+    elements.send.disabled = true;
+  }
+
+  if (elements.status) {
+    elements.status.textContent = 'AI is thinking...';
+  }
+
+  const loading = document.createElement('div');
+
+  loading.className = 'chat-message assistant';
+  loading.textContent = 'Thinking...';
+
+  elements.messages?.appendChild(loading);
+
+  try {
+    const response = await fetch(
+      EASYXM_AI_ENDPOINT,
+      {
+        method: 'POST',
+
+        headers: {
+          'Content-Type': 'application/json'
+        },
+
+        body: JSON.stringify({
+          message: message,
+          mode: type,
+          history: type === 'homework'
+            ? easyXMHomeworkHistory
+            : easyXMStudyHistory
+        })
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error('AI server connection failed.');
+    }
+
+    const data = await response.json();
+
+    loading.remove();
+
+    const answer =
+      data.reply ||
+      data.answer ||
+      'Sorry, I could not generate an answer.';
+
+    addEasyXMChatMessage(
+      type,
+      'assistant',
+      answer
+    );
+
+    saveEasyXMChatHistory(
+      type,
+      'assistant',
+      answer
+    );
+
+  } catch (error) {
+    loading.remove();
+
+    addEasyXMChatMessage(
+      type,
+      'assistant',
+      'Unable to connect right now. Please try again.'
+    );
+
+    console.error('Easy XM AI Error:', error);
+
+  } finally {
+    if (elements.send) {
+      elements.send.disabled = false;
+    }
+
+    if (elements.status) {
+      elements.status.textContent = '';
+    }
+  }
 }
 
-// STARTUP
-window.addEventListener('DOMContentLoaded', () => {
-  checkLogin();
-  loadRewards();
-  renderNotes();
-  renderNotifications();
-  loadTheme();
+
+// STUDY BUDDY
+function sendStudyBuddyMessage() {
+  return sendEasyXMMessage('study');
+}
+
+
+// HOMEWORK HELP
+function sendHomeworkMessage() {
+  return sendEasyXMMessage('homework');
+}
+
+
+// CLEAR CHAT
+function clearEasyXMChat(type) {
+  const confirmed = confirm(
+    'Are you sure you want to clear this chat?'
+  );
+
+  if (!confirmed) return;
+
+  const elements = getEasyXMChatElements(type);
+
+  if (elements.messages) {
+    elements.messages.innerHTML = '';
+  }
+
+  if (type === 'homework') {
+    easyXMHomeworkHistory = [];
+
+    localStorage.removeItem(
+      'easyXMHomeworkHistory'
+    );
+  } else {
+    easyXMStudyHistory = [];
+
+    localStorage.removeItem(
+      'easyXMStudyHistory'
+    );
+  }
+}
+
+
+// ENTER TO SEND
+function setupEasyXMChat(type) {
+  const elements = getEasyXMChatElements(type);
+
+  if (!elements.input) return;
+
+  elements.input.addEventListener(
+    'keydown',
+    function(event) {
+      if (
+        event.key === 'Enter' &&
+        !event.shiftKey
+      ) {
+        event.preventDefault();
+
+        if (type === 'homework') {
+          sendHomeworkMessage();
+        } else {
+          sendStudyBuddyMessage();
+        }
+      }
+    }
+  );
+
+  restoreEasyXMChat(type);
+}
+
+
+// INITIALIZE PART 5
+document.addEventListener(
+  'DOMContentLoaded',
+  function() {
+    setupEasyXMChat('study');
+    setupEasyXMChat('homework');
+  }
+);
+
+
+// GLOBAL FUNCTIONS
+window.sendStudyBuddyMessage =
+  sendStudyBuddyMessage;
+
+window.sendHomeworkMessage =
+  sendHomeworkMessage;
+
+window.clearEasyXMChat =
+  clearEasyXMChat;
+
+window.restoreEasyXMChat =
+  restoreEasyXMChat;
+
+/* =====================================
+   EASY XM — PART 6 JAVASCRIPT
+   NOTES + NCTB BOOKS + EXAM SYSTEM
+===================================== */
+
+
+/* =====================================
+   1. NOTES SYSTEM
+===================================== */
+
+let easyXMNotes = JSON.parse(
+  localStorage.getItem('easyXMNotes') || '[]'
+);
+
+let easyXMEditingNote = null;
+
+function saveEasyXMNotes() {
+  localStorage.setItem(
+    'easyXMNotes',
+    JSON.stringify(easyXMNotes)
+  );
+}
+
+function renderEasyXMNotes() {
+  const container =
+    document.getElementById('notesContainer');
+
+  if (!container) return;
+
+  container.innerHTML = '';
+
+  if (!easyXMNotes.length) {
+    container.textContent = 'No notes yet. Create one!';
+    return;
+  }
+
+  easyXMNotes.forEach((note, index) => {
+    const card = document.createElement('div');
+    card.className = 'note-card';
+
+    const title = document.createElement('h3');
+    title.textContent = note.title;
+
+    const content = document.createElement('p');
+    content.textContent = note.content;
+
+    const edit = document.createElement('button');
+    edit.textContent = 'Edit';
+    edit.onclick = () => editEasyXMNote(index);
+
+    const remove = document.createElement('button');
+    remove.textContent = 'Delete';
+    remove.onclick = () => deleteEasyXMNote(index);
+
+    card.append(title, content, edit, remove);
+    container.appendChild(card);
+  });
+}
+
+function saveEasyXMNote() {
+  const title =
+    document.getElementById('noteTitle')?.value.trim();
+
+  const content =
+    document.getElementById('noteContent')?.value.trim();
+
+  if (!title || !content) {
+    alert('Please enter a title and note.');
+    return;
+  }
+
+  if (easyXMEditingNote !== null) {
+    easyXMNotes[easyXMEditingNote] = {
+      title,
+      content,
+      updatedAt: new Date().toISOString()
+    };
+
+    easyXMEditingNote = null;
+  } else {
+    easyXMNotes.unshift({
+      title,
+      content,
+      createdAt: new Date().toISOString()
+    });
+  }
+
+  saveEasyXMNotes();
+
+  document.getElementById('noteTitle').value = '';
+  document.getElementById('noteContent').value = '';
+
+  renderEasyXMNotes();
+}
+
+function editEasyXMNote(index) {
+  const note = easyXMNotes[index];
+
+  document.getElementById('noteTitle').value =
+    note.title;
+
+  document.getElementById('noteContent').value =
+    note.content;
+
+  easyXMEditingNote = index;
+}
+
+function deleteEasyXMNote(index) {
+  if (!confirm('Delete this note?')) return;
+
+  easyXMNotes.splice(index, 1);
+
+  saveEasyXMNotes();
+  renderEasyXMNotes();
+}
+
+
+/* =====================================
+   2. NCTB TEXTBOOK LIBRARY
+===================================== */
+
+// Add official textbook PDF URLs here.
+// Only use books you are authorized to access.
+
+window.easyXMBooks = window.easyXMBooks || [];
+
+function renderEasyXMBooks() {
+  const container =
+    document.getElementById('nctbBooksContainer');
+
+  if (!container) return;
+
+  container.innerHTML = '';
+
+  const className =
+    document.getElementById('bookClass')?.value || '';
+
+  const subject =
+    document.getElementById('bookSubject')?.value || '';
+
+  const filtered = window.easyXMBooks.filter(book =>
+    (!className || book.className === className) &&
+    (!subject || book.subject === subject)
+  );
+
+  if (!filtered.length) {
+    container.textContent =
+      'No textbooks added yet.';
+    return;
+  }
+
+  filtered.forEach(book => {
+    const card = document.createElement('div');
+    card.className = 'book-card';
+
+    const heading = document.createElement('h3');
+    heading.textContent = book.subject;
+
+    const details = document.createElement('p');
+    details.textContent =
+      book.className + ' • ' + book.title;
+
+    const open = document.createElement('button');
+    open.textContent = 'Open textbook';
+
+    open.onclick = () => {
+      if (!book.url) {
+        alert('Textbook link unavailable.');
+        return;
+      }
+
+      window.open(
+        book.url,
+        '_blank',
+        'noopener,noreferrer'
+      );
+    };
+
+    card.append(heading, details, open);
+    container.appendChild(card);
+  });
+}
+
+
+/* =====================================
+   3. EXAM SYSTEM
+===================================== */
+
+let easyXMExamQuestions = [];
+let easyXMExamIndex = 0;
+let easyXMExamScore = 0;
+let easyXMExamAnswers = {};
+let easyXMExamSubmitted = false;
+let easyXMExamTimer = null;
+let easyXMExamTimeLeft = 0;
+
+
+// GET SELECTED CHAPTERS
+
+function getEasyXMSelectedChapters() {
+  return Array.from(
+    document.querySelectorAll(
+      '.exam-chapter:checked'
+    )
+  ).map(input => input.value);
+}
+
+
+// START EXAM
+
+function startEasyXMExam() {
+  const className =
+    document.getElementById('examClass')?.value;
+
+  const subject =
+    document.getElementById('examSubject')?.value;
+
+  const chapters = getEasyXMSelectedChapters();
+
+  const duration = Number(
+    document.getElementById('examDuration')?.value || 30
+  );
+
+  if (!className || !subject || !chapters.length) {
+    alert('Select your class, subject and chapters.');
+    return;
+  }
+
+  easyXMExamQuestions = [];
+
+  chapters.forEach(chapter => {
+    const questions = getEasyXMQuestions(
+      className,
+      subject,
+      chapter
+    );
+
+    easyXMExamQuestions.push(
+      ...questions.filter(q => q.type === 'mcq')
+    );
+  });
+
+  if (!easyXMExamQuestions.length) {
+    alert('No exam questions available.');
+    return;
+  }
+
+  easyXMExamQuestions =
+    easyXMExamQuestions.slice(0, 50);
+
+  easyXMExamIndex = 0;
+  easyXMExamScore = 0;
+  easyXMExamAnswers = {};
+  easyXMExamSubmitted = false;
+
+  easyXMExamTimeLeft = duration * 60;
+
+  document.getElementById('examSetup').style.display =
+    'none';
+
+  document.getElementById('examArea').style.display =
+    'block';
+
+  showEasyXMExamQuestion();
+  startEasyXMExamTimer();
+}
+
+
+// DISPLAY EXAM QUESTION
+
+function showEasyXMExamQuestion() {
+  if (easyXMExamSubmitted) return;
+
+  const question =
+    easyXMExamQuestions[easyXMExamIndex];
+
+  if (!question) return;
+
+  document.getElementById('examQuestion')
+    .textContent = question.question;
+
+  document.getElementById('examOptions')
+    .innerHTML = '';
+
+  const savedAnswer =
+    easyXMExamAnswers[easyXMExamIndex];
+
+  question.options.forEach((option, index) => {
+    const label = document.createElement('label');
+
+    const radio = document.createElement('input');
+
+    radio.type = 'radio';
+    radio.name = 'examAnswer';
+    radio.value = index;
+
+    radio.checked = savedAnswer === index;
+
+    radio.onchange = () => {
+      easyXMExamAnswers[easyXMExamIndex] = index;
+    };
+
+    label.append(radio, document.createTextNode(option));
+
+    document.getElementById('examOptions')
+      .appendChild(label);
+  });
+
+  document.getElementById('examQuestionNumber')
+    .textContent =
+      'Question ' + (easyXMExamIndex + 1) +
+      ' of ' + easyXMExamQuestions.length;
+}
+
+
+// NEXT EXAM QUESTION
+
+function nextEasyXMExamQuestion() {
+  if (easyXMExamIndex <
+      easyXMExamQuestions.length - 1) {
+    easyXMExamIndex++;
+    showEasyXMExamQuestion();
+  }
+}
+
+
+// PREVIOUS EXAM QUESTION
+
+function previousEasyXMExamQuestion() {
+  if (easyXMExamIndex > 0) {
+    easyXMExamIndex--;
+    showEasyXMExamQuestion();
+  }
+}
+
+
+// EXAM TIMER
+
+function startEasyXMExamTimer() {
+  clearInterval(easyXMExamTimer);
+
+  easyXMExamTimer = setInterval(() => {
+    easyXMExamTimeLeft--;
+
+    const minutes = Math.floor(
+      easyXMExamTimeLeft / 60
+    );
+
+    const seconds =
+      easyXMExamTimeLeft % 60;
+
+    const timer =
+      document.getElementById('examTimer');
+
+    if (timer) {
+      timer.textContent =
+        String(minutes).padStart(2, '0') +
+        ':' +
+        String(seconds).padStart(2, '0');
+    }
+
+    if (easyXMExamTimeLeft <= 0) {
+      submitEasyXMExam(true);
+    }
+  }, 1000);
+}
+
+
+// SUBMIT EXAM
+
+function submitEasyXMExam(autoSubmit = false) {
+  if (easyXMExamSubmitted) return;
+
+  if (!autoSubmit &&
+      !confirm('Are you sure you want to submit?')) {
+    return;
+  }
+
+  easyXMExamSubmitted = true;
+
+  clearInterval(easyXMExamTimer);
+
+  easyXMExamScore = 0;
+
+  easyXMExamQuestions.forEach((question, index) => {
+    if (
+      easyXMExamAnswers[index] ===
+      Number(question.answer)
+    ) {
+      easyXMExamScore++;
+    }
+  });
+
+  const total = easyXMExamQuestions.length;
+
+  const percentage = Math.round(
+    (easyXMExamScore / total) * 100
+  );
+
+  document.getElementById('examArea').style.display =
+    'none';
+
+  document.getElementById('examResult').style.display =
+    'block';
+
+  document.getElementById('examFinalScore')
+    .textContent =
+      easyXMExamScore + ' / ' + total;
+
+  document.getElementById('examPercentage')
+    .textContent = percentage + '%';
+
+  document.getElementById('examResultMessage')
+    .textContent =
+      percentage >= 80 ? 'Excellent work!' :
+      percentage >= 50 ? 'Good effort!' :
+      'Keep practicing!';
+
+  if (typeof window.addEasyXMPoints === 'function') {
+    window.addEasyXMPoints(easyXMExamScore * 2);
+  }
+
+  const history = JSON.parse(
+    localStorage.getItem('easyXMExamHistory') || '[]'
+  );
+
+  history.unshift({
+    score: easyXMExamScore,
+    total,
+    percentage,
+    date: new Date().toISOString()
+  });
+
+  localStorage.setItem(
+    'easyXMExamHistory',
+    JSON.stringify(history)
+  );
+}
+
+
+// EXIT EXAM
+
+function exitEasyXMExam() {
+  if (easyXMExamSubmitted) return;
+
+  if (!confirm('Exit this exam? Your progress will be lost.')) {
+    return;
+  }
+
+  clearInterval(easyXMExamTimer);
+
+  document.getElementById('examArea').style.display =
+    'none';
+
+  document.getElementById('examSetup').style.display =
+    'block';
+}
+
+
+/* =====================================
+   4. INITIALIZE PART 6
+===================================== */
+
+document.addEventListener('DOMContentLoaded', function() {
+  renderEasyXMNotes();
+  renderEasyXMBooks();
 });
 
-// END OF PART 8
 
-</script>
+/* =====================================
+   5. GLOBAL FUNCTIONS
+===================================== */
+
+window.saveEasyXMNote = saveEasyXMNote;
+window.editEasyXMNote = editEasyXMNote;
+window.deleteEasyXMNote = deleteEasyXMNote;
+window.renderEasyXMNotes = renderEasyXMNotes;
+
+window.renderEasyXMBooks = renderEasyXMBooks;
+
+window.startEasyXMExam = startEasyXMExam;
+window.nextEasyXMExamQuestion = nextEasyXMExamQuestion;
+window.previousEasyXMExamQuestion = previousEasyXMExamQuestion;
+window.submitEasyXMExam = submitEasyXMExam;
+window.exitEasyXMExam = exitEasyXMExam;
+
+/* =====================================
+   EASY XM — PART 7 JAVASCRIPT
+   SETTINGS + ACCOUNT + NOTIFICATIONS
+===================================== */
+
+
+/* =====================================
+   1. STUDENT ACCOUNT
+===================================== */
+
+function loadEasyXMAccount() {
+  const name = localStorage.getItem('easyXMStudentName') || '';
+  const email = localStorage.getItem('easyXMStudentEmail') || '';
+
+  const nameInput = document.getElementById('accountName');
+  const emailInput = document.getElementById('accountEmail');
+
+  if (nameInput) nameInput.value = name;
+  if (emailInput) emailInput.value = email;
+
+  const displayName = document.getElementById('studentDisplayName');
+
+  if (displayName) {
+    displayName.textContent = name || 'Student';
+  }
+
+  loadEasyXMAvatar();
+}
+
+
+// SAVE ACCOUNT DETAILS
+
+function saveEasyXMAccount() {
+  const name =
+    document.getElementById('accountName')?.value.trim();
+
+  const email =
+    document.getElementById('accountEmail')?.value.trim();
+
+  if (!name || !email) {
+    alert('Please enter your name and email.');
+    return;
+  }
+
+  localStorage.setItem('easyXMStudentName', name);
+  localStorage.setItem('easyXMStudentEmail', email);
+
+  loadEasyXMAccount();
+
+  alert('Account updated successfully!');
+}
+
+
+// PROFILE PICTURE UPLOAD
+
+function uploadEasyXMProfilePicture(event) {
+  const file = event.target.files?.[0];
+
+  if (!file) return;
+
+  if (!file.type.startsWith('image/')) {
+    alert('Please select an image.');
+    return;
+  }
+
+  if (file.size > 3 * 1024 * 1024) {
+    alert('Image must be smaller than 3 MB.');
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function() {
+    localStorage.setItem(
+      'easyXMProfilePicture',
+      reader.result
+    );
+
+    loadEasyXMAvatar();
+  };
+
+  reader.readAsDataURL(file);
+}
+
+
+/* =====================================
+   2. SETTINGS
+===================================== */
+
+// OPEN SETTINGS
+
+function openEasyXMSettings() {
+  const panel = document.getElementById('settingsPage');
+
+  if (panel) {
+    panel.classList.remove('hidden');
+    panel.style.display = 'block';
+  }
+}
+
+
+// CLOSE SETTINGS
+
+function closeEasyXMSettings() {
+  const panel = document.getElementById('settingsPage');
+
+  if (panel) {
+    panel.classList.add('hidden');
+    panel.style.display = 'none';
+  }
+}
+
+
+// THEME SYSTEM
+
+function setEasyXMTheme(theme) {
+  if (!['light', 'dark'].includes(theme)) return;
+
+  document.documentElement.setAttribute(
+    'data-theme',
+    theme
+  );
+
+  localStorage.setItem('easyXMTheme', theme);
+
+  const toggle = document.getElementById('themeToggle');
+
+  if (toggle) {
+    toggle.checked = theme === 'dark';
+  }
+}
+
+
+function toggleEasyXMTheme() {
+  const current =
+    localStorage.getItem('easyXMTheme') || 'light';
+
+  setEasyXMTheme(
+    current === 'light' ? 'dark' : 'light'
+  );
+}
+
+
+/* =====================================
+   3. NOTIFICATION SYSTEM
+===================================== */
+
+function getEasyXMNotifications() {
+  return JSON.parse(
+    localStorage.getItem('easyXMNotifications') || '[]'
+  );
+}
+
+
+// ADD NOTIFICATION
+
+function addEasyXMNotification(message) {
+  const notifications = getEasyXMNotifications();
+
+  notifications.unshift({
+    id: Date.now() + Math.random(),
+    message: String(message),
+    date: new Date().toLocaleString(),
+    read: false
+  });
+
+  localStorage.setItem(
+    'easyXMNotifications',
+    JSON.stringify(notifications)
+  );
+
+  renderEasyXMNotifications();
+}
+
+
+// RENDER NOTIFICATIONS
+
+function renderEasyXMNotifications() {
+  const container =
+    document.getElementById('notificationList');
+
+  const badge =
+    document.getElementById('notificationCount');
+
+  const notifications = getEasyXMNotifications();
+
+  const unread = notifications.filter(
+    item => !item.read
+  ).length;
+
+  if (badge) {
+    badge.textContent = unread;
+    badge.style.display = unread ? 'block' : 'none';
+  }
+
+  if (!container) return;
+
+  container.innerHTML = '';
+
+  if (!notifications.length) {
+    container.textContent = 'No notifications yet.';
+    return;
+  }
+
+  notifications.forEach(item => {
+    const card = document.createElement('div');
+
+    card.className = 'notification-item';
+
+    if (!item.read) {
+      card.classList.add('unread');
+    }
+
+    const message = document.createElement('p');
+    message.textContent = item.message;
+
+    const date = document.createElement('small');
+    date.textContent = item.date;
+
+    const readButton = document.createElement('button');
+
+    readButton.textContent =
+      item.read ? 'Read' : 'Mark as read';
+
+    readButton.onclick = () => {
+      markEasyXMNotificationRead(item.id);
+    };
+
+    card.append(message, date, readButton);
+
+    container.appendChild(card);
+  });
+}
+
+
+// MARK NOTIFICATION AS READ
+
+function markEasyXMNotificationRead(id) {
+  const notifications = getEasyXMNotifications();
+
+  const updated = notifications.map(item => ({
+    ...item,
+    read: item.id === id ? true : item.read
+  }));
+
+  localStorage.setItem(
+    'easyXMNotifications',
+    JSON.stringify(updated)
+  );
+
+  renderEasyXMNotifications();
+}
+
+
+// MARK ALL AS READ
+
+function markAllEasyXMNotificationsRead() {
+  const notifications = getEasyXMNotifications();
+
+  notifications.forEach(item => {
+    item.read = true;
+  });
+
+  localStorage.setItem(
+    'easyXMNotifications',
+    JSON.stringify(notifications)
+  );
+
+  renderEasyXMNotifications();
+}
+
+
+// CLEAR NOTIFICATIONS
+
+function clearEasyXMNotifications() {
+  if (!confirm('Clear all notifications?')) return;
+
+  localStorage.removeItem('easyXMNotifications');
+
+  renderEasyXMNotifications();
+}
+
+
+// OPEN NOTIFICATIONS
+
+function openEasyXMNotifications() {
+  const panel =
+    document.getElementById('notificationPage');
+
+  if (panel) {
+    panel.classList.remove('hidden');
+    panel.style.display = 'block';
+  }
+
+  renderEasyXMNotifications();
+}
+
+
+// CLOSE NOTIFICATIONS
+
+function closeEasyXMNotifications() {
+  const panel =
+    document.getElementById('notificationPage');
+
+  if (panel) {
+    panel.classList.add('hidden');
+    panel.style.display = 'none';
+  }
+}
+
+
+/* =====================================
+   4. APP NAVIGATION
+===================================== */
+
+function navigateEasyXM(pageId) {
+  const pages = document.querySelectorAll(
+    '.easyxm-page'
+  );
+
+  pages.forEach(page => {
+    page.classList.add('hidden');
+    page.style.display = 'none';
+  });
+
+  const target = document.getElementById(pageId);
+
+  if (target) {
+    target.classList.remove('hidden');
+    target.style.display = 'block';
+  }
+
+  closeEasyXMSettings();
+  closeEasyXMNotifications();
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+}
+
+
+/* =====================================
+   5. LOGOUT
+===================================== */
+
+function logoutEasyXM() {
+  if (!confirm('Are you sure you want to log out?')) {
+    return;
+  }
+
+  const app = document.getElementById('appRoot');
+  const login = document.getElementById('loginPage');
+
+  if (app) app.classList.add('hidden');
+
+  if (login) {
+    login.classList.remove('hidden');
+    login.style.display = 'flex';
+  }
+
+  closeEasyXMSettings();
+  closeEasyXMNotifications();
+}
+
+
+/* =====================================
+   6. INITIALIZE PART 7
+===================================== */
+
+document.addEventListener('DOMContentLoaded', function() {
+
+  loadEasyXMAccount();
+
+  renderEasyXMNotifications();
+
+  const savedTheme =
+    localStorage.getItem('easyXMTheme') || 'light';
+
+  setEasyXMTheme(savedTheme);
+
+  const themeToggle =
+    document.getElementById('themeToggle');
+
+  if (themeToggle) {
+    themeToggle.addEventListener(
+      'change',
+      toggleEasyXMTheme
+    );
+  }
+
+  const pictureInput =
+    document.getElementById('profilePictureInput');
+
+  if (pictureInput) {
+    pictureInput.addEventListener(
+      'change',
+      uploadEasyXMProfilePicture
+    );
+  }
+
+});
+
+
+/* =====================================
+   7. GLOBAL FUNCTIONS
+===================================== */
+
+window.loadEasyXMAccount = loadEasyXMAccount;
+window.saveEasyXMAccount = saveEasyXMAccount;
+window.uploadEasyXMProfilePicture = uploadEasyXMProfilePicture;
+
+window.openEasyXMSettings = openEasyXMSettings;
+window.closeEasyXMSettings = closeEasyXMSettings;
+window.setEasyXMTheme = setEasyXMTheme;
+window.toggleEasyXMTheme = toggleEasyXMTheme;
+
+window.addEasyXMNotification = addEasyXMNotification;
+window.renderEasyXMNotifications = renderEasyXMNotifications;
+window.markEasyXMNotificationRead = markEasyXMNotificationRead;
+window.markAllEasyXMNotificationsRead = markAllEasyXMNotificationsRead;
+window.clearEasyXMNotifications = clearEasyXMNotifications;
+
+window.openEasyXMNotifications = openEasyXMNotifications;
+window.closeEasyXMNotifications = closeEasyXMNotifications;
+
+window.navigateEasyXM = navigateEasyXM;
+window.logoutEasyXM = logoutEasyXM;
+
+/* =========================================
+   EASY XM — PART 8
+   FINAL INTEGRATION + APP INITIALIZATION
+========================================= */
+
+
+/* =========================================
+   1. APP CONFIGURATION
+========================================= */
+
+window.EasyXM = window.EasyXM || {};
+
+window.EasyXM.version = '1.0.0';
+
+window.EasyXM.initialized = false;
+
+
+/* =========================================
+   2. LOGIN SYSTEM
+========================================= */
+
+function easyXMLogin() {
+  const email = document.getElementById('loginEmail')?.value.trim();
+  const password = document.getElementById('loginPassword')?.value;
+
+  if (!email || !password) {
+    alert('Please enter your email and password.');
+    return;
+  }
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    alert('Please enter a valid email address.');
+    return;
+  }
+
+  // Demo-only login.
+  // Use a secure authentication backend for real accounts.
+
+  localStorage.setItem('easyXMLoggedIn', 'true');
+  localStorage.setItem('easyXMStudentEmail', email);
+
+  const app = document.getElementById('appRoot');
+  const login = document.getElementById('loginPage');
+
+  if (login) {
+    login.classList.add('hidden');
+    login.style.display = 'none';
+  }
+
+  if (app) {
+    app.classList.remove('hidden');
+    app.style.display = 'block';
+  }
+
+  loadEasyXMAccount();
+  loadEasyXMAvatar();
+  syncEasyXMRewards();
+
+  navigateEasyXM('dashboardPage');
+}
+
+
+/* =========================================
+   3. LOGIN STATE
+========================================= */
+
+function checkEasyXMLogin() {
+  const loggedIn =
+    localStorage.getItem('easyXMLoggedIn') === 'true';
+
+  const app = document.getElementById('appRoot');
+  const login = document.getElementById('loginPage');
+
+  if (loggedIn) {
+    if (login) {
+      login.classList.add('hidden');
+      login.style.display = 'none';
+    }
+
+    if (app) {
+      app.classList.remove('hidden');
+      app.style.display = 'block';
+    }
+
+    navigateEasyXM('dashboardPage');
+
+  } else {
+    if (app) {
+      app.classList.add('hidden');
+      app.style.display = 'none';
+    }
+
+    if (login) {
+      login.classList.remove('hidden');
+      login.style.display = 'flex';
+    }
+  }
+}
+
+
+/* =========================================
+   4. DASHBOARD INITIALIZATION
+========================================= */
+
+function initializeEasyXMDashboard() {
+
+  loadEasyXMAccount();
+  loadEasyXMAvatar();
+
+  syncEasyXMRewards();
+
+  renderEasyXMNotes();
+  renderEasyXMBooks();
+  renderEasyXMNotifications();
+
+}
+
+
+/* =========================================
+   5. WELCOME MESSAGE
+   LOGIN PAGE ONLY
+========================================= */
+
+function showEasyXMLoginWelcome() {
+  const welcome =
+    document.getElementById('loginWelcome');
+
+  if (welcome) {
+    welcome.style.display = 'block';
+  }
+}
+
+
+/* =========================================
+   6. QUICK ACCESS
+========================================= */
+
+function easyXMQuickAccess(feature) {
+
+  const pages = {
+    homework: 'homeworkPage',
+    studyBuddy: 'studyBuddyPage',
+    exam: 'examPage',
+    books: 'booksPage',
+    notes: 'notesPage',
+    quizzes: 'quizPage',
+    cq: 'cqPage',
+    sq: 'sqPage',
+    mcq: 'quizPage'
+  };
+
+  const page = pages[feature];
+
+  if (!page) {
+    console.warn('Unknown Easy XM feature:', feature);
+    return;
+  }
+
+  navigateEasyXM(page);
+}
+
+
+/* =========================================
+   7. SAFE BUTTON HANDLING
+========================================= */
+
+function easyXMHandleClick(action) {
+
+  const actions = {
+    dashboard: () => navigateEasyXM('dashboardPage'),
+    settings: openEasyXMSettings,
+    notifications: openEasyXMNotifications,
+    profile: () => navigateEasyXM('accountPage'),
+    logout: logoutEasyXM,
+    exit: easyXMExit
+  };
+
+  if (actions[action]) {
+    actions[action]();
+  }
+}
+
+
+/* =========================================
+   8. EXIT APP
+========================================= */
+
+function easyXMCloseApp() {
+
+  if (!confirm('Do you want to exit Easy XM?')) {
+    return;
+  }
+
+  logoutEasyXM();
+}
+
+
+/* =========================================
+   9. FINAL INITIALIZATION
+========================================= */
+
+function initializeEasyXM() {
+
+  if (window.EasyXM.initialized) return;
+
+  window.EasyXM.initialized = true;
+
+  checkEasyXMLogin();
+
+  showEasyXMLoginWelcome();
+
+  initializeEasyXMDashboard();
+
+  console.log(
+    'Easy XM ' + window.EasyXM.version +
+    ' initialized successfully!'
+  );
+
+}
+
+
+/* =========================================
+   10. GLOBAL FUNCTIONS
+========================================= */
+
+window.easyXMLogin = easyXMLogin;
+window.checkEasyXMLogin = checkEasyXMLogin;
+
+window.initializeEasyXM = initializeEasyXM;
+
+window.easyXMQuickAccess = easyXMQuickAccess;
+window.easyXMHandleClick = easyXMHandleClick;
+window.easyXMCloseApp = easyXMCloseApp;
+
+
+/* =========================================
+   11. START EASY XM
+========================================= */
+
+if (document.readyState === 'loading') {
+
+  document.addEventListener(
+    'DOMContentLoaded',
+    initializeEasyXM,
+    { once: true }
+  );
+
+} else {
+
+  initializeEasyXM();
+
+}
+
+/* =========================================
+   END OF EASY XM JAVASCRIPT
+========================================= */
 
 </main>
-</div>
-</div>
 
-</body>
-</html>
