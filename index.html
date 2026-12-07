@@ -152,81 +152,98 @@ footer {
   <button onclick="showPage('settings')">Settings</button>
 </aside>
 
-<!-- HOME PAGE -->
-<section id="home" class="page active">
-  <div class="card">
-    <h2>Welcome to Easy XM!</h2>
-    <p>Your learning journey starts here.</p>
-    <p>Learn, practise and prepare for exams.</p>
+
+<!-- PART 2: HOME PAGE, PROFILE AND STUDY BUDDY -->
+
+<section class="page active" id="home">
+  <h2>Your Dashboard</h2>
+  <p>Keep learning and track your progress.</p>
+
+  <div class="stats-grid">
+    <div class="card">
+      <h2 id="quizCount">0</h2>
+      <p>Quizzes Completed</p>
+    </div>
+    <div class="card">
+      <h2 id="averageScore">0%</h2>
+      <p>Average Score</p>
+    </div>
+    <div class="card">
+      <h2 id="booksRead">0</h2>
+      <p>Books Read</p>
+    </div>
+    <div class="card">
+      <h2 id="achievementCount">0</h2>
+      <p>Achievements</p>
+    </div>
   </div>
 
-  <h2>Learning Dashboard</h2>
-  <div class="grid">
-    <div class="card">
+  <h2>Quick Access</h2>
+  <div class="feature-grid">
+    <div class="card" onclick="showPage('textbooks')">
       <h3>📚 Textbooks</h3>
-      <p>Read your NCTB books.</p>
-      <button onclick="showPage('books')">Open Books</button>
+      <p>Read NCTB books</p>
     </div>
-    <div class="card">
-      <h3>MCQ Practice</h3>
-      <p>Test your knowledge with quizzes.</p>
-      <button onclick="showPage('quiz')">Start Quiz</button>
+    <div class="card" onclick="showPage('quizzes')">
+      <h3>📝 MCQ Practice</h3>
+      <p>Chapter-wise quizzes</p>
     </div>
-    <div class="card">
-      <h3>SQ Practice</h3>
-      <p>Practise short questions.</p>
-      <button onclick="showPage('sq')">Open SQ</button>
+    <div class="card" onclick="showPage('sq')">
+      <h3>✏️ SQ Practice</h3>
+      <p>Practice short questions</p>
     </div>
-    <div class="card">
-      <h3>CQ Practice</h3>
-      <p>Practise creative questions.</p>
-      <button onclick="showPage('cq')">Open CQ</button>
+    <div class="card" onclick="showPage('cq')">
+      <h3>📖 CQ Practice</h3>
+      <p>Practice creative questions</p>
     </div>
-    <div class="card">
-      <h3>My Results</h3>
-      <p>Check your quiz scores.</p>
-      <button onclick="showPage('results')">View Results</button>
+    <div class="card" onclick="showPage('exam')">
+      <h3>📄 Exam Papers</h3>
+      <p>Prepare for exams</p>
     </div>
-    <div class="card">
-      <h3>Homework</h3>
-      <p>Manage your homework.</p>
-      <button onclick="showPage('homework')">Open Homework</button>
+    <div class="card" onclick="showPage('homework')">
+      <h3>✍️ Homework Help</h3>
+      <p>Get help with homework</p>
+    </div>
+    <div class="card" onclick="showPage('studybuddy')">
+      <h3>🤖 Study Buddy</h3>
+      <p>Your study companion</p>
+    </div>
+    <div class="card" onclick="showPage('notes')">
+      <h3>📒 My Notes</h3>
+      <p>Your saved notes</p>
     </div>
   </div>
 </section>
 
-<!-- PROFILE PAGE -->
-<section id="profile" class="page">
+<section class="page" id="profile">
   <h2>My Profile</h2>
   <div class="card">
     <label>Student Name</label>
     <input id="studentName" placeholder="Enter your name">
     <label>Class</label>
     <select id="studentClass">
-      <option value="">Select Class</option>
-      <option>Class 6</option>
-      <option>Class 7</option>
-      <option>Class 8</option>
-      <option>Class 9</option>
-      <option>Class 10</option>
+      <option value="6">Class 6</option>
+      <option value="7">Class 7</option>
+      <option value="8">Class 8</option>
+      <option value="9">Class 9</option>
+      <option value="10">Class 10</option>
     </select>
-    <label>School Name</label>
-    <input id="schoolName" placeholder="Enter school name">
-    <button class="primary" onclick="saveProfile()">Save Profile</button>
-    <p id="profileMessage"></p>
+    <button onclick="saveProfile()">Save Profile</button>
   </div>
 </section>
 
-<!-- STUDY BUDDY PAGE -->
-<section id="buddy" class="page">
-  <h2>Study Buddy</h2>
+<section class="page" id="studybuddy">
+  <h2>🤖 Study Buddy</h2>
   <div class="card">
-    <p>Need help with your studies?</p>
-    <textarea id="buddyQuestion" placeholder="Write your study question..."></textarea>
-    <button class="primary" onclick="askBuddy()">Ask Question</button>
-    <div id="buddyAnswer"></div>
+    <p>Your personal study companion.</p>
+    <div id="buddyMessages">
+      <p><b>Study Buddy:</b> Hello! What are you studying today?</p>
+    </div>
+    <input id="buddyInput" placeholder="Ask your Study Buddy...">
+    <button onclick="sendBuddyMessage()">Send</button>
   </div>
 </section>
+<!-- END PART 2 -->
 
 <!-- TEXTBOOK PAGE -->
 <section id="books" class="page">
