@@ -1,950 +1,677 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Easy XM | Student Portal</title>
-
 <style>
-:root {
-  --primary: #7162d9;
-  --secondary: #eeeaff;
-  --background: #f8f7ff;
-  --white: #ffffff;
-  --text: #292544;
-  --muted: #89869e;
-  --border: #eeecf7;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  background: var(--background);
-  color: var(--text);
-}
-
-button {
-  font: inherit;
-  cursor: pointer;
-  border: none;
-}
-
-.app {
-  display: flex;
-  min-height: 100vh;
-}
-
-/* SIDEBAR */
-
-.sidebar {
-  width: 245px;
-  background: white;
-  padding: 25px 16px;
-  border-right: 1px solid var(--border);
-  position: fixed;
-  height: 100vh;
-  overflow-y: auto;
-  z-index: 10;
-}
-
-.logo {
-  font-size: 25px;
-  font-weight: bold;
-  color: var(--primary);
-  padding: 8px 12px 30px;
-}
-
-.logo span {
-  color: #f18bbd;
-}
-
-.nav-title {
-  font-size: 11px;
-  color: var(--muted);
-  padding: 15px 12px 9px;
-  font-weight: bold;
-  letter-spacing: 1px;
-}
-
-.nav-item {
-  display: block;
-  width: 100%;
-  padding: 13px;
-  margin-bottom: 5px;
-  border-radius: 11px;
-  text-align: left;
-  background: transparent;
-  color: #68647e;
-  font-size: 14px;
-}
-
-.nav-item:hover,
-.nav-item.active {
-  background: var(--secondary);
-  color: var(--primary);
-  font-weight: bold;
-}
-
-/* MAIN */
-
-.main {
-  margin-left: 245px;
-  width: calc(100% - 245px);
-}
-
-.topbar {
-  height: 75px;
-  background: white;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 30px;
-}
-
-.topbar h3 {
-  font-size: 17px;
-}
-
-.profile {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.avatar {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: var(--secondary);
-  color: var(--primary);
-  display: grid;
-  place-items: center;
-  font-weight: bold;
-}
-
-.content {
-  padding: 30px;
-  max-width: 1250px;
-  margin: auto;
-}
-
-.welcome {
-  margin-bottom: 27px;
-}
-
-.welcome h1 {
-  font-size: 27px;
-  margin-bottom: 9px;
-}
-
-.welcome p {
-  color: var(--muted);
-}
-
-/* CARDS */
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 15px;
-  margin-bottom: 30px;
-}
-
-.stat-card,
-.card {
-  background: white;
-  padding: 22px;
-  border: 1px solid var(--border);
-  border-radius: 17px;
-}
-
-.stat-card small {
-  color: var(--muted);
-}
-
-.stat-card h2 {
-  color: var(--primary);
-  margin-top: 12px;
-  font-size: 26px;
-}
-
-.section-heading {
-  font-size: 19px;
-  margin-bottom: 17px;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-
-.feature {
-  background: white;
-  border: 1px solid var(--border);
-  padding: 22px;
-  border-radius: 17px;
-  text-align: left;
-  transition: .2s;
-  color: var(--text);
-}
-
-.feature:hover {
-  border-color: var(--primary);
-  transform: translateY(-3px);
-}
-
-.feature .symbol {
-  font-size: 25px;
-  margin-bottom: 14px;
-}
-
-.feature h3 {
-  font-size: 16px;
-  margin-bottom: 8px;
-}
-
-.feature p {
-  font-size: 12px;
-  color: var(--muted);
-  line-height: 1.6;
-}
-
-/* PAGE CONTENT */
-
-.page {
-  display: none;
-}
-
-.page.active {
-  display: block;
-}
-
-.card {
-  margin-bottom: 17px;
-}
-
-.card h2 {
-  margin-bottom: 15px;
-}
-
-input, textarea, select {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  margin: 8px 0;
-  font: inherit;
-  background: white;
-  color: var(--text);
-}
-
-textarea {
-  min-height: 110px;
-  resize: vertical;
-}
-
-.primary-btn {
-  background: var(--primary);
-  color: white;
-  padding: 12px 19px;
-  border-radius: 10px;
-  margin-top: 8px;
-}
-
-.secondary-btn {
-  background: var(--secondary);
-  color: var(--primary);
-  padding: 11px 16px;
-  border-radius: 10px;
-}
-
-.item {
-  background: var(--background);
-  padding: 14px;
-  border-radius: 10px;
-  margin-top: 10px;
-  overflow-wrap: anywhere;
-}
-
-.item button {
-  background: #fce9f1;
-  color: #b64c7c;
-  padding: 7px 10px;
-  border-radius: 7px;
-  margin-left: 8px;
-}
-
-footer {
-  text-align: center;
-  padding: 30px;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-/* MOBILE */
-
-.menu-btn {
-  display: none;
-  background: var(--secondary);
-  color: var(--primary);
-  padding: 9px;
-  border-radius: 8px;
-}
-
-@media(max-width: 850px) {
-  .sidebar {
-    transform: translateX(-100%);
-    transition: .25s;
-  }
-
-  .sidebar.open {
-    transform: translateX(0);
-  }
-
-  .main {
-    margin-left: 0;
-    width: 100%;
-  }
-
-  .menu-btn {
-    display: block;
-  }
-
-  .stats {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .content {
-    padding: 20px 15px;
-  }
-
-  .topbar {
-    padding: 0 15px;
-  }
-}
-
-@media(max-width: 430px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
-
-  .welcome h1 {
-    font-size: 22px;
-  }
-}
-</style>
-</head>
-
-<body>
-
-<div class="app">
-
-<!-- SIDEBAR -->
-
-<aside class="sidebar" id="sidebar">
-
-  <div class="logo">Easy <span>XM</span></div>
-
-  <div class="nav-title">MAIN MENU</div>
-
-  <button class="nav-item active" onclick="showPage('home',this)">Home</button>
-  <button class="nav-item" onclick="showPage('profile',this)">My Profile</button>
-  <button class="nav-item" onclick="showPage('study',this)">Study Buddy</button>
-
-  <div class="nav-title">LEARNING</div>
-
-  <button class="nav-item" onclick="showPage('books',this)">Textbooks</button>
-  <button class="nav-item" onclick="showPage('quiz',this)">Quizzes</button>
-  <button class="nav-item" onclick="showPage('exams',this)">Exam Papers</button>
-  <button class="nav-item" onclick="showPage('notes',this)">My Notes</button>
-  <button class="nav-item" onclick="showPage('homework',this)">Homework</button>
-
-  <div class="nav-title">MY ACTIVITY</div>
-
-  <button class="nav-item" onclick="showPage('progress',this)">Learning Progress</button>
-  <button class="nav-item" onclick="showPage('achievements',this)">Achievements</button>
-  <button class="nav-item" onclick="showPage('settings',this)">Settings</button>
-
+:root{--primary:#7162d9;--secondary:#eeeaff;--background:#f8f7ff;--white:#fff;--text:#292544;--muted:#89869e;--border:#eeecf7;--green:#22a66b;--red:#e34d61}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;background:var(--background);color:var(--text)}button{font:inherit;cursor:pointer;border:0}.app{display:flex;min-height:100vh}.sidebar{width:245px;background:#fff;padding:24px 16px;border-right:1px solid var(--border);position:fixed;height:100vh;overflow:auto;z-index:10}.logo{font-size:25px;font-weight:bold;color:var(--primary);padding:8px 12px 25px}.logo span{color:#f18bbd}.nav-title{font-size:11px;color:var(--muted);padding:14px 12px 9px;font-weight:bold;letter-spacing:1px}.nav-item{display:block;width:100%;padding:12px;margin-bottom:5px;border-radius:11px;text-align:left;background:transparent;color:#68647e;font-size:14px}.nav-item:hover,.nav-item.active{background:var(--secondary);color:var(--primary);font-weight:bold}.main{margin-left:245px;width:calc(100% - 245px)}.topbar{height:72px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 28px}.topbar h3{font-size:17px}.profile{display:flex;align-items:center;gap:10px}.avatar{width:38px;height:38px;border-radius:50%;background:var(--secondary);color:var(--primary);display:grid;place-items:center;font-weight:bold}.content{padding:28px;max-width:1250px;margin:auto}.welcome{margin-bottom:25px}.welcome h1{font-size:27px;margin-bottom:8px}.welcome p,.muted{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px}.stat-card,.card{background:#fff;padding:21px;border:1px solid var(--border);border-radius:16px}.stat-card small{color:var(--muted)}.stat-card h2{color:var(--primary);margin-top:10px;font-size:25px}.section-heading{font-size:19px;margin-bottom:15px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.feature{background:#fff;border:1px solid var(--border);padding:20px;border-radius:16px;text-align:left;color:var(--text);transition:.2s}.feature:hover{border-color:var(--primary);transform:translateY(-2px)}.feature .symbol{font-size:25px;margin-bottom:12px}.feature h3{font-size:16px;margin-bottom:7px}.feature p{font-size:12px;color:var(--muted);line-height:1.5}.page{display:none}.page.active{display:block}.card{margin-bottom:16px}.card h2{margin-bottom:13px}.card h3{margin:14px 0 8px}input,textarea,select{width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;margin:8px 0;font:inherit;background:#fff;color:var(--text)}textarea{min-height:100px;resize:vertical}.primary-btn,.secondary-btn{padding:11px 17px;border-radius:10px;margin-top:8px}.primary-btn{background:var(--primary);color:#fff}.secondary-btn{background:var(--secondary);color:var(--primary)}.primary-btn:disabled{opacity:.45;cursor:not-allowed}.item{background:var(--background);padding:13px;border-radius:10px;margin-top:10px;overflow-wrap:anywhere}.item button{background:#fce9f1;color:#a83f70;padding:7px 10px;border-radius:7px;margin:6px 0 0 8px}.page-intro{color:var(--muted);margin-bottom:14px;line-height:1.5}.quiz-progress{color:var(--muted);font-size:13px;margin-bottom:12px}.quiz-question{font-size:19px;line-height:1.5;margin:18px 0}.quiz-option{display:block;width:100%;padding:14px;margin-top:10px;text-align:left;border-radius:11px;border:2px solid var(--border);background-color:#fff!important;color:var(--text)!important;transition:.15s}.quiz-option:hover:not(:disabled){border-color:var(--primary)}.quiz-option.selected{background-color:#7162d9!important;border-color:#7162d9!important;color:#fff!important}.quiz-option.correct{background-color:#22a66b!important;border-color:#22a66b!important;color:#fff!important}.quiz-option.wrong{background-color:#e34d61!important;border-color:#e34d61!important;color:#fff!important}.quiz-option:disabled{cursor:default;opacity:1}.quiz-feedback{padding:14px;margin-top:15px;border-radius:10px;line-height:1.6}.correct-feedback{background:#e6f8ef;color:#147b49}.wrong-feedback{background:#fff0f0;color:#bd3547}.quiz-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.quiz-score{font-size:22px;color:var(--primary);margin:16px 0}.question-row{padding:13px;background:var(--background);border-radius:10px;margin:9px 0;line-height:1.55}.question-row small{display:block;color:var(--muted);margin-top:5px}.notice{background:#fff8df;border:1px solid #f3df9b;color:#725b14;padding:14px;border-radius:12px;margin:12px 0;line-height:1.5}.award{background:#f4efff;border:1px solid #d9cffb;padding:18px;border-radius:14px;margin-top:15px}.award strong{color:var(--primary)}.tag{display:inline-block;background:var(--secondary);color:var(--primary);padding:5px 9px;border-radius:20px;font-size:12px;margin:3px}.exam-section{margin-top:18px}.exam-section h3{border-bottom:1px solid var(--border);padding-bottom:8px}.exam-question{margin:12px 0;line-height:1.6}.exam-question ol{padding-left:25px;margin-top:5px}.pdf-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}.pdf-toolbar a{color:var(--primary);font-size:14px}.menu-btn{display:none;background:var(--secondary);color:var(--primary);padding:9px;border-radius:8px}footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}@media(max-width:850px){.sidebar{transform:translateX(-100%);transition:.25s}.sidebar.open{transform:translateX(0)}.main{margin-left:0;width:100%}.menu-btn{display:block}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,1fr)}.content{padding:18px 14px}.topbar{padding:0 14px}}@media(max-width:430px){.grid{grid-template-columns:1fr}.welcome h1{font-size:22px}.stats{gap:9px}.stat-card{padding:15px}}
+</style></head>
+<body><div class="app">
+<aside class="sidebar" id="sidebar"><div class="logo">Easy <span>XM</span></div>
+<div class="nav-title" data-i18n="mainMenu">MAIN MENU</div>
+<button class="nav-item active" data-page="home" onclick="showPage('home',this)" data-i18n="home">Home</button>
+<button class="nav-item" data-page="profile" onclick="showPage('profile',this)" data-i18n="profile">My Profile</button>
+<button class="nav-item" data-page="study" onclick="showPage('study',this)" data-i18n="studyBuddy">Study Buddy</button>
+<div class="nav-title" data-i18n="learning">LEARNING</div>
+<button class="nav-item" data-page="books" onclick="showPage('books',this)" data-i18n="textbooks">Textbooks</button>
+<button class="nav-item" data-page="mcq" onclick="showPage('mcq',this)" data-i18n="mcqPractice">MCQ Practice</button>
+
+<button class="nav-item" data-page="exam" onclick="showPage('exam',this)" data-i18n="exam">Exam Preparation</button>
+<button class="nav-item" data-page="results" onclick="showPage('results',this)" data-i18n="results">My Results</button>
+<div class="nav-title">PERSONAL</div>
+<button class="nav-item" data-page="notifications" onclick="showPage('notifications',this)">Notifications</button>
+<button class="nav-item" data-page="homework" onclick="showPage('homework',this)">Homework</button>
+<button class="nav-item" data-page="achievements" onclick="showPage('achievements',this)">Achievements</button>
+<button class="nav-item" data-page="settings" onclick="showPage('settings',this)">Settings</button>
 </aside>
 
-<!-- MAIN AREA -->
+<main class="main">
+<header class="topbar">
+<div style="display:flex;align-items:center;gap:12px">
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+<h3 id="pageTitle">Home</h3>
+</div>
+<div class="profile">
+<div class="avatar" id="topAvatar">S</div>
+<strong id="topName">Student</strong>
+</div>
+</header>
+
+<div class="content">
+
+<section class="page active" id="home">
+<div class="welcome">
+<h1>Welcome back, <span id="welcomeName">Student</span>! 👋</h1>
+<p>Your learning journey continues here.</p>
+</div>
+<div class="stats">
+<div class="stat-card"><small>MCQs Completed</small><h2 id="statMCQ">0</h2></div>
+<div class="stat-card"><small>Average Score</small><h2 id="statScore">0%</h2></div>
+<div class="stat-card"><small>Study Streak</small><h2 id="statStreak">0 🔥</h2></div>
+<div class="stat-card"><small>Achievements</small><h2 id="statAwards">0</h2></div>
+</div>
+<h2 class="section-heading">Quick Access</h2>
+<div class="grid">
+<button class="feature" onclick="showPage('mcq')"><div class="symbol">📝</div><h3>MCQ Practice</h3><p>Practice interactive multiple-choice questions.</p></button>
+<button class="feature" onclick="showPage('exam')"><div class="symbol">📚</div><h3>Exam Preparation</h3><p>Prepare for your upcoming examinations.</p></button>
+<button class="feature" onclick="showPage('books')"><div class="symbol">📖</div><h3>Textbooks</h3><p>Read your educational books.</p></button>
+<button class="feature" onclick="showPage('study')"><div class="symbol">🤖</div><h3>Study Buddy</h3><p>Organize your learning.</p></button>
+<button class="feature" onclick="showPage('homework')"><div class="symbol">✏️</div><h3>Homework</h3><p>Keep track of your assignments.</p></button>
+<button class="feature" onclick="showPage('results')"><div class="symbol">🏆</div><h3>My Results</h3><p>Check your learning progress.</p></button>
+</div>
+</section>
+
+<button class="nav-item" data-page="exam" onclick="showPage('exam',this)" data-i18n="exam">Exam Preparation</button>
+<button class="nav-item" data-page="results" onclick="showPage('results',this)" data-i18n="results">My Results</button>
+<div class="nav-title">PERSONAL</div>
+<button class="nav-item" data-page="notifications" onclick="showPage('notifications',this)">Notifications</button>
+<button class="nav-item" data-page="homework" onclick="showPage('homework',this)">Homework</button>
+<button class="nav-item" data-page="achievements" onclick="showPage('achievements',this)">Achievements</button>
+<button class="nav-item" data-page="settings" onclick="showPage('settings',this)">Settings</button>
+</aside>
 
 <main class="main">
+<header class="topbar">
+<div style="display:flex;align-items:center;gap:12px">
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+<h3 id="pageTitle">Home</h3>
+</div>
+<div class="profile">
+<div class="avatar" id="topAvatar">S</div>
+<strong id="topName">Student</strong>
+</div>
+</header>
 
-  <header class="topbar">
-    <div style="display:flex;align-items:center;gap:12px">
-      <button class="menu-btn" onclick="toggleMenu()">Menu</button>
-      <h3 id="pageTitle">Home</h3>
-    </div>
+<div class="content">
 
-    <div class="profile">
-      <div class="avatar" id="topAvatar">S</div>
-      <strong id="topName">Student</strong>
-    </div>
-  </header>
+<section class="page active" id="home">
+<div class="welcome">
+<h1>Welcome back, <span id="welcomeName">Student</span>! 👋</h1>
+<p>Your learning journey continues here.</p>
+</div>
+<div class="stats">
+<div class="stat-card"><small>MCQs Completed</small><h2 id="statMCQ">0</h2></div>
+<div class="stat-card"><small>Average Score</small><h2 id="statScore">0%</h2></div>
+<div class="stat-card"><small>Study Streak</small><h2 id="statStreak">0 🔥</h2></div>
+<div class="stat-card"><small>Achievements</small><h2 id="statAwards">0</h2></div>
+</div>
+<h2 class="section-heading">Quick Access</h2>
+<div class="grid">
+<button class="feature" onclick="showPage('mcq')"><div class="symbol">📝</div><h3>MCQ Practice</h3><p>Practice interactive multiple-choice questions.</p></button>
+<button class="feature" onclick="showPage('exam')"><div class="symbol">📚</div><h3>Exam Preparation</h3><p>Prepare for your upcoming examinations.</p></button>
+<button class="feature" onclick="showPage('books')"><div class="symbol">📖</div><h3>Textbooks</h3><p>Read your educational books.</p></button>
+<button class="feature" onclick="showPage('study')"><div class="symbol">🤖</div><h3>Study Buddy</h3><p>Organize your learning.</p></button>
+<button class="feature" onclick="showPage('homework')"><div class="symbol">✏️</div><h3>Homework</h3><p>Keep track of your assignments.</p></button>
+<button class="feature" onclick="showPage('results')"><div class="symbol">🏆</div><h3>My Results</h3><p>Check your learning progress.</p></button>
+</div>
+</section>
 
-  <div class="content">
+<section class="page" id="mcq">
+<div class="welcome"><h1>MCQ Practice 📝</h1><p>Test your knowledge and improve your score.</p></div>
+<div class="card">
+<h2>Choose Your Quiz</h2>
+<select id="quizClass">
+<option value="">Select Class</option>
+<option>Class 6</option><option>Class 7</option>
+<option>Class 8</option><option>Class 9</option><option>Class 10</option>
+</select>
+<select id="quizSubject">
+<option value="">Select Subject</option>
+<option>Science</option><option>Bangla</option><option>English</option>
+<option>Mathematics</option><option>BGS</option><option>ICT</option>
+<option>Islam</option>
+</select>
+<select id="quizType">
+<option value="mcq">MCQ Quiz</option>
+</select>
+<button class="primary-btn" onclick="startQuiz()">Start Quiz</button>
+</div>
+<div class="card" id="quizArea" style="display:none">
+<div class="quiz-progress" id="quizProgress"></div>
+<h3 id="quizQuestion" class="quiz-question"></h3>
+<div id="quizOptions"></div>
+<div id="quizFeedback"></div>
+<div class="quiz-actions">
+<button class="primary-btn" id="confirmAnswer" onclick="confirmQuizAnswer()">Confirm Answer</button>
+<button class="secondary-btn" id="nextQuestion" onclick="nextQuizQuestion()" style="display:none">Next Question →</button>
+</div>
+</div>
+<div class="card" id="quizResult" style="display:none">
+<h2>Quiz Completed! 🎉</h2>
+<div class="quiz-score" id="quizFinalScore"></div>
+<p id="quizMessage"></p>
+<button class="primary-btn" onclick="startQuiz()">Try Again</button>
+</div>
+</section>
 
-    <!-- HOME -->
+<section class="page" id="exam">
+<div class="welcome"><h1>Exam Preparation 📚</h1><p>Prepare for your examinations with confidence.</p></div>
+<div class="card">
+<h2>Question Practice</h2>
+<select id="examClass">
+<option value="">Select Class</option>
+<option>Class 6</option><option>Class 7</option>
+<option>Class 8</option><option>Class 9</option><option>Class 10</option>
+</select>
+<select id="examSubject">
+<option value="">Select Subject</option>
+<option>Science</option><option>Bangla</option><option>English</option>
+<option>Mathematics</option><option>BGS</option><option>ICT</option>
+<option>Islam</option>
+</select>
+<div class="grid">
+<button class="feature" onclick="openQuestionType('cq')"><div class="symbol">📘</div><h3>CQ Practice</h3><p>Practice creative questions.</p></button>
+<button class="feature" onclick="openQuestionType('sq')"><div class="symbol">📗</div><h3>SQ Practice</h3><p>Practice short questions.</p></button>
+</div>
+<div id="examQuestions"></div>
+</div>
+</section>
 
-    <section class="page active" id="home">
+<section class="page" id="results">
+<div class="welcome"><h1>My Results 🏆</h1><p>Track your learning achievements.</p></div>
+<div class="card">
+<h2>Quiz Performance</h2>
+<div class="stats">
+<div class="stat-card"><small>Total Quizzes</small><h2 id="resultQuizzes">0</h2></div>
+<div class="stat-card"><small>Total Correct</small><h2 id="resultCorrect">0</h2></div>
+</div>
+<div id="resultHistory"><p class="muted">No results yet. Complete a quiz first!</p></div>
+</div>
+</section>
 
-      <div class="welcome">
-        <h1 id="welcomeText">Welcome to Easy XM!</h1>
-        <p>Your personal space to learn, practice and grow.</p>
-      </div>
+<section class="page" id="notifications">
+<div class="welcome"><h1>Notifications 🔔</h1><p>Your latest learning updates.</p></div>
+<div class="card">
+<h2>All Notifications</h2>
+<div id="notificationList"><p class="muted">No notifications yet.</p></div>
+<button class="secondary-btn" onclick="clearNotifications()">Clear Notifications</button>
+</div>
+</section>
 
-      <div class="stats">
+<section class="page" id="homework">
+<div class="welcome"><h1>Homework ✏️</h1><p>Manage your assignments.</p></div>
+<div class="card">
+<h2>Add Homework</h2>
+<input id="homeworkSubject" placeholder="Subject">
+<input id="homeworkTitle" placeholder="Homework title">
+<input id="homeworkDate" type="date">
+<textarea id="homeworkDetails" placeholder="Homework details"></textarea>
+<button class="primary-btn" onclick="addHomework()">Add Homework</button>
+</div>
+<div class="card">
+<h2>My Assignments</h2>
+<div id="homeworkList"><p class="muted">No homework added.</p></div>
+</div>
+</section>
 
-        <div class="stat-card">
-          <small>My Notes</small>
-          <h2 id="noteCount">0</h2>
-        </div>
+<section class="page" id="achievements">
+<div class="welcome"><h1>Achievements 🌟</h1><p>Celebrate your learning progress.</p></div>
+<div class="card">
+<h2>My Awards</h2>
+<div id="achievementList"><p class="muted">Complete quizzes to earn achievements!</p></div>
+</div>
+</section>
 
-        <div class="stat-card">
-          <small>Homework Tasks</small>
-          <h2 id="taskCount">0</h2>
-        </div>
+<section class="page" id="settings">
+<div class="welcome"><h1>Settings ⚙️</h1><p>Customize your Easy XM experience.</p></div>
+<div class="card">
+<h2>Language</h2>
+<select id="languageSelect" onchange="changeLanguage()">
+<option value="en">English</option>
+<option value="bn">বাংলা</option>
+</select>
+<h2>Theme Color</h2>
+<select id="themeSelect" onchange="changeTheme()">
+<option value="purple">Purple</option>
+<option value="blue">Blue</option>
+<option value="pink">Pink</option>
+<option value="green">Green</option>
+</select>
+<h2>Account</h2>
+<button class="secondary-btn" onclick="clearAllData()">Clear All Saved Data</button>
+</div>
+</section>
 
-        <div class="stat-card">
-          <small>Achievements</small>
-          <h2>0</h2>
-        </div>
-
-        <div class="stat-card">
-          <small>Learning Status</small>
-          <h2 style="font-size:19px">Active</h2>
-        </div>
-
-      </div>
-
-      <h2 class="section-heading">My Learning Space</h2>
-
-      <div class="grid">
-
-        <button class="feature" onclick="showPage('study')">
-          <div class="symbol">AI</div>
-          <h3>Study Buddy</h3>
-          <p>Your personal AI learning assistant.</p>
-        </button>
-
-        <button class="feature" onclick="showPage('books')">
-          <div class="symbol">BOOK</div>
-          <h3>Textbooks</h3>
-          <p>Explore your class textbooks.</p>
-        </button>
-
-        <button class="feature" onclick="showPage('quiz')">
-          <div class="symbol">QUIZ</div>
-          <h3>Quizzes</h3>
-          <p>Test your knowledge.</p>
-        </button>
-
-        <button class="feature" onclick="showPage('exams')">
-          <div class="symbol">EXAM</div>
-          <h3>Exam Papers</h3>
-          <p>Prepare for examinations.</p>
-        </button>
-
-        <button class="feature" onclick="showPage('notes')">
-          <div class="symbol">NOTE</div>
-          <h3>My Notes</h3>
-          <p>Write and save your notes.</p>
-        </button>
-
-        <button class="feature" onclick="showPage('homework')">
-          <div class="symbol">TASK</div>
-          <h3>Homework</h3>
-          <p>Manage your assignments.</p>
-        </button>
-
-      </div>
-    </section>
-
-    <!-- PROFILE -->
-
-    <section class="page" id="profile">
-      <div class="card">
-        <h2>My Student Profile</h2>
-        <input id="studentName" placeholder="Your name">
-        <input id="studentClass" placeholder="Your class">
-        <input id="studentSchool" placeholder="Your school">
-        <button class="primary-btn" onclick="saveProfile()">Save Profile</button>
-      </div>
-    </section>
-
-    <!-- STUDY BUDDY -->
-
-    <section class="page" id="study">
-      <div class="card">
-        <h2>Study Buddy</h2>
-        <p>Your AI learning assistant will be here!</p>
-        <textarea id="aiQuestion" placeholder="Ask Study Buddy a question..."></textarea>
-        <button class="primary-btn" onclick="askAI()">Send Question</button>
-        <div id="aiResponse" class="item">Ready to learn?</div>
-      </div>
-    </section>
-
-    <!-- TEXTBOOKS -->
-
-    <section class="page" id="books">
-      <div class="card">
-        <h2>Textbook Library</h2>
-        <p>Choose your class and subject.</p>
-        <select id="bookClass">
-          <option>Class 6</option>
-          <option>Class 7</option>
-          <option>Class 8</option>
-          <option>Class 9</option>
-          <option>Class 10</option>
-        </select>
-        <select id="bookSubject">
-          <option>Science</option>
-          <option>Mathematics</option>
-          <option>English</option>
-          <option>Bangla</option>
-          <option>ICT</option>
-          <option>Bangladesh and Global Studies</option>
-          <option>Islam and Moral Education</option>
-        </select>
-        <p>Textbook browsing and book uploads will be added next.</p>
-      </div>
-    </section>
-
-    <!-- QUIZZES -->
-
-    <section class="page" id="quiz">
-      <div class="card">
-        <h2>Quiz Center</h2>
-        <p>Choose a subject to start practicing.</p>
-        <select id="quizSubject">
-          <option>Science</option>
-          <option>Mathematics</option>
-          <option>English</option>
-          <option>Bangla</option>
-          <option>ICT</option>
-        </select>
-        <button class="primary-btn" onclick="startQuiz()">Start Quiz</button>
-        <div id="quizArea" class="item">Your quiz will appear here.</div>
-      </div>
-    </section>
-
-    <!-- EXAMS -->
-
-    <section class="page" id="exams">
-      <div class="card">
-        <h2>Exam Paper Generator</h2>
-        <input id="examClass" placeholder="Class">
-        <input id="examSubject" placeholder="Subject">
-        <input id="examChapters" placeholder="Chapter numbers">
-        <select id="examMarks">
-          <option>50 Marks</option>
-          <option>100 Marks</option>
-        </select>
-        <button class="primary-btn" onclick="generateExam()">Prepare Exam Request</button>
-        <div id="examResult" class="item">Your exam request will appear here.</div>
-      </div>
-    </section>
-
-    <!-- NOTES -->
-
-    <section class="page" id="notes">
-      <div class="card">
-        <h2>My Notes</h2>
-        <input id="noteTitle" placeholder="Note title">
-        <textarea id="noteText" placeholder="Write your notes..."></textarea>
-        <button class="primary-btn" onclick="addNote()">Save Note</button>
-        <div id="notesList"></div>
-      </div>
-    </section>
-
-    <!-- HOMEWORK -->
-
-    <section class="page" id="homework">
-      <div class="card">
-        <h2>Homework Manager</h2>
-        <input id="taskInput" placeholder="Enter homework task">
-        <button class="primary-btn" onclick="addTask()">Add Homework</button>
-        <div id="taskList"></div>
-      </div>
-    </section>
-
-    <!-- PROGRESS -->
-
-    <section class="page" id="progress">
-      <div class="card">
-        <h2>Learning Progress</h2>
-        <p>Your saved notes and homework are tracked here.</p>
-        <p id="progressInfo" style="margin-top:15px"></p>
-      </div>
-    </section>
-
-    <!-- ACHIEVEMENTS -->
-
-    <section class="page" id="achievements">
-      <div class="card">
-        <h2>My Achievements</h2>
-        <p>Your learning rewards and badges will appear here.</p>
-      </div>
-    </section>
-
-    <!-- SETTINGS -->
-
-    <section class="page" id="settings">
-      <div class="card">
-        <h2>Dashboard Settings</h2>
-        <p>Choose your dashboard accent color.</p>
-        <select id="accent" onchange="changeTheme()">
-          <option value="#7162d9">Purple</option>
-          <option value="#df79a8">Pink</option>
-          <option value="#438bd6">Blue</option>
-          <option value="#329d82">Green</option>
-        </select>
-      </div>
-    </section>
-
-  </div>
-
-  <footer>Easy XM © 2026 | Your Smart Learning Platform</footer>
-
+</div>
+<footer>© 2026 Easy XM | Learn. Practice. Succeed.</footer>
 </main>
 </div>
 
 <script>
+const $ = id => document.getElementById(id);
+const getData = (key, fallback=[]) => {
+ try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
+ catch(e) { return fallback; }
+};
+const saveData = (key, value) =>
+ localStorage.setItem(key, JSON.stringify(value));
 
-// NAVIGATION
+let quizQuestions = [];
+let quizIndex = 0;
+let quizScore = 0;
+let selectedAnswer = null;
+let quizConfirmed = false;
+let questionType = "cq";
+
+const sampleQuestions = {
+ Science: [
+  {q:"Which organelle produces energy?",o:["Nucleus","Mitochondria","Ribosome","Vacuole"],a:1},
+  {q:"Which gas do plants absorb?",o:["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],a:2},
+  {q:"What is the main source of energy?",o:["Moon","Sun","Wind","Water"],a:1},
+  {q:"What is the basic unit of life?",o:["Tissue","Organ","Cell","System"],a:2}
+ ],
+ Mathematics: [
+  {q:"What is 12 × 8?",o:["86","96","88","98"],a:1},
+  {q:"What is the square of 9?",o:["18","72","81","99"],a:2},
+  {q:"How many sides does a hexagon have?",o:["5","6","7","8"],a:1}
+ ],
+ English: [
+  {q:"What is the plural of child?",o:["Childs","Children","Childes","Childrens"],a:1},
+  {q:"Choose the correct article: ___ apple.",o:["A","An","The","No article"],a:1}
+ ],
+ Bangla: [
+  {q:"বাংলা বর্ণমালায় স্বরবর্ণ কয়টি?",o:["১০টি","১১টি","১২টি","১৩টি"],a:1}
+ ],
+ BGS: [
+  {q:"What is the capital of Bangladesh?",o:["Chittagong","Dhaka","Sylhet","Rajshahi"],a:1}
+ ],
+ ICT: [
+  {q:"What does ICT stand for?",o:["Information and Communication Technology","Internet Computer Transfer","International Communication Team","Information Control Technology"],a:0}
+ ],
+ Islam: [
+  {q:"How many pillars of Islam are there?",o:["Three","Four","Five","Six"],a:2}
+ ]
+};
 
 function showPage(page, button) {
-  document.querySelectorAll('.page').forEach(p => {
-    p.classList.remove('active');
-  });
-
-  const target = document.getElementById(page);
-  if (!target) return;
-
-  target.classList.add('active');
-
-  document.querySelectorAll('.nav-item').forEach(b => {
-    b.classList.remove('active');
-  });
-
-  if (button) button.classList.add('active');
-
-  const titles = {
-    home:'Home',
-    profile:'My Profile',
-    study:'Study Buddy',
-    books:'Textbooks',
-    quiz:'Quizzes',
-    exams:'Exam Papers',
-    notes:'My Notes',
-    homework:'Homework',
-    progress:'Learning Progress',
-    achievements:'Achievements',
-    settings:'Settings'
-  };
-
-  document.getElementById('pageTitle').textContent =
-    titles[page] || 'Easy XM';
-
-  document.getElementById('sidebar').classList.remove('open');
-
-  updateDashboard();
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ const target=$(page);
+ if(target) target.classList.add("active");
+ document.querySelectorAll(".nav-item").forEach(b=>b.classList.remove("active"));
+ const nav=button || document.querySelector('[data-page="'+page+'"]');
+ if(nav) nav.classList.add("active");
+ const titles={home:"Home",profile:"My Profile",study:"Study Buddy",
+ books:"Textbooks",mcq:"MCQ Practice",exam:"Exam Preparation",
+ results:"My Results",notifications:"Notifications",homework:"Homework",
+ achievements:"Achievements",settings:"Settings"};
+ $("pageTitle").textContent=titles[page] || page;
+ $("sidebar").classList.remove("open");
 }
 
 function toggleMenu() {
-  document.getElementById('sidebar').classList.toggle('open');
+ $("sidebar").classList.toggle("open");
 }
 
-// PROFILE
+function notify(message) {
+ let list=getData("easyNotifications");
+ list.unshift({message,date:new Date().toLocaleString()});
+ saveData("easyNotifications",list);
+ renderNotifications();
+}
+
+function renderNotifications() {
+ const list=getData("easyNotifications");
+ $("notificationList").innerHTML=list.length
+ ? list.map(n=>`<div class="item">🔔 ${n.message}<small>${n.date}</small></div>`).join("")
+ : '<p class="muted">No notifications yet.</p>';
+}
+
+function clearNotifications() {
+ saveData("easyNotifications",[]);
+ renderNotifications();
+}
 
 function saveProfile() {
-  const name = document.getElementById('studentName').value.trim();
-  const cls = document.getElementById('studentClass').value;
-  const school = document.getElementById('studentSchool').value;
-
-  if (!name) {
-    alert('Please enter your name.');
-    return;
-  }
-
-  localStorage.setItem('easyName', name);
-  localStorage.setItem('easyClass', cls);
-  localStorage.setItem('easySchool', school);
-
-  loadProfile();
-  alert('Profile saved!');
+ const profile={
+ name:$("studentName").value.trim(),
+ className:$("studentClass").value.trim(),
+ school:$("studentSchool").value.trim(),
+ email:$("studentEmail").value.trim()
+ };
+ if(!profile.name) return alert("Please enter your name.");
+ saveData("easyProfile",profile);
+ updateProfile();
+ notify("Your profile was updated.");
+ alert("Profile saved successfully!");
 }
 
-function loadProfile() {
-  const name = localStorage.getItem('easyName') || 'Student';
-
-  document.getElementById('topName').textContent = name;
-  document.getElementById('topAvatar').textContent =
-    name.charAt(0).toUpperCase();
-
-  document.getElementById('welcomeText').textContent =
-    'Welcome, ' + name + '!';
-
-  document.getElementById('studentName').value =
-    localStorage.getItem('easyName') || '';
-
-  document.getElementById('studentClass').value =
-    localStorage.getItem('easyClass') || '';
-
-  document.getElementById('studentSchool').value =
-    localStorage.getItem('easySchool') || '';
+function updateProfile() {
+ const p=getData("easyProfile",{});
+ if(!p.name) return;
+ $("studentName").value=p.name;
+ $("studentClass").value=p.className || "";
+ $("studentSchool").value=p.school || "";
+ $("studentEmail").value=p.email || "";
+ $("topName").textContent=p.name;
+ $("topAvatar").textContent=p.name.charAt(0).toUpperCase();
+ $("welcomeName").textContent=p.name;
 }
 
-// NOTES
-
-function getNotes() {
-  return JSON.parse(localStorage.getItem('easyNotes') || '[]');
+function resetProfile() {
+ if(!confirm("Reset your profile?")) return;
+ localStorage.removeItem("easyProfile");
+ location.reload();
 }
 
-function addNote() {
-  const title = document.getElementById('noteTitle').value.trim();
-  const content = document.getElementById('noteText').value.trim();
+function addStudyTask() {
+ const subject=$("studySubject").value.trim();
+ const task=$("studyTask").value.trim();
+ const time=$("studyTime").value;
+ if(!subject || !task) return alert("Enter a subject and task.");
+ const tasks=getData("easyStudy");
+ tasks.push({subject,task,time});
+ saveData("easyStudy",tasks);
+ $("studySubject").value="";
+ $("studyTask").value="";
+ $("studyTime").value="";
+ renderStudy();
+ notify("A new study task was added.");
+}
 
-  if (!title || !content) {
-    alert('Please enter a title and note.');
-    return;
-  }
+function renderStudy() {
+ const tasks=getData("easyStudy");
+ $("studyList").innerHTML=tasks.length ? tasks.map((t,i)=>
+ `<div class="item"><strong>${escapeHTML(t.subject)}</strong>
+ <p>${escapeHTML(t.task)}</p><small>${escapeHTML(t.time || "No time set")}</small>
+ <button onclick="deleteStudy(${i})">Delete</button></div>`
+ ).join("") : '<p class="muted">No study tasks yet.</p>';
+}
 
-  const notes = getNotes();
-  notes.push({title,content});
+function deleteStudy(i) {
+ const tasks=getData("easyStudy");
+ tasks.splice(i,1);
+ saveData("easyStudy",tasks);
+ renderStudy();
+}
 
-  localStorage.setItem('easyNotes', JSON.stringify(notes));
-
-  document.getElementById('noteTitle').value = '';
-  document.getElementById('noteText').value = '';
-
-  renderNotes();
+function saveNote() {
+ const title=$("noteTitle").value.trim();
+ const text=$("noteText").value.trim();
+ if(!title || !text) return alert("Write a title and note.");
+ const notes=getData("easyNotes");
+ notes.push({title,text});
+ saveData("easyNotes",notes);
+ $("noteTitle").value="";
+ $("noteText").value="";
+ renderNotes();
 }
 
 function renderNotes() {
-  const notes = getNotes();
-
-  document.getElementById('notesList').innerHTML =
-    notes.map((n,i) => `
-      <div class="item">
-        <strong>${escapeHTML(n.title)}</strong>
-        <p>${escapeHTML(n.content)}</p>
-        <button onclick="deleteNote(${i})">Delete</button>
-      </div>
-    `).join('');
-
-  document.getElementById('noteCount').textContent = notes.length;
+ const notes=getData("easyNotes");
+ $("notesList").innerHTML=notes.map((n,i)=>
+ `<div class="item"><strong>${escapeHTML(n.title)}</strong>
+ <p>${escapeHTML(n.text)}</p>
+ <button onclick="deleteNote(${i})">Delete</button></div>`
+ ).join("") || '<p class="muted">No saved notes.</p>';
 }
 
 function deleteNote(i) {
-  const notes = getNotes();
-  notes.splice(i,1);
-  localStorage.setItem('easyNotes',JSON.stringify(notes));
-  renderNotes();
+ const notes=getData("easyNotes");
+ notes.splice(i,1);
+ saveData("easyNotes",notes);
+ renderNotes();
 }
 
-// HOMEWORK
-
-function getTasks() {
-  return JSON.parse(localStorage.getItem('easyTasks') || '[]');
+function findBook() {
+ const cls=$("bookClass").value;
+ const subject=$("bookSubject").value;
+ if(!cls || !subject) return alert("Select class and subject first.");
+ $("bookResult").innerHTML=
+ `<div class="item"><h3>${escapeHTML(cls)} - ${escapeHTML(subject)}</h3>
+ <p>Visit the official NCTB website to find the available textbook PDF.</p>
+ <a href="https://nctb.gov.bd/" target="_blank" rel="noopener">Open NCTB Website ↗</a>
+ </div>`;
 }
-
-function addTask() {
-  const value = document.getElementById('taskInput').value.trim();
-
-  if (!value) {
-    alert('Enter a homework task.');
-    return;
-  }
-
-  const tasks = getTasks();
-  tasks.push(value);
-
-  localStorage.setItem('easyTasks',JSON.stringify(tasks));
-  document.getElementById('taskInput').value = '';
-
-  renderTasks();
-}
-
-function renderTasks() {
-  const tasks = getTasks();
-
-  document.getElementById('taskList').innerHTML =
-    tasks.map((t,i) => `
-      <div class="item">
-        ${escapeHTML(t)}
-        <button onclick="deleteTask(${i})">Delete</button>
-      </div>
-    `).join('');
-
-  document.getElementById('taskCount').textContent = tasks.length;
-}
-
-function deleteTask(i) {
-  const tasks = getTasks();
-  tasks.splice(i,1);
-  localStorage.setItem('easyTasks',JSON.stringify(tasks));
-  renderTasks();
-}
-
-// QUIZ
-
-const questions = [
-  {
-    q:'Which organelle produces energy in a cell?',
-    a:['Nucleus','Mitochondria','Ribosome'],
-    correct:1
-  },
-  {
-    q:'What is 12 × 5?',
-    a:['50','60','70'],
-    correct:1
-  },
-  {
-    q:'Which planet is known as the Red Planet?',
-    a:['Mars','Venus','Jupiter'],
-    correct:0
-  }
-];
-
-let quizIndex = 0;
-let quizScore = 0;
-
-function startQuiz() {
-  quizIndex = 0;
-  quizScore = 0;
-  showQuestion();
-}
-
-function showQuestion() {
-  const area = document.getElementById('quizArea');
-
-  if (quizIndex >= questions.length) {
-    area.innerHTML =
-      'Quiz completed! Your score: ' +
-      quizScore + '/' + questions.length;
-    return;
-  }
-
-  const q = questions[quizIndex];
-
-  area.innerHTML = `
-    <h3>${q.q}</h3>
-    ${q.a.map((a,i) =>
-      `<button class="secondary-btn"
-      style="display:block;width:100%;margin-top:10px"
-      onclick="answerQuiz(${i})">${a}</button>`
-    ).join('')}
-  `;
-}
-
-function answerQuiz(answer) {
-  if (answer === questions[quizIndex].correct) {
-    quizScore++;
-  }
-
-  quizIndex++;
-  showQuestion();
-}
-
-// EXAM REQUEST
-
-function generateExam() {
-  const cls = document.getElementById('examClass').value;
-  const subject = document.getElementById('examSubject').value;
-  const chapters = document.getElementById('examChapters').value;
-  const marks = document.getElementById('examMarks').value;
-
-  if (!cls || !subject || !chapters) {
-    alert('Please fill in all exam details.');
-    return;
-  }
-
-  document.getElementById('examResult').textContent =
-    'Exam request prepared: ' + cls + ', ' +
-    subject + ', Chapters ' + chapters + ', ' + marks +
-    '. Connect Study Buddy AI to generate the actual paper.';
-}
-
-// STUDY BUDDY PLACEHOLDER
-
-function askAI() {
-  const question = document.getElementById('aiQuestion').value.trim();
-
-  if (!question) {
-    alert('Please type a question.');
-    return;
-  }
-
-  document.getElementById('aiResponse').textContent =
-    'Study Buddy AI connection is coming next! Your question: ' +
-    question;
-}
-
-// SETTINGS
-
-function changeTheme() {
-  const color = document.getElementById('accent').value;
-
-  document.documentElement.style.setProperty('--primary',color);
-  document.documentElement.style.setProperty(
-    '--secondary', color + '22'
-  );
-
-  localStorage.setItem('easyAccent',color);
-}
-
-// SECURITY / DISPLAY
 
 function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    '&':'&amp;',
-    '<':'&lt;',
-    '>':'&gt;',
-    '"':'&quot;',
-    "'":'&#39;'
-  })[char]);
+ return String(value).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",
+ '"':"&quot;","'":"&#39;"
+ })[c]);
 }
 
-// DASHBOARD
-
-function updateDashboard() {
-  document.getElementById('progressInfo').textContent =
-    'Saved notes: ' + getNotes().length +
-    ' | Homework tasks: ' + getTasks().length;
+function startQuiz() {
+ const subject=$("quizSubject").value;
+ const cls=$("quizClass").value;
+ if(!subject || !cls) return alert("Select class and subject.");
+ quizQuestions=sampleQuestions[subject] || sampleQuestions.Science;
+ quizIndex=0;
+ quizScore=0;
+ selectedAnswer=null;
+ $("quizArea").style.display="block";
+ $("quizResult").style.display="none";
+ showQuizQuestion();
 }
 
-function initialize() {
-  loadProfile();
-  renderNotes();
-  renderTasks();
-
-  const savedAccent = localStorage.getItem('easyAccent');
-
-  if (savedAccent) {
-    document.getElementById('accent').value = savedAccent;
-    changeTheme();
-  }
-
-  updateDashboard();
+function showQuizQuestion() {
+ const q=quizQuestions[quizIndex];
+ selectedAnswer=null;
+ quizConfirmed=false;
+ $("quizProgress").textContent=
+ `Question ${quizIndex+1} of ${quizQuestions.length}`;
+ $("quizQuestion").textContent=q.q;
+ $("quizFeedback").innerHTML="";
+ $("quizOptions").innerHTML=q.o.map((option,i)=>
+ `<button class="quiz-option" onclick="selectQuizAnswer(${i})">${String.fromCharCode(65+i)}. ${escapeHTML(option)}</button>`
+ ).join("");
+ $("confirmAnswer").style.display="inline-block";
+ $("confirmAnswer").disabled=false;
+ $("nextQuestion").style.display="none";
 }
 
-initialize();
+function selectQuizAnswer(i) {
+ if(quizConfirmed) return;
+ selectedAnswer=i;
+ document.querySelectorAll(".quiz-option").forEach((b,index)=>{
+ b.classList.toggle("selected",index===i);
+ });
+}
 
+function confirmQuizAnswer() {
+ if(selectedAnswer===null) return alert("Choose an answer first.");
+ if(quizConfirmed) return;
+ quizConfirmed=true;
+ const correct=quizQuestions[quizIndex].a;
+ const buttons=document.querySelectorAll(".quiz-option");
+ buttons.forEach((b,i)=>{
+ b.disabled=true;
+ if(i===correct) b.classList.add("correct");
+ else if(i===selectedAnswer) b.classList.add("wrong");
+ });
+ if(selectedAnswer===correct) {
+ quizScore++;
+ $("quizFeedback").innerHTML=
+ '<div class="quiz-feedback correct-feedback">✓ Correct answer! Well done!</div>';
+ } else {
+ $("quizFeedback").innerHTML=
+ `<div class="quiz-feedback wrong-feedback">✗ Incorrect. Correct answer: ${escapeHTML(quizQuestions[quizIndex].o[correct])}</div>`;
+ }
+ $("confirmAnswer").style.display="none";
+ $("nextQuestion").style.display="inline-block";
+}
+
+function nextQuizQuestion() {
+ if(quizIndex<quizQuestions.length-1) {
+ quizIndex++;
+ showQuizQuestion();
+ } else finishQuiz();
+}
+
+function finishQuiz() {
+ $("quizArea").style.display="none";
+ $("quizResult").style.display="block";
+ const percent=Math.round(quizScore/quizQuestions.length*100);
+ $("quizFinalScore").textContent=`${quizScore}/${quizQuestions.length} (${percent}%)`;
+ $("quizMessage").textContent=percent>=80?"Excellent work! 🌟":
+ percent>=50?"Good effort! Keep practicing!":"Keep learning. You can improve!";
+ const history=getData("easyResults");
+ history.unshift({subject:$("quizSubject").value,score:quizScore,total:quizQuestions.length,percent,date:new Date().toLocaleDateString()});
+ saveData("easyResults",history);
+ updateStats();
+ notify("You completed a quiz and scored "+percent+"%!");
+ renderResults();
+}
+
+function renderResults() {
+ const history=getData("easyResults");
+ $("resultQuizzes").textContent=history.length;
+ $("resultCorrect").textContent=history.reduce((s,r)=>s+r.score,0);
+ $("resultHistory").innerHTML=history.length ? history.map(r=>
+ `<div class="item"><strong>${escapeHTML(r.subject)}</strong>
+ <p>Score: ${r.score}/${r.total} (${r.percent}%)</p>
+ <small>${escapeHTML(r.date)}</small></div>`
+ ).join("") : '<p class="muted">No results yet.</p>';
+}
+
+function updateStats() {
+ const history=getData("easyResults");
+ const total=history.length;
+ const average=total?Math.round(history.reduce((s,r)=>s+r.percent,0)/total):0;
+ $("statMCQ").textContent=history.reduce((s,r)=>s+r.total,0);
+ $("statScore").textContent=average+"%";
+ $("statAwards").textContent=history.filter(r=>r.percent>=80).length;
+ $("statStreak").textContent=total?"🔥":"0";
+ renderAchievements();
+}
+
+function renderAchievements() {
+ const history=getData("easyResults");
+ const awards=[];
+ if(history.length>=1) awards.push("🎯 First Quiz Completed");
+ if(history.length>=5) awards.push("🏅 Quiz Explorer");
+ if(history.some(r=>r.percent===100)) awards.push("🌟 Perfect Score");
+ if(history.length>=10) awards.push("🏆 Quiz Champion");
+ $("achievementList").innerHTML=awards.length?
+ awards.map(a=>`<div class="award"><strong>${a}</strong></div>`).join("")
+ :'<p class="muted">Complete quizzes to earn achievements!</p>';
+}
+
+function addHomework() {
+ const subject=$("homeworkSubject").value.trim();
+ const title=$("homeworkTitle").value.trim();
+ const date=$("homeworkDate").value;
+ const details=$("homeworkDetails").value.trim();
+ if(!subject||!title) return alert("Enter subject and homework title.");
+ const list=getData("easyHomework");
+ list.push({subject,title,date,details,done:false});
+ saveData("easyHomework",list);
+ $("homeworkSubject").value="";
+ $("homeworkTitle").value="";
+ $("homeworkDate").value="";
+ $("homeworkDetails").value="";
+ renderHomework();
+ notify("New homework added: "+title);
+}
+
+function renderHomework() {
+ const list=getData("easyHomework");
+ $("homeworkList").innerHTML=list.length?list.map((h,i)=>
+ `<div class="item">
+ <strong>${escapeHTML(h.title)}</strong>
+ <p>${escapeHTML(h.subject)}</p>
+ <small>${escapeHTML(h.date||"No deadline")}</small>
+ <p>${escapeHTML(h.details)}</p>
+ <p>${h.done?"✅ Completed":"⏳ Pending"}</p>
+ <button onclick="toggleHomework(${i})">${h.done?"Undo":"Complete"}</button>
+ <button onclick="deleteHomework(${i})">Delete</button>
+ </div>`
+ ).join(""):'<p class="muted">No homework added.</p>';
+}
+
+function toggleHomework(i) {
+ const list=getData("easyHomework");
+ list[i].done=!list[i].done;
+ saveData("easyHomework",list);
+ renderHomework();
+}
+
+function deleteHomework(i) {
+ const list=getData("easyHomework");
+ list.splice(i,1);
+ saveData("easyHomework",list);
+ renderHomework();
+}
+
+function openQuestionType(type) {
+ questionType=type;
+ const cls=$("examClass").value;
+ const subject=$("examSubject").value;
+ if(!cls||!subject) return alert("Select class and subject first.");
+ const title=type==="cq"?"Creative Questions (CQ)":"Short Questions (SQ)";
+ $("examQuestions").innerHTML=
+ `<h3>${title}</h3>
+ <div class="notice">Questions for ${escapeHTML(cls)} - ${escapeHTML(subject)}. Add your own question bank to practice.</div>
+ <textarea id="customQuestion" placeholder="Write or paste your ${type.toUpperCase()} questions here..."></textarea>
+ <button class="primary-btn" onclick="saveExamQuestions()">Save Questions</button>
+ <div id="savedExamQuestions"></div>`;
+ renderExamQuestions();
+}
+
+function saveExamQuestions() {
+ const text=$("customQuestion").value.trim();
+ if(!text) return alert("Write your questions first.");
+ const list=getData("easyExamQuestions");
+ list.push({type:questionType,className:$("examClass").value,subject:$("examSubject").value,text});
+ saveData("easyExamQuestions",list);
+ $("customQuestion").value="";
+ renderExamQuestions();
+ notify("Exam questions saved.");
+}
+
+function renderExamQuestions() {
+ const target=$("savedExamQuestions");
+ if(!target) return;
+ const list=getData("easyExamQuestions").filter(q=>
+ q.type===questionType&&q.className===$("examClass").value&&q.subject===$("examSubject").value
+ );
+ target.innerHTML=list.map((q,i)=>
+ `<div class="question-row">${escapeHTML(q.text)}
+ <button onclick="deleteExamQuestion('${questionType}',${i})">Delete</button></div>`
+ ).join("")||'<p class="muted">No saved questions yet.</p>';
+}
+
+function deleteExamQuestion(type,index) {
+ const all=getData("easyExamQuestions");
+ const matches=all.filter(q=>q.type===type&&q.className===$("examClass").value&&q.subject===$("examSubject").value);
+ const target=matches[index];
+ if(!target)return;
+ all.splice(all.indexOf(target),1);
+ saveData("easyExamQuestions",all);
+ renderExamQuestions();
+}
+
+function changeTheme() {
+ const themes={
+ purple:"#7162d9",blue:"#3979d9",
+ pink:"#db70a7",green:"#279b72"
+ };
+ document.documentElement.style.setProperty("--primary",themes[$("themeSelect").value]);
+}
+
+function changeLanguage() {
+ alert("Language selection saved. Some labels may remain in English.");
+ localStorage.setItem("easyLanguage",$("languageSelect").value);
+}
+
+function clearAllData() {
+ if(!confirm("Delete all Easy XM saved data?"))return;
+ Object.keys(localStorage).filter(k=>k.startsWith("easy")).forEach(k=>localStorage.removeItem(k));
+ location.reload();
+}
+
+function initializeApp() {
+ updateProfile();
+ renderStudy();
+ renderNotes();
+ renderNotifications();
+ renderHomework();
+ renderResults();
+ updateStats();
+ $("languageSelect").value=localStorage.getItem("easyLanguage")||"en";
+}
+
+document.addEventListener("DOMContentLoaded",initializeApp);
 </script>
-
 </body>
 </html>
