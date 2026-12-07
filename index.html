@@ -4,298 +4,440 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Easy XM | Learn · Practice · Excel</title>
+<title>Easy XM</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* =====================================
+   EASY XM — PART 1 + PART 2
+===================================== */
 
 :root {
-  --purple:#7950B5;
-  --dark:#57358C;
-  --light:#F5F0FC;
-  --pale:#EDE4F8;
-  --white:#FFFFFF;
-  --text:#292333;
-  --muted:#81798C;
-  --border:#E9E2F0;
-  --success:#299B70;
-  --danger:#D95364;
+  --purple: #7950B5;
+  --dark: #57358C;
+  --light: #F5F0FC;
+  --white: #FFFFFF;
+  --text: #302442;
+  --muted: #8B8198;
+  --border: #EAE3F3;
+  --shadow: 0 5px 25px rgba(87,53,140,0.08);
 }
 
 * {
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-  font-family:'Inter',sans-serif;
-  background:#F8F6FB;
-  color:var(--text);
-  min-height:100vh;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #F8F6FC;
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
 }
 
 button,input,textarea,select {
-  font:inherit;
+  font-family: inherit;
 }
 
 button {
-  cursor:pointer;
-}
-
-button:disabled {
-  opacity:.5;
-  cursor:not-allowed;
+  cursor: pointer;
+  border: none;
 }
 
 .hidden {
-  display:none !important;
+  display: none !important;
 }
 
-/* LOGIN PAGE */
+/* =====================================
+   LOGIN & AUTHENTICATION PAGES
+===================================== */
 
 #loginPage {
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:25px;
-  background:linear-gradient(135deg,#F7F2FD,#EAE0F7);
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(135deg,#F5F0FC,#FFFFFF);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 99999;
+  overflow-y: auto;
+}
+
+/* NO LOGO ON LOGIN OR AUTH PAGES */
+
+#loginPage .login-logo,
+#signupPage .login-logo,
+#resetPage .login-logo {
+  display: none !important;
 }
 
 .login-container {
-  width:100%;
-  max-width:460px;
-  background:white;
-  border-radius:22px;
-  padding:35px;
-  box-shadow:0 12px 45px rgba(70,40,110,.10);
+  width: 100%;
+  max-width: 430px;
+  background: white;
+  padding: 38px 32px;
+  border-radius: 26px;
+  box-shadow: 0 15px 55px rgba(87,53,140,0.12);
+  text-align: center;
 }
 
 .login-heading {
-  text-align:center;
-  font-size:27px;
-  color:var(--dark);
-  font-weight:800;
-  margin-bottom:8px;
+  color: var(--dark);
+  font-size: 30px;
+  font-weight: 800;
+  margin-bottom: 9px;
 }
 
 .login-subtitle {
-  text-align:center;
-  color:var(--muted);
-  font-size:13px;
-  margin-bottom:28px;
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 28px;
+  line-height: 1.6;
 }
 
 .login-label {
-  display:block;
-  font-size:13px;
-  font-weight:600;
-  margin:17px 0 8px;
+  display: block;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
 }
 
 .login-input-wrap {
-  display:flex;
-  align-items:center;
-  border:1px solid var(--border);
-  border-radius:11px;
-  padding:0 13px;
-  background:#FCFAFE;
+  position: relative;
+  width: 100%;
+  margin-bottom: 17px;
 }
 
 .login-input-wrap input {
-  width:100%;
-  border:0;
-  outline:0;
-  padding:14px 4px;
-  background:transparent;
-  color:var(--text);
-  font-size:14px;
+  width: 100%;
+  height: 52px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0 15px;
+  outline: none;
+  font-size: 14px;
+  background: #FCFAFF;
+  color: var(--text);
 }
 
-.login-input-wrap:focus-within {
-  border-color:var(--purple);
-}
-
-.show-password {
-  border:0;
-  background:transparent;
-  color:var(--purple);
-  font-size:12px;
-  font-weight:600;
-}
-
-.forgot-link {
-  display:block;
-  text-align:right;
-  color:var(--purple);
-  font-size:12px;
-  margin:12px 0 20px;
-  cursor:pointer;
+.login-input-wrap input:focus {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px rgba(121,80,181,0.09);
 }
 
 .primary-btn {
-  width:100%;
-  border:0;
-  border-radius:11px;
-  padding:14px;
-  background:var(--purple);
-  color:white;
-  font-weight:700;
-  transition:.2s;
+  width: 100%;
+  min-height: 51px;
+  border-radius: 12px;
+  background: var(--purple);
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  transition: 0.25s;
 }
 
 .primary-btn:hover {
-  background:var(--dark);
+  background: var(--dark);
+  transform: translateY(-1px);
 }
 
-.google-btn {
-  width:100%;
-  padding:13px;
-  margin-top:13px;
-  background:white;
-  border:1px solid var(--border);
-  border-radius:11px;
-  color:var(--text);
-  font-weight:600;
+.secondary-btn {
+  width: 100%;
+  min-height: 49px;
+  border-radius: 12px;
+  background: var(--light);
+  color: var(--dark);
+  font-weight: 700;
+  margin-top: 12px;
+}
+
+.show-password {
+  position: absolute;
+  right: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  color: var(--purple);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.forgot-link {
+  display: block;
+  text-align: right;
+  color: var(--purple);
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0 0 20px;
+  cursor: pointer;
+}
+
+.login-error {
+  color: #D94A65;
+  font-size: 13px;
+  margin-top: 12px;
+  line-height: 1.5;
 }
 
 .login-divider {
-  display:flex;
-  align-items:center;
-  gap:12px;
-  margin:20px 0;
-  color:var(--muted);
-  font-size:12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 12px;
+  margin: 22px 0;
 }
 
 .login-divider::before,
 .login-divider::after {
-  content:"";
-  height:1px;
-  background:var(--border);
-  flex:1;
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.google-btn {
+  width: 100%;
+  min-height: 49px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.google-btn:hover {
+  background: #FAF8FD;
+  border-color: var(--purple);
 }
 
 .create-account {
-  text-align:center;
-  font-size:13px;
-  margin-top:22px;
-  color:var(--muted);
+  margin-top: 23px;
+  font-size: 13px;
+  color: var(--muted);
 }
 
 .create-account span {
-  color:var(--purple);
-  font-weight:700;
-  cursor:pointer;
+  color: var(--purple);
+  font-weight: 700;
+  cursor: pointer;
+  margin-left: 4px;
 }
 
-.login-error {
-  color:var(--danger);
-  font-size:12px;
-  margin-top:12px;
-  text-align:center;
+.create-account span:hover {
+  text-decoration: underline;
 }
 
-/* COMMON APP STYLES */
+/* =====================================
+   AUTH PAGE SWITCHING
+===================================== */
+
+#signupPage,
+#resetPage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(135deg,#F5F0FC,#FFFFFF);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 99998;
+  overflow-y: auto;
+}
+
+#signupPage.active,
+#resetPage.active {
+  display: flex;
+}
+
+/* =====================================
+   MAIN APPLICATION
+===================================== */
+
+#appRoot {
+  width: 100%;
+  min-height: 100vh;
+  display: none;
+}
+
+#appRoot.active {
+  display: block;
+}
 
 .app-page {
-  min-height:100vh;
-  padding-bottom:85px;
+  display: none;
+  width: 100%;
+  min-height: 100vh;
+  animation: pageFade 0.25s ease;
 }
 
+.app-page.active {
+  display: block;
+}
+
+@keyframes pageFade {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =====================================
+   GENERAL CARDS
+===================================== */
+
 .card {
-  background:white;
-  border:1px solid var(--border);
-  border-radius:15px;
-  padding:18px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: var(--shadow);
 }
 
 .section-title {
-  font-size:19px;
-  font-weight:700;
-  margin-bottom:16px;
+  color: var(--dark);
+  font-size: 21px;
+  font-weight: 800;
+  margin-bottom: 18px;
 }
 
-.purple {
-  color:var(--purple);
+.section-subtitle {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: -10px;
+  margin-bottom: 18px;
 }
 
-.muted {
-  color:var(--muted);
-  font-size:13px;
+/* =====================================
+   GENERAL BUTTONS
+===================================== */
+
+.action-btn {
+  background: var(--purple);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 11px;
+  font-weight: 700;
 }
 
-input:focus,textarea:focus,select:focus {
-  outline-color:var(--purple);
+.action-btn:hover {
+  background: var(--dark);
 }
 
-@media(max-width:480px) {
+.outline-btn {
+  background: white;
+  border: 1px solid var(--purple);
+  color: var(--purple);
+  padding: 11px 18px;
+  border-radius: 11px;
+  font-weight: 700;
+}
+
+/* =====================================
+   NOTIFICATIONS
+===================================== */
+
+.notification-badge {
+  background: #E85D75;
+  color: white;
+  border-radius: 50%;
+  min-width: 18px;
+  height: 18px;
+  font-size: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =====================================
+   PROFILE
+===================================== */
+
+.profile-avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--light);
+  border: 2px solid #E6D9F8;
+}
+
+/* =====================================
+   SCROLLBAR
+===================================== */
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F8F6FC;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D3C2EB;
+  border-radius: 20px;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media(max-width:600px) {
   .login-container {
-    padding:25px 20px;
-    border-radius:17px;
+    padding: 30px 22px;
+    border-radius: 22px;
   }
 
   .login-heading {
-    font-size:24px;
+    font-size: 26px;
+  }
+
+  .section-title {
+    font-size: 19px;
+  }
+
+  .card {
+    padding: 16px;
   }
 }
 
- 
-/* FULL SCREEN LOGIN LAYOUT */
+@media(max-width:380px) {
+  .login-container {
+    padding: 25px 17px;
+  }
 
-#loginPage,
-#signupPage,
-#forgotPage {
-  min-height:100vh;
-  width:100%;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:30px 20px;
-  box-sizing:border-box;
-}
-
-#loginPage.hidden,
-#signupPage.hidden,
-#forgotPage.hidden {
-  display:none !important;
-}
-
-.login-container {
-  width:100%;
-  max-width:460px;
-  margin:auto;
+  .login-heading {
+    font-size: 24px;
+  }
 }
 
 </style>
 </head>
- function toggleEasyXMPassword() {
-  const password = document.getElementById('Passwordinput');
-  const button = document.getElementById('passwordToggle');
 
-  if (!password || !button) return;
-
-  if (password.type === 'password') {
-    password.type = 'text';
-    button.textContent = 'Hide';
-  } else {
-    password.type = 'password';
-    button.textContent = 'Show';
-  }
-}
 <body>
 
-<!-- LOGIN PAGE -->
-<section id="loginPage">
+<!-- =====================================
+     LOGIN PAGE
+===================================== -->
+
+<div id="loginPage">
 
   <div class="login-container">
-
-    <img
-      src="easy-xm-logo.png"
-      class="login-logo"
-      alt="Easy XM Logo"
-    >
 
     <h1 class="login-heading">
       Welcome to Easy XM!
@@ -307,9 +449,7 @@ input:focus,textarea:focus,select:focus {
 
     <form id="loginForm">
 
-      <label class="login-label">
-        Email Address
-      </label>
+      <label class="login-label">Email Address</label>
 
       <div class="login-input-wrap">
         <input
@@ -320,15 +460,13 @@ input:focus,textarea:focus,select:focus {
         >
       </div>
 
-      <label class="login-label">
-        Password
-      </label>
+      <label class="login-label">Password</label>
 
       <div class="login-input-wrap">
-        <div class="password-wrapper">
-  <input type="password" id="Passwordinput" placeholder="Enter your password" required>
-  <button type="button" id="passwordToggle" onclick="toggleEasyXMPassword()">Show</button>
-</div>
+
+        <input
+          type="password"
+          id="passwordInput"
           placeholder="Enter your password"
           required
         >
@@ -337,65 +475,44 @@ input:focus,textarea:focus,select:focus {
           type="button"
           class="show-password"
           id="togglePassword"
-        >
-          Show
-        </button>
+        >Show</button>
+
       </div>
 
-      <span
-        class="forgot-link"
-        id="forgotLink"
-      >
+      <span class="forgot-link" id="forgotLink">
         Forgot password?
       </span>
 
-      <button
-        type="submit"
-        class="primary-btn"
-      >
+      <button type="submit" class="primary-btn">
         Log In
       </button>
 
-      <p
-        class="login-error"
-        id="loginError"
-      ></p>
+      <p class="login-error" id="loginError"></p>
 
     </form>
 
-    <div class="login-divider">
-      OR
-    </div>
+    <div class="login-divider">OR</div>
 
-    <button
-      class="google-btn"
-      id="googleBtn"
-      type="button"
-    >
+    <button class="google-btn" id="googleBtn" type="button">
       Continue with Google
     </button>
 
     <div class="create-account">
       Don't have an account?
-      <span id="createAccount">
-        Create Account
-      </span>
+      <span id="createAccount">Create Account</span>
     </div>
 
   </div>
-</section>
 
+</div>
 
-<!-- CREATE ACCOUNT PAGE -->
-<section id="signupPage" class="hidden">
+<!-- =====================================
+     CREATE ACCOUNT PAGE
+===================================== -->
+
+<div id="signupPage">
 
   <div class="login-container">
-
-    <img
-      src="easy-xm-logo.png"
-      class="login-logo"
-      alt="Easy XM Logo"
-    >
 
     <h2 class="login-heading">
       Create Account
@@ -407,9 +524,7 @@ input:focus,textarea:focus,select:focus {
 
     <form id="signupForm">
 
-      <label class="login-label">
-        Student Name
-      </label>
+      <label class="login-label">Student Name</label>
 
       <div class="login-input-wrap">
         <input
@@ -420,9 +535,7 @@ input:focus,textarea:focus,select:focus {
         >
       </div>
 
-      <label class="login-label">
-        Email Address
-      </label>
+      <label class="login-label">Email Address</label>
 
       <div class="login-input-wrap">
         <input
@@ -433,9 +546,7 @@ input:focus,textarea:focus,select:focus {
         >
       </div>
 
-      <label class="login-label">
-        Password
-      </label>
+      <label class="login-label">Password</label>
 
       <div class="login-input-wrap">
         <input
@@ -461,17 +572,18 @@ input:focus,textarea:focus,select:focus {
 
     <div class="create-account">
       Already registered?
-      <span id="backToLogin">
-        Log In
-      </span>
+      <span id="backToLogin">Log In</span>
     </div>
 
   </div>
-</section>
 
+</div>
 
-<!-- FORGOT PASSWORD PAGE -->
-<section id="forgotPage" class="hidden">
+<!-- =====================================
+     RESET PASSWORD PAGE
+===================================== -->
+
+<div id="resetPage">
 
   <div class="login-container">
 
@@ -485,9 +597,7 @@ input:focus,textarea:focus,select:focus {
 
     <form id="resetForm">
 
-      <label class="login-label">
-        Email Address
-      </label>
+      <label class="login-label">Email Address</label>
 
       <div class="login-input-wrap">
         <input
@@ -511,20 +621,19 @@ input:focus,textarea:focus,select:focus {
     </form>
 
     <div class="create-account">
-      <span id="resetBack">
-        Back to Login
-      </span>
+      <span id="resetBack">Back to Login</span>
     </div>
 
   </div>
-</section>
+
+</div>
+
+<!-- =====================================
+     PART 3 STARTS HERE
+     KEEP YOUR EXISTING PART 3
+===================================== -->
 
 
-<!-- MAIN APPLICATION -->
-<main id="appRoot" class="hidden app-page">
-
-  
-<style>
 /* =====================================
    EASY XM — PART 3
    CUSTOM LAVENDER DASHBOARD
