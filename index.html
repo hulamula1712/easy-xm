@@ -72,15 +72,6 @@ button:disabled {
   box-shadow:0 12px 45px rgba(70,40,110,.10);
 }
 
-.login-logo {
-  display:block;
-  width:175px;
-  max-width:80%;
-  height:auto;
-  object-fit:contain;
-  margin:0 auto 20px;
-}
-
 .login-heading {
   text-align:center;
   font-size:27px;
@@ -279,7 +270,20 @@ input:focus,textarea:focus,select:focus {
 
 </style>
 </head>
- 
+ function toggleEasyXMPassword() {
+  const password = document.getElementById('Passwordinput');
+  const button = document.getElementById('passwordToggle');
+
+  if (!password || !button) return;
+
+  if (password.type === 'password') {
+    password.type = 'text';
+    button.textContent = 'Hide';
+  } else {
+    password.type = 'password';
+    button.textContent = 'Show';
+  }
+}
 <body>
 
 <!-- LOGIN PAGE -->
@@ -321,9 +325,10 @@ input:focus,textarea:focus,select:focus {
       </label>
 
       <div class="login-input-wrap">
-        <input
-          type="password"
-          id="passwordInput"
+        <div class="password-wrapper">
+  <input type="password" id="Passwordinput" placeholder="Enter your password" required>
+  <button type="button" id="passwordToggle" onclick="toggleEasyXMPassword()">Show</button>
+</div>
           placeholder="Enter your password"
           required
         >
