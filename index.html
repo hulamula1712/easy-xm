@@ -213,6 +213,43 @@ main{padding-bottom:90px}
  .quick{padding:12px 10px;font-size:13px}
  .quick .symbol{width:34px;height:34px}
 }
+
+
+/* TWO-COLUMN HOMEPAGE */
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+  align-items: stretch;
+}
+
+.feature-card {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  min-height: 125px;
+  border-radius: 18px;
+  padding: 18px 12px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.feature-card h3,
+.feature-card p {
+  margin: 0;
+  text-align: center;
+}
+
+.feature-card p {
+  line-height: 1.5;
+}
+ 
 </style>
 </head>
 <body>
