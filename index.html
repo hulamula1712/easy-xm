@@ -657,92 +657,121 @@ button:focus-visible,input:focus-visible {
 
   <div class="quick-grid">
 
-    <button class="quick-item"
-      onclick="openTool('Homework Help')">
-      <span class="quick-icon">
-  <svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="6" y="4" width="20" height="24" rx="2"/>
-    <path d="M11 11h10M11 16h10M11 21h7"/>
-  </svg>
-</span>
 
-    <button class="quick-item"
-      onclick="openTool('Study Buddy')">
-      <span class="quick-icon">
-  <svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M5 7h22v15H15l-7 5v-5H5z"/>
-    <path d="M10 13h12M10 17h8"/>
-  </svg>
-</span>
+<!-- QUICK ACCESS -->
 
-    <button class="quick-item"
-      onclick="openTool('CQ')">
-      <span class="quick-icon">
-  <svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-    <path d="M7 4h14l5 5v19H7z"/>
-    <path d="M21 4v6h5M11 15h11M11 20h11M11 25h7"/>
-  </svg>
-</span>
+<section class="quick-access">
 
+  <h2 class="section-title">Quick Access</h2>
+
+  <div class="quick-grid">
+
+    <!-- HOMEWORK HELP -->
+    <button class="quick-item" onclick="openTool('Homework Help')">
+      <span class="quick-icon">
+        <svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="6" y="4" width="20" height="24" rx="2"/>
+          <path d="M11 11h10M11 16h10M11 21h7"/>
+        </svg>
+      </span>
+      <span class="quick-label">Homework Help</span>
+    </button>
+
+    <!-- STUDY BUDDY -->
+    <button class="quick-item" onclick="openTool('Study Buddy')">
+      <span class="quick-icon">
+        <svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 7h22v15H15l-7 5v-5H5z"/>
+          <path d="M10 13h12M10 17h8"/>
+        </svg>
+      </span>
+      <span class="quick-label">Study Buddy</span>
+    </button>
+
+    <!-- CQ -->
+    <button class="quick-item" onclick="openTool('CQ')">
+      <span class="quick-icon">
+        <svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M7 4h14l5 5v19H7z"/>
+          <path d="M21 4v6h5M11 15h11M11 20h11M11 25h7"/>
+        </svg>
+      </span>
+      <span class="quick-label">CQ</span>
+    </button>
+
+    <!-- EXAM -->
     <button class="quick-item" onclick="openTool('Exam')">
-<span class="quick-icon">
-  <svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="7" y="5" width="18" height="24" rx="3"/>
-    <path d="M12 5V3h8v2M11 15l3 3 7-7M11 23h10"/>
-  </svg>
-</span>
-
-    <button class="quick-item"
-      onclick="openTool('NCTB Books')">
       <span class="quick-icon">
-  <svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M16 8C12 5 7 5 4 7v19c4-2 8-2 12 1z"/>
-    <path d="M16 8c4-3 9-3 12-1v19c-4-2-8-2-12 1zM16 8v19"/>
-  </svg>
-</span>
+        <svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="7" y="5" width="18" height="24" rx="3"/>
+          <path d="M12 5V3h8v2M11 15l3 3 7-7M11 23h10"/>
+        </svg>
+      </span>
+      <span class="quick-label">Exam</span>
+    </button>
 
-    <button class="quick-item"
-      onclick="openTool('SQ')">
+    <!-- TEXTBOOKS -->
+    <button class="quick-item" onclick="openTool('NCTB Books')">
       <span class="quick-icon">
-  <svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M5 6h22v17H15l-7 5v-5H5z"/>
-    <path d="M11 12h10M11 17h7"/>
-  </svg>
-</span>
+        <svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 8C12 5 7 5 4 7v19c4-2 8-2 12 1z"/>
+          <path d="M16 8c4-3 9-3 12-1v19c-4-2-8-2-12 1zM16 8v19"/>
+        </svg>
+      </span>
+      <span class="quick-label">Textbooks</span>
+    </button>
 
-    <button class="quick-item"
-      onclick="openTool('Notes')">
+    <!-- SQ -->
+    <button class="quick-item" onclick="openTool('SQ')">
       <span class="quick-icon">
-  <svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M7 4h13l6 6v18H7z"/>
-    <path d="M20 4v7h6M11 16h11M11 21h11"/>
-  </svg>
-</span>
+        <svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 6h22v17H15l-7 5v-5H5z"/>
+          <path d="M11 12h10M11 17h7"/>
+        </svg>
+      </span>
+      <span class="quick-label">SQ</span>
+    </button>
 
-    <button class="quick-item"
-      onclick="openTool('Quizzes')">
+    <!-- NOTES -->
+    <button class="quick-item" onclick="openTool('Notes')">
       <span class="quick-icon">
-  <span class="quick-icon">
-  <svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="16" cy="16" r="12"/>
-    <path d="M12 12a4 4 0 0 1 8 1c0 3-4 3-4 6M16 23v.2"/>
-  </svg>
-</span>
+        <svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 4h13l6 6v18H7z"/>
+          <path d="M20 4v7h6M11 16h11M11 21h11"/>
+        </svg>
+      </span>
+      <span class="quick-label">Notes</span>
+    </button>
 
-    <button class="quick-item"
-      onclick="openTool('MCQ')">
+    <!-- QUIZZES -->
+    <button class="quick-item" onclick="openTool('Quizzes')">
       <span class="quick-icon">
-  <svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-    <circle cx="9" cy="9" r="2"/>
-    <circle cx="9" cy="16" r="2"/>
-    <circle cx="9" cy="23" r="2"/>
-    <path d="M15 9h11M15 16h11M15 23h11"/>
-  </svg>
-</span>
+        <svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="16" cy="16" r="12"/>
+          <path d="M12 12a4 4 0 0 1 8 1c0 3-4 3-4 6M16 23v.2"/>
+        </svg>
+      </span>
+      <span class="quick-label">Quizzes</span>
+    </button>
+
+    <!-- MCQ -->
+    <button class="quick-item" onclick="openTool('MCQ')">
+      <span class="quick-icon">
+        <svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="9" cy="9" r="2"/>
+          <circle cx="9" cy="16" r="2"/>
+          <circle cx="9" cy="23" r="2"/>
+          <path d="M15 9h11M15 16h11M15 23h11"/>
+        </svg>
+      </span>
+      <span class="quick-label">MCQ</span>
+    </button>
 
   </div>
-
 </section>
+
+  </svg>
+  </span>
 
 <!-- END OF PART 1 -->
 
