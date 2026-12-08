@@ -5,2392 +5,1577 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#7652d8">
-<title>Easy XM — Learning Made Easy</title>
+<title>Easy XM — Learn · Practice · Excel</title>
 
 <style>
-/* ==================================
-   EASY XM — MAIN DESIGN SYSTEM
-================================== */
-
 :root {
-  --primary: #7956d9;
-  --primary-dark: #6240bd;
-  --primary-light: #eee8ff;
-  --background: #f7f5fc;
-  --surface: #ffffff;
-  --text: #28233a;
-  --muted: #89849a;
-  --border: #eeeaf5;
-  --success: #36b77b;
-  --danger: #e65d76;
-  --shadow: 0 8px 28px rgba(67, 45, 120, .08);
+  --primary:#7652d8;
+  --primary2:#9878ed;
+  --bg:#f7f5fc;
+  --card:#ffffff;
+  --text:#27233a;
+  --muted:#89849b;
+  --border:#ece8f5;
+  --shadow:0 8px 30px rgba(70,45,120,.08);
+  --nav:#ffffff;
 }
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
+* {box-sizing:border-box}
 body {
-  font-family: Arial, Helvetica, sans-serif;
-  background: var(--background);
-  color: var(--text);
-  min-height: 100vh;
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  transition:.25s;
 }
-
-button, input, textarea, select {
-  font: inherit;
+body.dark {
+  --bg:#171522;
+  --card:#242133;
+  --text:#f4f0ff;
+  --muted:#aaa3bd;
+  --border:#383248;
+  --shadow:0 8px 30px rgba(0,0,0,.2);
+  --nav:#242133;
 }
-
-button {
-  cursor: pointer;
+button,input,select,textarea {font:inherit}
+button {cursor:pointer}
+button:focus-visible,input:focus-visible {
+  outline:2px solid var(--primary2);
+  outline-offset:3px;
 }
-
-.hidden {
-  display: none !important;
-}
-
-/* ==================================
-   COMMON ELEMENTS
-================================== */
-
-.page {
-  width: 100%;
-  min-height: 100vh;
-}
-
-.primary-btn {
-  background: var(--primary);
-  color: white;
-  border: none;
-  padding: 14px 20px;
-  border-radius: 13px;
-  font-weight: 700;
-  transition: .2s;
-}
-
-.primary-btn:hover {
-  background: var(--primary-dark);
-  transform: translateY(-1px);
-}
-
-.secondary-btn {
-  background: var(--primary-light);
-  color: var(--primary-dark);
-  border: none;
-  padding: 12px 18px;
-  border-radius: 12px;
-  font-weight: 700;
-}
-
+.hidden {display:none!important}
+.page {display:none;min-height:100vh}
+.page.active {display:block}
+.container {width:min(100%,1000px);margin:auto;padding:20px}
 .card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 18px;
-  box-shadow: var(--shadow);
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:20px;
+  box-shadow:var(--shadow);
 }
-
-.section-title {
-  font-size: 19px;
-  font-weight: 800;
-  margin-bottom: 15px;
+.btn {
+  border:0;border-radius:13px;
+  padding:13px 18px;
+  background:var(--primary);
+  color:white;font-weight:700;
+  transition:.2s;
 }
-
-.muted {
-  color: var(--muted);
+.btn:hover {filter:brightness(1.08);transform:translateY(-1px)}
+.btn.secondary {
+  background:var(--bg);
+  color:var(--text);
+  border:1px solid var(--border);
 }
-
-/* ==================================
-   LOGIN PAGE
-================================== */
-
+.btn.full {width:100%}
+.muted {color:var(--muted)}
+.small {font-size:13px}
+input,select,textarea {
+  width:100%;
+  padding:14px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--bg);
+  color:var(--text);
+  margin:7px 0 15px;
+}
+h1,h2,h3,p {margin-top:0}
+.logo {
+  display:flex;align-items:center;
+  justify-content:center;gap:11px;
+  color:var(--primary);
+}
+.logo-icon {
+  width:48px;height:48px;
+  border-radius:16px;
+  display:grid;place-items:center;
+  background:#eee8ff;
+  font-size:27px;
+}
+.logo-name {font-size:26px;font-weight:800;letter-spacing:-1px}
+.tagline {font-size:11px;letter-spacing:2px;color:var(--muted)}
 #loginPage {
-  min-height: 100vh;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 25px 16px;
-  background:
-    radial-gradient(circle at 10% 10%, #e8ddff 0, transparent 35%),
-    radial-gradient(circle at 90% 90%, #e9e1ff 0, transparent 35%),
-    #f8f6ff;
+  min-height:100vh;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:22px;
+  background:linear-gradient(145deg,#f9f7ff,#eee8ff);
 }
-
-.login-container {
-  width: 100%;
-  max-width: 430px;
-  background: white;
-  border-radius: 25px;
-  padding: 35px 28px;
-  box-shadow: 0 18px 55px rgba(76, 52, 140, .13);
+#loginPage.active {display:flex}
+.login-card {
+  width:min(100%,410px);
+  background:white;
+  color:#29243c;
+  border-radius:27px;
+  padding:30px 25px;
+  box-shadow:0 20px 60px #6245a51c;
 }
-
-.login-welcome {
-  text-align: center;
-  margin-bottom: 28px;
-}
-
-.login-welcome h1 {
-  font-size: 29px;
-  color: var(--primary-dark);
-  margin-bottom: 9px;
-}
-
-.login-welcome p {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.6;
-}
-
-.login-form {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.form-group label {
-  font-size: 13px;
-  font-weight: 700;
-  color: #514a64;
-}
-
-.form-group input {
-  width: 100%;
-  padding: 14px 15px;
-  border: 1px solid #e6e1ef;
-  background: #fcfbff;
-  border-radius: 12px;
-  outline: none;
-  font-size: 14px;
-  color: var(--text);
-  transition: .2s;
-}
-
-.form-group input:focus {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(121, 86, 217, .10);
-}
-
-.password-wrap {
-  position: relative;
-}
-
-.password-wrap input {
-  padding-right: 75px;
-}
-
+.login-card .logo {margin-bottom:28px}
+.login-heading {text-align:center;font-size:27px}
+.login-sub {text-align:center;color:#8d879b;font-size:14px}
+.field-label {font-size:13px;font-weight:700}
+.password-wrap {position:relative}
+.password-wrap input {padding-right:75px}
 .show-password {
-  position: absolute;
-  right: 12px;
-  top: 50%;
-  transform: translateY(-50%);
-  background: transparent;
-  border: none;
-  color: var(--primary);
-  font-size: 12px;
-  font-weight: 700;
+  position:absolute;right:10px;top:17px;
+  border:0;background:none;color:var(--primary);
+  font-size:12px;font-weight:700;
 }
-
-.login-options {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: -5px;
+.login-links {
+  display:flex;justify-content:space-between;
+  align-items:center;font-size:13px;
+  margin:0 0 17px;
 }
-
-.login-options a,
-.auth-link {
-  color: var(--primary);
-  font-size: 13px;
-  font-weight: 700;
-  text-decoration: none;
-  cursor: pointer;
+.login-links button,.switch-auth {
+  border:0;background:none;color:var(--primary);
+  font-weight:700;padding:5px;
 }
-
-.login-submit {
-  width: 100%;
-  margin-top: 5px;
-  padding: 15px;
-  font-size: 15px;
+.divider {
+  display:flex;align-items:center;gap:12px;
+  color:#aaa3b6;font-size:12px;margin:20px 0;
 }
-
-.login-error {
-  color: var(--danger);
-  background: #fff0f2;
-  padding: 10px 12px;
-  border-radius: 10px;
-  font-size: 13px;
-  display: none;
+.divider:before,.divider:after {
+  content:"";height:1px;background:#eee;flex:1;
 }
-
-.login-divider {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 21px 0;
-  color: #aaa4b5;
-  font-size: 12px;
-}
-
-.login-divider::before,
-.login-divider::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: var(--border);
-}
-
 .google-btn {
-  width: 100%;
-  padding: 13px;
-  background: white;
-  color: #514a64;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  font-weight: 700;
-  opacity: .65;
-  cursor: not-allowed;
+  width:100%;padding:12px;
+  border:1px solid #e8e4ed;
+  background:white;color:#383342;
+  border-radius:12px;font-weight:700;
 }
-
-.google-note {
-  text-align: center;
-  color: var(--muted);
-  font-size: 11px;
-  margin-top: 8px;
+.google-mark {font-weight:900;color:#4285f4;margin-right:8px}
+.auth-message {
+  font-size:13px;text-align:center;
+  margin:12px 0;color:#7652d8;
+  min-height:18px;
 }
-
-.signup-prompt {
-  text-align: center;
-  margin-top: 23px;
-  color: var(--muted);
-  font-size: 13px;
+#appPage {padding-bottom:85px}
+.topbar {
+  display:flex;align-items:center;
+  justify-content:space-between;
+  gap:12px;margin-bottom:22px;
 }
-
-/* ==================================
-   RESPONSIVE DESIGN
-================================== */
-
-@media (max-width: 480px) {
-  .login-container {
-    padding: 30px 22px;
-    border-radius: 21px;
-  }
-
-  .login-welcome h1 {
-    font-size: 26px;
-  }
+.topbar .logo {justify-content:flex-start}
+.topbar .logo-icon {width:39px;height:39px;font-size:22px}
+.topbar .logo-name {font-size:21px}
+.icon-btn {
+  border:1px solid var(--border);
+  background:var(--card);
+  color:var(--text);
+  border-radius:13px;
+  width:42px;height:42px;
+}
+.bottom-nav {
+  position:fixed;bottom:0;left:0;right:0;
+  background:var(--nav);
+  border-top:1px solid var(--border);
+  display:flex;justify-content:space-around;
+  padding:9px 5px max(9px,env(safe-area-inset-bottom));
+  z-index:50;
+}
+.nav-btn {
+  border:0;background:none;color:var(--muted);
+  font-size:11px;display:flex;
+  flex-direction:column;align-items:center;gap:4px;
+  padding:5px 12px;
+}
+.nav-btn span:first-child {font-size:20px}
+.nav-btn.active {color:var(--primary);font-weight:800}
+.section-title {font-size:21px;margin:22px 0 14px}
+.quick-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;
+}
+.quick-item {
+  border:1px solid var(--border);
+  background:var(--card);
+  color:var(--text);
+  border-radius:17px;
+  padding:15px 5px;
+  text-align:center;
+  min-width:0;
+}
+.quick-item .emoji {font-size:25px;display:block;margin-bottom:8px}
+.quick-item small {font-size:11px;font-weight:700}
+.action-row {display:flex;gap:10px;flex-wrap:wrap}
+.action-row button {flex:1}
+.avatar {
+  width:58px;height:58px;border-radius:50%;
+  object-fit:cover;background:#eee8ff;
+  display:grid;place-items:center;font-size:25px;
+}
+@media(max-width:500px) {
+  .container {padding:16px}
+  .quick-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .login-card {padding:25px 20px}
 }
 </style>
 </head>
-
 <body>
 
-<!-- ==================================
-     LOGIN PAGE
-================================== -->
-
-<section id="loginPage" class="page">
-
-  <div class="login-container">
-
-    <div class="login-welcome">
-      <h1>Welcome to Easy XM!</h1>
-      <p>Your learning journey starts here.<br>
-      Sign in to continue.</p>
+<!-- LOGIN PAGE -->
+<section id="loginPage" class="page active">
+  <div class="login-card">
+    <div class="logo">
+      <div class="logo-icon">🎓</div>
+      <div>
+        <div class="logo-name">Easy XM</div>
+        <div class="tagline">LEARN · PRACTICE · EXCEL</div>
+      </div>
     </div>
 
-    <form id="loginForm" class="login-form">
+    <h1 class="login-heading" id="authHeading">Welcome to Easy XM!</h1>
+    <p class="login-sub" id="authSubtitle">Your learning journey starts here.</p>
 
-      <div class="form-group">
-        <label for="emailInput">Email Address</label>
-        <input
-          type="email"
-          id="emailInput"
-          placeholder="Enter your email"
-          autocomplete="email"
-          required
-        >
+    <form id="authForm">
+      <div id="nameField" class="hidden">
+        <label class="field-label">Your name</label>
+        <input id="authName" type="text" placeholder="Enter your name">
       </div>
 
-      <div class="form-group">
-        <label for="passwordInput">Password</label>
+      <label class="field-label">Email address</label>
+      <input id="authEmail" type="email" placeholder="Enter your email" required>
 
-        <div class="password-wrap">
-          <input
-            type="password"
-            id="passwordInput"
-            placeholder="Enter your password"
-            autocomplete="current-password"
-            required
-          >
-
-          <button
-            type="button"
-            class="show-password"
-            id="togglePassword"
-          >Show</button>
-        </div>
+      <label class="field-label">Password</label>
+      <div class="password-wrap">
+        <input id="Passwordinput" type="password"
+          placeholder="Enter your password" required minlength="6">
+        <button type="button" class="show-password"
+          onclick="togglePassword()">SHOW</button>
       </div>
 
-      <div class="login-options">
-        <a id="forgotLink" href="#">Forgot password?</a>
+      <div class="login-links" id="loginLinks">
+        <label class="small"><input id="rememberMe" type="checkbox"
+          style="width:auto;margin:0"> Remember me</label>
+        <button type="button" onclick="forgotPassword()">Forgot password?</button>
       </div>
 
-      <p id="loginError" class="login-error"></p>
-
-      <button
-        type="submit"
-        class="primary-btn login-submit"
-      >
-        Login
-      </button>
-
+      <button class="btn full" type="submit" id="authSubmit">Login</button>
     </form>
 
-    <div class="login-divider">OR</div>
-
-    <button
-      type="button"
-      id="googleBtn"
-      class="google-btn"
-      disabled
-    >
-      Continue with Google
+    <div class="divider">OR</div>
+    <button class="google-btn" type="button" onclick="googleLogin()">
+      <span class="google-mark">G</span> Continue with Google
     </button>
 
-    <p class="google-note">
-      Google sign-in requires an online authentication service.
+    <p class="auth-message" id="authMessage"></p>
+
+    <p class="small" style="text-align:center;color:#89849b">
+      <span id="switchText">Don't have an account?</span>
+      <button class="switch-auth" id="switchAuth"
+        type="button" onclick="switchAuthMode()">Create account</button>
     </p>
-
-    <div class="signup-prompt">
-      Don't have an account?
-      <a id="createAccount" class="auth-link">Create account</a>
-    </div>
-
   </div>
-
 </section>
 
 <!-- PART 2 CONTINUES BELOW -->
 </body>
-</html>
+</
+<!-- =================================
+ EASY XM — PART 2
+ DASHBOARD HTML
+ NO EMOJIS
+================================= -->
 
-<!-- ==================================
-     EASY XM — PART 2
-     MAIN APPLICATION STRUCTURE
-================================== -->
+<section id="appPage" class="page">
+<div class="container">
 
-<!-- MAIN APP -->
-<section id="mainApp" class="page hidden">
-
-  <!-- SIDEBAR -->
-  <aside id="sidebar">
-
-    <div class="sidebar-brand">
-      <div class="brand-logo">
-        <svg viewBox="0 0 48 48" width="42" height="42" fill="none">
-          <rect x="3" y="3" width="42" height="42" rx="14" fill="#7956d9"/>
-          <path d="M13 16L24 35L35 16M13 16H20L24 25L28 16H35"
-            stroke="white" stroke-width="3.5"
-            stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </div>
-      <div>
-        <h2>Easy XM</h2>
-        <p>Learning Made Easy</p>
-      </div>
+<header class="topbar">
+  <div class="logo">
+    <div class="logo-icon">EX</div>
+    <div>
+      <div class="logo-name">Easy XM</div>
+      <div class="tagline">LEARN · PRACTICE · EXCEL</div>
     </div>
+  </div>
+  <button class="icon-btn" onclick="toggleTheme()">Theme</button>
+</header>
 
-    <nav class="sidebar-nav">
-
-      <p class="nav-heading">MENU</p>
-
-      <button class="nav-item active" data-page="dashboardPage">
-        <span class="nav-icon">⌂</span>
-        Dashboard
-      </button>
-
-      <p class="nav-heading">LEARNING</p>
-
-      <button class="nav-item" data-page="homeworkPage">
-        <span class="nav-icon">▤</span>
-        Homework Help
-      </button>
-
-      <button class="nav-item" data-page="studyBuddyPage">
-        <span class="nav-icon">✧</span>
-        Study Buddy
-      </button>
-
-      <button class="nav-item" data-page="examPage">
-        <span class="nav-icon">▣</span>
-        Exams
-      </button>
-
-      <button class="nav-item" data-page="booksPage">
-        <span class="nav-icon">▤</span>
-        NCTB Books
-      </button>
-
-      <button class="nav-item" data-page="notesPage">
-        <span class="nav-icon">▧</span>
-        Notes
-      </button>
-
-      <button class="nav-item" data-page="quizzesPage">
-        <span class="nav-icon">✎</span>
-        Quizzes
-      </button>
-
-      <p class="nav-heading">ACCOUNT</p>
-
-      <button class="nav-item" data-page="profilePage">
-        <span class="nav-icon">♙</span>
-        My Profile
-      </button>
-
-      <button class="nav-item" data-page="settingsPage">
-        <span class="nav-icon">⚙</span>
-        Settings
-      </button>
-
-    </nav>
-
-    <div class="sidebar-bottom">
-      <button class="logout-btn" id="logoutBtn">
-        <span>↪</span>
-        Log Out
-      </button>
-    </div>
-
-  </aside>
-
-  <!-- MAIN CONTENT -->
-  <div id="mainContent">
-
-    <!-- TOPBAR -->
-    <header class="topbar">
-
-      <div class="topbar-left">
-        <button id="menuToggle" class="icon-button"
-          aria-label="Toggle menu">
-          ☰
-        </button>
-
-        <div>
-          <p class="topbar-label">YOUR LEARNING SPACE</p>
-          <h2 id="currentPageTitle">Dashboard</h2>
-        </div>
-      </div>
-
-      <div class="topbar-right">
-
-        <button id="notificationBtn" class="icon-button"
-          aria-label="Notifications">
-          <svg viewBox="0 0 24 24" width="22" height="22"
-            fill="none" stroke="currentColor"
-            stroke-width="1.8" stroke-linecap="round">
-            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
-            <path d="M10 21h4"/>
-          </svg>
-          <span class="notification-dot"></span>
-        </button>
-
-        <button class="topbar-profile" id="topProfileBtn">
-          <img id="topProfileImage"
-            src="https://placehold.co/100x100/ece5ff/7956d9?text=U"
-            alt="Profile">
-          <span id="topProfileName">Student</span>
-        </button>
-
-      </div>
-
-    </header>
-
-    <!-- PAGE CONTAINER -->
-    <main id="pageContainer">
-
-      <!-- DASHBOARD -->
-      <section id="dashboardPage" class="app-page">
-
-        <div class="dashboard-header">
-          <div>
-            <p class="dashboard-subtitle">YOUR PERSONAL LEARNING SPACE</p>
-            <h1>Welcome back!</h1>
-            <p class="muted">
-              Ready to make today a productive learning day?
-            </p>
-          </div>
-
-          <div class="dashboard-decoration">
-            <svg viewBox="0 0 100 100" width="85" height="85"
-              fill="none">
-              <circle cx="50" cy="50" r="44" fill="#eee8ff"/>
-              <path d="M25 35Q50 28 50 42V72Q50 58 25 64Z"
-                fill="#7956d9"/>
-              <path d="M75 35Q50 28 50 42V72Q50 58 75 64Z"
-                fill="#a58ae9"/>
-              <path d="M50 42V72"
-                stroke="white" stroke-width="2"/>
-            </svg>
-          </div>
-        </div>
-
-        <!-- QUICK ACCESS -->
-        <div class="section-block">
-
-          <div class="section-heading">
-            <div>
-              <h2>Quick Access</h2>
-              <p>Everything you need in one place.</p>
-            </div>
-          </div>
-
-          <div class="quick-access-grid">
-
-            <button class="quick-card" data-page="homeworkPage">
-              <span class="quick-icon purple">▤</span>
-              <strong>Homework Help</strong>
-              <small>Get help with lessons</small>
-            </button>
-
-            <button class="quick-card" data-page="studyBuddyPage">
-              <span class="quick-icon pink">✧</span>
-              <strong>Study Buddy</strong>
-              <small>Your AI study partner</small>
-            </button>
-
-            <button class="quick-card" data-page="examPage">
-              <span class="quick-icon blue">▣</span>
-              <strong>Exams</strong>
-              <small>Practice examinations</small>
-            </button>
-
-            <button class="quick-card" data-page="booksPage">
-              <span class="quick-icon green">▤</span>
-              <strong>NCTB Books</strong>
-              <small>Explore textbooks</small>
-            </button>
-
-            <button class="quick-card" data-page="notesPage">
-              <span class="quick-icon orange">▧</span>
-              <strong>My Notes</strong>
-              <small>Save your study notes</small>
-            </button>
-
-            <button class="quick-card" data-page="quizzesPage">
-              <span class="quick-icon lavender">✎</span>
-              <strong>Quizzes</strong>
-              <small>CQ, SQ and MCQ practice</small>
-            </button>
-
-          </div>
-
-        </div>
-
-        <!-- AWARDS -->
-        <div class="section-block">
-
-          <div class="section-heading">
-            <div>
-              <h2>Your Achievements</h2>
-              <p>Celebrate your learning progress.</p>
-            </div>
-          </div>
-
-          <div class="awards-grid">
-
-            <div class="award-card">
-              <div class="award-symbol">01</div>
-              <div>
-                <h3>First Steps</h3>
-                <p>Start your learning journey.</p>
-              </div>
-            </div>
-
-            <div class="award-card">
-              <div class="award-symbol">02</div>
-              <div>
-                <h3>Knowledge Seeker</h3>
-                <p>Keep exploring new lessons.</p>
-              </div>
-            </div>
-
-            <div class="award-card">
-              <div class="award-symbol">03</div>
-              <div>
-                <h3>Quiz Explorer</h3>
-                <p>Practice and improve your skills.</p>
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-
-        <!-- RECENT ACTIVITY -->
-        <div class="section-block">
-
-          <div class="section-heading">
-            <div>
-              <h2>Recent Activity</h2>
-              <p>Your latest learning activities.</p>
-            </div>
-          </div>
-
-          <div class="card activity-placeholder">
-            <p>No recent activity yet.</p>
-            <small>Your learning activities will appear here.</small>
-          </div>
-
-        </div>
-
-      </section>
-
-      <!-- OTHER PAGES: PART 3 WILL ADD THEIR CONTENT -->
-
-      <section id="homeworkPage" class="app-page hidden"></section>
-      <section id="studyBuddyPage" class="app-page hidden"></section>
-      <section id="examPage" class="app-page hidden"></section>
-      <section id="booksPage" class="app-page hidden"></section>
-      <section id="notesPage" class="app-page hidden"></section>
-      <section id="quizzesPage" class="app-page hidden"></section>
-      <section id="profilePage" class="app-page hidden"></section>
-      <section id="settingsPage" class="app-page hidden"></section>
-
-    </main>
-
+<section id="homeTab" class="tab-content">
+  <div class="card" style="background:linear-gradient(120deg,#7652d8,#a58af0);color:white">
+    <p>YOUR LEARNING SPACE</p>
+    <h1 id="dashboardGreeting">Hello, Student!</h1>
+    <p>Ready to learn something new today?</p>
+    <button class="btn" style="background:white;color:#7652d8"
+      onclick="openTool('Exam')">Start Learning</button>
   </div>
 
+  <h2 class="section-title">Quick Access</h2>
+
+  <div class="quick-grid">
+    <button class="quick-item" onclick="openTool('Homework Help')">
+      <span class="emoji">HH</span><small>Homework Help</small>
+    </button>
+    <button class="quick-item" onclick="openTool('Study Buddy')">
+      <span class="emoji">SB</span><small>Study Buddy</small>
+    </button>
+    <button class="quick-item" onclick="openTool('Exam')">
+      <span class="emoji">EX</span><small>Exam</small>
+    </button>
+    <button class="quick-item" onclick="openTool('NCTB Books')">
+      <span class="emoji">NB</span><small>NCTB Books</small>
+    </button>
+    <button class="quick-item" onclick="openTool('Notes')">
+      <span class="emoji">NT</span><small>Notes</small>
+    </button>
+    <button class="quick-item" onclick="openTool('CQ')">
+      <span class="emoji">CQ</span><small>CQ</small>
+    </button>
+    <button class="quick-item" onclick="openTool('SQ')">
+      <span class="emoji">SQ</span><small>SQ</small>
+    </button>
+    <button class="quick-item" onclick="openTool('MCQ')">
+      <span class="emoji">MQ</span><small>MCQ</small>
+    </button>
+  </div>
+
+  <h2 class="section-title">Your Progress</h2>
+  <div class="card">
+    <h3>Keep learning!</h3>
+    <p class="muted">Your learning journey starts here.</p>
+    <div class="action-row">
+      <button class="btn" onclick="openTool('Quizzes')">Take a Quiz</button>
+      <button class="btn secondary" onclick="openTab('profile')">My Profile</button>
+    </div>
+  </div>
 </section>
 
-<style>
-/* =====================================
-   EASY XM — PART 3
-   MAIN APPLICATION STYLING
-===================================== */
+<section id="toolTab" class="tab-content hidden">
+  <button class="btn secondary" onclick="openTab('home')">Back Home</button>
+  <h2 class="section-title" id="toolHeading">Learning Tool</h2>
+  <div class="card" id="toolContent">
+    <p>Welcome to your learning space.</p>
+  </div>
+</section>
 
-/* APP LAYOUT */
-#mainApp {
-  display: flex;
-  min-height: 100vh;
-  background: var(--background);
-}
+<section id="rewardsTab" class="tab-content hidden">
+  <h1>Rewards</h1>
+  <div class="card">
+    <h2>Your Achievements</h2>
+    <p class="muted">Complete quizzes and learning activities to earn points.</p>
+    <h1 id="rewardPoints">0 Points</h1>
+  </div>
+</section>
 
-#mainApp.hidden {
-  display: none !important;
-}
+<section id="profileTab" class="tab-content hidden">
+  <h1>My Profile</h1>
+  <div class="card">
+    <div class="avatar" id="profileAvatar">EX</div>
+    <h2 id="profileName">Student</h2>
+    <p class="muted" id="profileEmail">student@example.com</p>
+    <button class="btn secondary" onclick="editProfile()">Edit Profile</button>
+  </div>
+</section>
 
-#sidebar {
-  width: 255px;
-  min-width: 255px;
-  min-height: 100vh;
-  background: #fff;
-  border-right: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  padding: 23px 15px;
-  transition: .25s ease;
-  z-index: 100;
-}
+<section id="settingsTab" class="tab-content hidden">
+  <h1>Settings</h1>
+  <div class="card">
+    <h3>Appearance</h3>
+    <button class="btn secondary full" onclick="toggleTheme()">Toggle Dark / Light Mode</button>
+    <hr style="border:0;border-top:1px solid var(--border);margin:20px 0">
+    <h3>Language</h3>
+    <select id="languageSelect" onchange="changeLanguage(this.value)">
+      <option value="English">English</option>
+      <option value="Bangla">বাংলা</option>
+    </select>
+    <h3>Account</h3>
+    <button class="btn secondary full" onclick="logout()">Log Out</button>
+  </div>
+</section>
 
-.sidebar-brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 0 8px 28px;
-}
+</div>
 
-.brand-logo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+<nav class="bottom-nav">
+  <button class="nav-btn active" onclick="openTab('home')" id="navHome">
+    <span>⌂</span><span>Home</span>
+  </button>
+  <button class="nav-btn" onclick="openTab('rewards')" id="navRewards">
+    <span>★</span><span>Rewards</span>
+  </button>
+  <button class="nav-btn" onclick="openTab('profile')" id="navProfile">
+    <span>○</span><span>Profile</span>
+  </button>
+  <button class="nav-btn" onclick="openTab('settings')" id="navSettings">
+    <span>≡</span><span>Settings</span>
+  </button>
+</nav>
+</section>
 
-.sidebar-brand h2 {
-  font-size: 21px;
-  color: var(--primary-dark);
-}
+<div id="globalMessage" class="hidden"></div>
 
-.sidebar-brand p {
-  font-size: 10px;
-  color: var(--muted);
-  margin-top: 4px;
-}
+<!-- END OF PART 2 -->
+html>
 
-.sidebar-nav {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  flex: 1;
-}
+<!-- =====================================
+ EASY XM — PART 3
+ MAIN JAVASCRIPT ENGINE
+===================================== -->
 
-.nav-heading {
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1.2px;
-  color: #aaa4b8;
-  padding: 15px 12px 7px;
-}
+<script>
+"use strict";
 
-.nav-item {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  width: 100%;
-  border: none;
-  background: transparent;
-  color: #777186;
-  padding: 12px;
-  border-radius: 11px;
-  text-align: left;
-  font-size: 13px;
-  font-weight: 600;
-  transition: .2s;
-}
+/* ---------- STORAGE ---------- */
 
-.nav-item:hover {
-  background: #f7f3ff;
-  color: var(--primary);
-}
-
-.nav-item.active {
-  background: #eee8ff;
-  color: var(--primary-dark);
-  font-weight: 800;
-}
-
-.nav-icon {
-  width: 22px;
-  font-size: 20px;
-  text-align: center;
-}
-
-.sidebar-bottom {
-  padding-top: 20px;
-  border-top: 1px solid var(--border);
-}
-
-.logout-btn {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  padding: 13px;
-  border: none;
-  background: #fff0f2;
-  color: #dc536d;
-  border-radius: 12px;
-  font-weight: 700;
-}
-
-.logout-btn:hover {
-  background: #ffe2e7;
-}
-
-/* MAIN CONTENT */
-#mainContent {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-/* TOPBAR */
-.topbar {
-  height: 82px;
-  min-height: 82px;
-  background: #fff;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 30px;
-  position: sticky;
-  top: 0;
-  z-index: 50;
-}
-
-.topbar-left,
-.topbar-right {
-  display: flex;
-  align-items: center;
-  gap: 17px;
-}
-
-.topbar-label {
-  color: var(--muted);
-  font-size: 9px;
-  letter-spacing: 1.2px;
-  font-weight: 700;
-  margin-bottom: 5px;
-}
-
-.topbar-left h2 {
-  font-size: 19px;
-}
-
-.icon-button {
-  position: relative;
-  width: 42px;
-  height: 42px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--border);
-  background: #fff;
-  border-radius: 12px;
-  color: #655b7a;
-  font-size: 19px;
-}
-
-.icon-button:hover {
-  background: var(--primary-light);
-  color: var(--primary);
-}
-
-.notification-dot {
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  background: var(--danger);
-  border-radius: 50%;
-  right: 9px;
-  top: 8px;
-  border: 2px solid white;
-}
-
-.topbar-profile {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  background: transparent;
-  border: none;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--text);
-}
-
-.topbar-profile img {
-  width: 39px;
-  height: 39px;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 2px solid #eee8ff;
-}
-
-/* PAGE CONTAINER */
-#pageContainer {
-  width: 100%;
-  max-width: 1500px;
-  margin: 0 auto;
-  padding: 30px;
-}
-
-.app-page {
-  width: 100%;
-  animation: pageFade .25s ease;
-}
-
-@keyframes pageFade {
-  from {
-    opacity: 0;
-    transform: translateY(7px);
+const getUsers = () => {
+  try {
+    return JSON.parse(localStorage.getItem("easyXM_users") || "[]");
+  } catch {
+    return [];
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+};
+
+const saveUsers = users => {
+  localStorage.setItem("easyXM_users", JSON.stringify(users));
+};
+
+const getCurrentUser = () => {
+  try {
+    return JSON.parse(localStorage.getItem("easyXM_currentUser") || "null");
+  } catch {
+    return null;
+  }
+};
+
+let authMode = "login";
+let currentTab = "home";
+
+/* ---------- MESSAGE ---------- */
+
+function showMessage(message, type = "info") {
+  const box = document.getElementById("authMessage");
+  if (box) {
+    box.textContent = message;
+    box.style.color = type === "error" ? "#d94343" : "#7652d8";
   }
 }
 
-/* DASHBOARD HEADER */
-.dashboard-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 28px;
-  background: linear-gradient(120deg, #eee8ff, #f8f5ff);
-  border: 1px solid #e8defe;
-  border-radius: 21px;
-  margin-bottom: 30px;
+/* ---------- PASSWORD ---------- */
+
+function togglePassword() {
+  const password = document.getElementById("Passwordinput");
+  const button = document.querySelector(".show-password");
+
+  if (!password || !button) return;
+
+  const visible = password.type === "password";
+
+  password.type = visible ? "text" : "password";
+  button.textContent = visible ? "HIDE" : "SHOW";
 }
 
-.dashboard-subtitle {
-  color: var(--primary);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1.2px;
-  margin-bottom: 11px;
-}
+/* ---------- AUTH MODE ---------- */
 
-.dashboard-header h1 {
-  font-size: clamp(24px, 4vw, 34px);
-  color: #40316b;
-  margin-bottom: 9px;
-}
+function switchAuthMode() {
+  authMode = authMode === "login" ? "register" : "login";
 
-.dashboard-header .muted {
-  font-size: 13px;
-  line-height: 1.6;
-}
+  const heading = document.getElementById("authHeading");
+  const subtitle = document.getElementById("authSubtitle");
+  const submit = document.getElementById("authSubmit");
+  const nameField = document.getElementById("nameField");
+  const links = document.getElementById("loginLinks");
+  const switchText = document.getElementById("switchText");
+  const switchButton = document.getElementById("switchAuth");
 
-.dashboard-decoration {
-  flex-shrink: 0;
-}
+  document.getElementById("authForm").reset();
+  showMessage("");
 
-/* SECTION */
-.section-block {
-  margin-bottom: 32px;
-}
-
-.section-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 17px;
-}
-
-.section-heading h2 {
-  font-size: 19px;
-  margin-bottom: 6px;
-}
-
-.section-heading p {
-  font-size: 12px;
-  color: var(--muted);
-}
-
-/* QUICK ACCESS */
-.quick-access-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 15px;
-}
-
-.quick-card {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 17px;
-  padding: 21px;
-  min-height: 150px;
-  text-align: left;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 9px;
-  box-shadow: var(--shadow);
-  transition: .2s;
-}
-
-.quick-card:hover {
-  transform: translateY(-4px);
-  border-color: #d7c8ff;
-  box-shadow: 0 12px 30px rgba(67,45,120,.12);
-}
-
-.quick-icon {
-  width: 43px;
-  height: 43px;
-  border-radius: 13px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 23px;
-  font-weight: 700;
-}
-
-.quick-icon.purple {
-  background: #eee8ff;
-  color: #7956d9;
-}
-
-.quick-icon.pink {
-  background: #ffedf5;
-  color: #df72a2;
-}
-
-.quick-icon.blue {
-  background: #e9f2ff;
-  color: #5791dc;
-}
-
-.quick-icon.green {
-  background: #e7f8ef;
-  color: #36a978;
-}
-
-.quick-icon.orange {
-  background: #fff1e5;
-  color: #e59a50;
-}
-
-.quick-icon.lavender {
-  background: #f1eaff;
-  color: #9369d8;
-}
-
-.quick-card strong {
-  font-size: 14px;
-  color: var(--text);
-}
-
-.quick-card small {
-  color: var(--muted);
-  font-size: 11px;
-}
-
-/* AWARDS */
-.awards-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 15px;
-}
-
-.award-card {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 18px;
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  box-shadow: var(--shadow);
-}
-
-.award-symbol {
-  width: 43px;
-  height: 43px;
-  flex-shrink: 0;
-  background: #fff4dc;
-  color: #c28b37;
-  border-radius: 13px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-weight: 800;
-  font-size: 13px;
-}
-
-.award-card h3 {
-  font-size: 13px;
-  margin-bottom: 5px;
-}
-
-.award-card p {
-  color: var(--muted);
-  font-size: 10px;
-  line-height: 1.5;
-}
-
-/* ACTIVITY */
-.activity-placeholder {
-  padding: 25px;
-  text-align: center;
-}
-
-.activity-placeholder p {
-  font-weight: 700;
-  font-size: 14px;
-  margin-bottom: 7px;
-}
-
-.activity-placeholder small {
-  color: var(--muted);
-  font-size: 12px;
-}
-
-/* RESPONSIVE */
-@media (max-width: 1000px) {
-  #sidebar {
-    width: 220px;
-    min-width: 220px;
-  }
-
-  .quick-access-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .awards-grid {
-    grid-template-columns: 1fr;
+  if (authMode === "register") {
+    heading.textContent = "Create Your Account";
+    subtitle.textContent = "Start your learning journey.";
+    submit.textContent = "Create Account";
+    nameField.classList.remove("hidden");
+    links.classList.add("hidden");
+    switchText.textContent = "Already have an account?";
+    switchButton.textContent = "Login";
+    document.getElementById("authName").required = true;
+  } else {
+    heading.textContent = "Welcome to Easy XM!";
+    subtitle.textContent = "Your learning journey starts here.";
+    submit.textContent = "Login";
+    nameField.classList.add("hidden");
+    links.classList.remove("hidden");
+    switchText.textContent = "Don't have an account?";
+    switchButton.textContent = "Create account";
+    document.getElementById("authName").required = false;
   }
 }
 
-@media (max-width: 700px) {
-  #sidebar {
-    position: fixed;
-    left: -270px;
-    top: 0;
-    width: 255px;
-    height: 100vh;
-    overflow-y: auto;
-    box-shadow: 10px 0 35px rgba(0,0,0,.08);
+/* ---------- LOGIN / REGISTER ---------- */
+
+document.getElementById("authForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const email = document.getElementById("authEmail").value.trim().toLowerCase();
+  const password = document.getElementById("Passwordinput").value;
+  const name = document.getElementById("authName").value.trim();
+
+  if (!email || !password) {
+    showMessage("Please fill in all required fields.", "error");
+    return;
   }
 
-  #sidebar.sidebar-open {
-    left: 0;
+  if (password.length < 6) {
+    showMessage("Password must contain at least 6 characters.", "error");
+    return;
   }
 
-  .topbar {
-    padding: 0 15px;
-    height: 72px;
-    min-height: 72px;
-  }
+  let users = getUsers();
 
-  #pageContainer {
-    padding: 19px 15px;
-  }
-
-  .topbar-profile span {
-    display: none;
-  }
-
-  .dashboard-header {
-    padding: 21px;
-  }
-
-  .dashboard-decoration svg {
-    width: 65px;
-    height: 65px;
-  }
-
-  .quick-access-grid {
-    gap: 11px;
-  }
-
-  .quick-card {
-    padding: 16px;
-    min-height: 140px;
-  }
-}
-
-@media (max-width: 380px) {
-  .quick-access-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .dashboard-decoration {
-    display: none;
-  }
-
-  .topbar-left {
-    gap: 9px;
-  }
-
-  .topbar-left h2 {
-    font-size: 16px;
-  }
-}
-</style>
-
-/* =====================================
-   EASY XM — PART 4
-   NAVIGATION & INTERACTIONS
-===================================== */
-
-document.addEventListener("DOMContentLoaded", function () {
-
-  const mainApp = document.getElementById("mainApp");
-  const sidebar = document.getElementById("sidebar");
-  const pageContainer = document.getElementById("pageContainer");
-  const currentPageTitle = document.getElementById("currentPageTitle");
-
-  /* PAGE NAVIGATION */
-
-  const pageNames = {
-    dashboardPage: "Dashboard",
-    homeworkPage: "Homework Help",
-    studyBuddyPage: "Study Buddy",
-    examPage: "Exams",
-    booksPage: "NCTB Books",
-    notesPage: "My Notes",
-    quizzesPage: "Quizzes",
-    profilePage: "My Profile",
-    settingsPage: "Settings"
-  };
-
-  function showPage(pageId) {
-
-    const targetPage = document.getElementById(pageId);
-
-    if (!targetPage || !pageNames[pageId]) {
-      console.warn("Easy XM: Page not found:", pageId);
+  if (authMode === "register") {
+    if (!name) {
+      showMessage("Please enter your name.", "error");
       return;
     }
 
-    document.querySelectorAll("#pageContainer .app-page")
-      .forEach(page => {
-        page.classList.add("hidden");
-      });
-
-    targetPage.classList.remove("hidden");
-
-    if (currentPageTitle) {
-      currentPageTitle.textContent = pageNames[pageId];
-    }
-
-    document.querySelectorAll(".nav-item").forEach(item => {
-      item.classList.toggle(
-        "active",
-        item.dataset.page === pageId
-      );
-    });
-
-    sidebar?.classList.remove("sidebar-open");
-
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
-    });
-
-    document.dispatchEvent(
-      new CustomEvent("easyxm:pagechange", {
-        detail: { pageId }
-      })
-    );
-  }
-
-  /* EXPOSE NAVIGATION FOR OTHER PARTS */
-
-  window.EasyXM = window.EasyXM || {};
-
-  window.EasyXM.showPage = showPage;
-
-  /* SIDEBAR BUTTONS */
-
-  document.querySelectorAll(".nav-item").forEach(button => {
-
-    button.addEventListener("click", function () {
-
-      const pageId = this.dataset.page;
-
-      if (pageId) {
-        showPage(pageId);
-      }
-
-    });
-
-  });
-
-  /* QUICK ACCESS BUTTONS */
-
-  document.querySelectorAll(".quick-card").forEach(button => {
-
-    button.addEventListener("click", function () {
-
-      const pageId = this.dataset.page;
-
-      if (pageId) {
-        showPage(pageId);
-      }
-
-    });
-
-  });
-
-  /* MOBILE MENU */
-
-  const menuToggle = document.getElementById("menuToggle");
-
-  menuToggle?.addEventListener("click", function () {
-
-    sidebar?.classList.toggle("sidebar-open");
-
-  });
-
-  /* CLOSE MOBILE MENU WHEN CLICKING OUTSIDE */
-
-  document.addEventListener("click", function (event) {
-
-    if (
-      window.innerWidth <= 700 &&
-      sidebar &&
-      !sidebar.contains(event.target) &&
-      !menuToggle?.contains(event.target)
-    ) {
-      sidebar.classList.remove("sidebar-open");
-    }
-
-  });
-
-  /* NOTIFICATION BUTTON */
-
-  const notificationBtn =
-    document.getElementById("notificationBtn");
-
-  notificationBtn?.addEventListener("click", function () {
-
-    const existing = document.getElementById("notificationPanel");
-
-    if (existing) {
-      existing.remove();
+    if (users.some(user => user.email === email)) {
+      showMessage("This email is already registered.", "error");
       return;
     }
 
-    const panel = document.createElement("div");
+    users.push({
+      name: name,
+      email: email,
+      password: password,
+      points: 0
+    });
 
-    panel.id = "notificationPanel";
+    saveUsers(users);
+    showMessage("Account created successfully. Please log in.");
 
-    panel.style.cssText = `
-      position:fixed;
-      top:75px;
-      right:20px;
-      width:min(320px, calc(100vw - 30px));
-      background:white;
-      border:1px solid #eeeaf5;
-      border-radius:16px;
-      padding:20px;
-      box-shadow:0 12px 35px rgba(50,30,90,.15);
-      z-index:999;
-    `;
+    document.getElementById("authForm").reset();
+    switchAuthMode();
+    showMessage("Account created. You can now log in.");
+    return;
+  }
 
-    panel.innerHTML = `
-      <h3 style="font-size:16px;margin-bottom:12px;">
-        Notifications
-      </h3>
-      <p style="font-size:13px;color:#89849a;">
-        You're all caught up!
-      </p>
-      <button id="closeNotification"
-        style="
-          margin-top:15px;
-          border:0;
-          background:#eee8ff;
-          color:#6240bd;
-          padding:9px 14px;
-          border-radius:9px;
-          font-weight:700;
-          cursor:pointer;
-        ">
-        Close
-      </button>
-    `;
+  const user = users.find(
+    item => item.email === email && item.password === password
+  );
 
-    document.body.appendChild(panel);
+  if (!user) {
+    showMessage("Incorrect email or password.", "error");
+    return;
+  }
 
-    document.getElementById("closeNotification")
-      ?.addEventListener("click", function () {
-        panel.remove();
-      });
+  localStorage.setItem("easyXM_currentUser", JSON.stringify({
+    name: user.name,
+    email: user.email,
+    points: user.points || 0
+  }));
 
-  });
-
-  /* PROFILE SHORTCUT */
-
-  const topProfileBtn =
-    document.getElementById("topProfileBtn");
-
-  topProfileBtn?.addEventListener("click", function () {
-
-    showPage("profilePage");
-
-  });
-
-  /* LOGOUT */
-
-  const logoutBtn = document.getElementById("logoutBtn");
-
-  logoutBtn?.addEventListener("click", function () {
-
-    const confirmLogout = window.confirm(
-      "Are you sure you want to log out?"
-    );
-
-    if (!confirmLogout) return;
-
-    if (window.EasyXM && typeof window.EasyXM.logout === "function") {
-      window.EasyXM.logout();
-    } else {
-      mainApp?.classList.add("hidden");
-      document.getElementById("loginPage")
-        ?.classList.remove("hidden");
-    }
-
-  });
-
-  /* INITIAL PAGE */
-
-  showPage("dashboardPage");
-
+  enterApp();
 });
-<!-- OTHER PAGES: PART 3 WILL ADD THEIR CONTENT -->
 
-<section id="homeworkPage" class="app-page hidden"></section>
-<section id="studyBuddyPage" class="app-page hidden"></section>
-<section id="examPage" class="app-page hidden"></section>
-<section id="booksPage" class="app-page hidden"></section>
-<section id="notesPage" class="app-page hidden"></section>
-<section id="quizzesPage" class="app-page hidden"></section>
-<section id="profilePage" class="app-page hidden"></section>
-  
-/* =====================================
-   EASY XM — PART 6
-   LEARNING TOOLS FUNCTIONALITY
-===================================== */
+/* ---------- FORGOT PASSWORD ---------- */
 
-document.addEventListener("DOMContentLoaded", function () {
+function forgotPassword() {
+  const email = document.getElementById("authEmail").value.trim().toLowerCase();
 
-  const $ = id => document.getElementById(id);
-
-  /* SAFE STORAGE */
-
-  function readStorage(key, fallback) {
-    try {
-      const value = localStorage.getItem(key);
-      return value ? JSON.parse(value) : fallback;
-    } catch (error) {
-      return fallback;
-    }
+  if (!email) {
+    showMessage("Enter your registered email first.", "error");
+    return;
   }
 
-  function writeStorage(key, value) {
-    try {
-      localStorage.setItem(key, JSON.stringify(value));
-      return true;
-    } catch (error) {
-      alert("Storage is full or unavailable. Please try a smaller file.");
-      return false;
-    }
+  const users = getUsers();
+  const user = users.find(item => item.email === email);
+
+  if (!user) {
+    showMessage("No account found with this email.", "error");
+    return;
   }
 
-  /* NOTIFICATION MESSAGE */
+  const newPassword = prompt("Enter a new password (at least 6 characters):");
 
-  function showMessage(element, message, isError = false) {
-    if (!element) return;
+  if (newPassword === null) return;
 
-    element.textContent = message;
-    element.style.display = "block";
-    element.style.padding = "13px";
-    element.style.marginTop = "15px";
-    element.style.borderRadius = "12px";
-    element.style.background = isError ? "#fff0f2" : "#eee8ff";
-    element.style.color = isError ? "#d94e69" : "#6240bd";
-    element.style.fontSize = "13px";
-    element.style.lineHeight = "1.6";
+  if (newPassword.length < 6) {
+    showMessage("Password must contain at least 6 characters.", "error");
+    return;
   }
 
-  /* =================================
-     HOMEWORK HELP
-  ================================= */
+  user.password = newPassword;
+  saveUsers(users);
 
-  $("homeworkSubmit")?.addEventListener("click", function () {
+  showMessage("Password updated. You can now log in.");
+}
 
-    const question = $("homeworkQuestion").value.trim();
+/* ---------- GOOGLE SIGN-IN ---------- */
 
-    if (!question) {
-      showMessage($("homeworkResponse"),
-        "Please write your homework question first.", true);
-      return;
-    }
+function googleLogin() {
+  showMessage(
+    "Google sign-in needs a configured Google OAuth Client ID and internet connection. Set it up in Part 4.",
+    "error"
+  );
+}
 
-    showMessage(
-      $("homeworkResponse"),
-      "Your question is ready! To receive an actual AI-generated explanation, an AI service must be connected. Your question: " + question
+/* ---------- ENTER APP ---------- */
+
+function enterApp() {
+  const user = getCurrentUser();
+
+  if (!user) {
+    showMessage("Please log in first.", "error");
+    return;
+  }
+
+  document.getElementById("loginPage").classList.remove("active");
+  document.getElementById("appPage").classList.add("active");
+
+  document.getElementById("dashboardGreeting").textContent =
+    "Hello, " + user.name + "!";
+
+  document.getElementById("profileName").textContent = user.name;
+  document.getElementById("profileEmail").textContent = user.email;
+  document.getElementById("profileAvatar").textContent =
+    user.name.charAt(0).toUpperCase();
+
+  document.getElementById("rewardPoints").textContent =
+    (user.points || 0) + " Points";
+
+  openTab("home");
+}
+
+/* ---------- LOGOUT ---------- */
+
+function logout() {
+  if (!confirm("Are you sure you want to log out?")) return;
+
+  localStorage.removeItem("easyXM_currentUser");
+
+  document.getElementById("appPage").classList.remove("active");
+  document.getElementById("loginPage").classList.add("active");
+
+  document.getElementById("authForm").reset();
+
+  if (authMode !== "login") switchAuthMode();
+
+  showMessage("You have logged out successfully.");
+}
+
+/* ---------- NAVIGATION ---------- */
+
+function openTab(tab) {
+  const tabs = ["home", "rewards", "profile", "settings", "tool"];
+
+  tabs.forEach(name => {
+    const section = document.getElementById(name + "Tab");
+    if (section) section.classList.add("hidden");
+  });
+
+  const selected = document.getElementById(tab + "Tab");
+
+  if (!selected) return;
+
+  selected.classList.remove("hidden");
+  currentTab = tab;
+
+  ["home", "rewards", "profile", "settings"].forEach(name => {
+    const button = document.getElementById(
+      "nav" + name.charAt(0).toUpperCase() + name.slice(1)
     );
 
+    if (button) button.classList.toggle("active", name === tab);
   });
+}
 
-  /* =================================
-     STUDY BUDDY
-  ================================= */
+/* ---------- THEME ---------- */
 
-  const chatForm = $("studyChatForm");
-  const chatInput = $("studyChatInput");
-  const chatMessages = $("studyChatMessages");
+function toggleTheme() {
+  document.body.classList.toggle("dark");
 
-  function addChatMessage(message, type) {
+  localStorage.setItem(
+    "easyXM_theme",
+    document.body.classList.contains("dark") ? "dark" : "light"
+  );
+}
 
-    const bubble = document.createElement("div");
+function loadTheme() {
+  const theme = localStorage.getItem("easyXM_theme");
 
-    bubble.className = "chat-message " +
-      (type === "user" ? "user-message" : "assistant-message");
+  if (theme === "dark") {
+    document.body.classList.add("dark");
+  }
+}
 
-    bubble.textContent = message;
+/* ---------- TOOL OPENING ---------- */
 
-    chatMessages.appendChild(bubble);
+function openTool(tool) {
+  document.getElementById("homeTab").classList.add("hidden");
+  document.getElementById("rewardsTab").classList.add("hidden");
+  document.getElementById("profileTab").classList.add("hidden");
+  document.getElementById("settingsTab").classList.add("hidden");
 
-    chatMessages.scrollTop = chatMessages.scrollHeight;
+  const toolPage = document.getElementById("toolTab");
+  toolPage.classList.remove("hidden");
+
+  document.getElementById("toolHeading").textContent = tool;
+
+  const content = document.getElementById("toolContent");
+  content.innerHTML = "";
+
+  const heading = document.createElement("h3");
+  heading.textContent = tool;
+
+  const description = document.createElement("p");
+  description.textContent = "Your " + tool + " workspace is ready for Part 4.";
+
+  content.appendChild(heading);
+  content.appendChild(description);
+
+  currentTab = "tool";
+}
+
+/* ---------- PROFILE ---------- */
+
+function editProfile() {
+  const user = getCurrentUser();
+
+  if (!user) return;
+
+  const newName = prompt("Enter your new name:", user.name);
+
+  if (!newName || !newName.trim()) return;
+
+  user.name = newName.trim();
+
+  localStorage.setItem("easyXM_currentUser", JSON.stringify(user));
+
+  const users = getUsers();
+  const index = users.findIndex(item => item.email === user.email);
+
+  if (index !== -1) {
+    users[index].name = user.name;
+    saveUsers(users);
   }
 
-  chatForm?.addEventListener("submit", function (event) {
+  enterApp();
+}
 
-    event.preventDefault();
+/* ---------- LANGUAGE ---------- */
 
-    const message = chatInput.value.trim();
+function changeLanguage(language) {
+  localStorage.setItem("easyXM_language", language);
+  alert(language === "Bangla"
+    ? "বাংলা ভাষা নির্বাচন করা হয়েছে।"
+    : "English selected.");
+}
 
-    if (!message) return;
+/* ---------- STARTUP ---------- */
 
-    addChatMessage(message, "user");
+document.addEventListener("DOMContentLoaded", function() {
+  loadTheme();
 
-    chatInput.value = "";
+  const user = getCurrentUser();
 
-    addChatMessage(
-      "I've received your message! Connect an AI service to enable intelligent Study Buddy replies.",
-      "assistant"
-    );
+  if (user) {
+    enterApp();
+  } else {
+    document.getElementById("loginPage").classList.add("active");
+    document.getElementById("appPage").classList.remove("active");
+  }
+});
+</script>
 
-  });
+<!-- END OF PART 3 -->
 
-  /* =================================
-     EXAM SETUP
-  ================================= */
+<!-- =====================================
+ EASY XM — PART 4
+ LEARNING TOOLS + GOOGLE SIGN IN
+===================================== -->
 
-  $("generateExamBtn")?.addEventListener("click", function () {
+<script>
+/* ---------- LEARNING TOOL CONTENT ---------- */
 
-    const classValue = $("examClass").value;
-    const subject = $("examSubject").value;
+function toolButton(label, action) {
+  const button = document.createElement("button");
+  button.className = "btn";
+  button.textContent = label;
+  button.onclick = action;
+  return button;
+}
 
-    const chapters = Array.from(
-      $("examChapters").selectedOptions
-    ).map(option => option.value);
+function toolInput(placeholder) {
+  const input = document.createElement("textarea");
+  input.placeholder = placeholder;
+  input.rows = 4;
+  return input;
+}
 
-    const type = $("examType").value;
-    const marks = $("examMarks").value;
-    const duration = $("examDuration").value;
+function setToolContent(title, description) {
+  openTool(title);
+  const content = document.getElementById("toolContent");
+  content.innerHTML = "";
 
-    if (!subject) {
-      showMessage($("examOutput"),
-        "Please select a subject.", true);
+  const heading = document.createElement("h3");
+  heading.textContent = title;
+
+  const paragraph = document.createElement("p");
+  paragraph.textContent = description;
+
+  content.append(heading, paragraph);
+  return content;
+}
+
+/* ---------- HOMEWORK HELP ---------- */
+
+function homeworkHelp() {
+  const content = setToolContent(
+    "Homework Help",
+    "Write your homework question below."
+  );
+
+  const input = toolInput("Type your question here...");
+  const answer = document.createElement("div");
+  answer.className = "card";
+
+  const button = toolButton("Get Help", () => {
+    if (!input.value.trim()) {
+      alert("Please enter a question.");
       return;
     }
 
-    if (chapters.length === 0) {
-      showMessage($("examOutput"),
-        "Please select at least one chapter.", true);
-      return;
-    }
-
-    const examSettings = {
-      class: classValue,
-      subject: subject,
-      chapters: chapters,
-      questionType: type,
-      marks: marks,
-      duration: duration
-    };
-
-    if (!writeStorage("easyXM_examSettings", examSettings)) {
-      return;
-    }
-
-    const output = $("examOutput");
-
-    output.replaceChildren();
-
-    const heading = document.createElement("h3");
-    heading.textContent = "Exam Configuration Saved";
-
-    const details = document.createElement("p");
-
-    details.style.lineHeight = "2";
-    details.style.marginTop = "12px";
-
-    details.textContent =
-      "Class: " + classValue +
-      " | Subject: " + subject +
-      " | Chapters: " + chapters.join(", ") +
-      " | Type: " + type.toUpperCase() +
-      " | Marks: " + marks +
-      " | Duration: " + duration + " minutes";
-
-    const note = document.createElement("p");
-
-    note.style.marginTop = "12px";
-    note.style.color = "#89849a";
-    note.style.fontSize = "12px";
-
-    note.textContent =
-      "Your exam settings have been saved. A question bank or AI connection is needed to generate the actual examination questions.";
-
-    output.append(heading, details, note);
-
+    answer.textContent =
+      "Your question has been saved. Connect an AI service in Part 5 to generate an answer.";
   });
 
-  /* =================================
-     NCTB BOOKS
-  ================================= */
+  content.append(input, button, answer);
+}
 
-  $("findBooksBtn")?.addEventListener("click", function () {
+/* ---------- STUDY BUDDY ---------- */
 
-    const classValue = $("bookClass").value;
-    const subject = $("bookSubject").value;
+function studyBuddy() {
+  const content = setToolContent(
+    "Study Buddy",
+    "Your personal study workspace."
+  );
 
-    const output = $("booksOutput");
+  const input = toolInput("Ask your study question...");
+  const output = document.createElement("div");
+  output.className = "card";
 
-    output.replaceChildren();
+  content.append(
+    input,
+    toolButton("Ask Study Buddy", () => {
+      output.textContent = input.value.trim()
+        ? "Your question is ready. Connect an AI service in Part 5 for smart answers."
+        : "Please write a question first.";
+    }),
+    output
+  );
+}
 
-    const heading = document.createElement("h3");
-    heading.textContent = "Textbook Search";
+/* ---------- NOTES ---------- */
 
-    const details = document.createElement("p");
+function getNotes() {
+  try {
+    return JSON.parse(localStorage.getItem("easyXM_notes") || "[]");
+  } catch {
+    return [];
+  }
+}
 
-    details.style.marginTop = "10px";
-    details.textContent =
-      "Selected class: " + classValue +
-      " | Subject: " + (subject || "All Subjects");
+function saveNotes(notes) {
+  localStorage.setItem("easyXM_notes", JSON.stringify(notes));
+}
 
-    const message = document.createElement("p");
+function notesTool() {
+  const content = setToolContent(
+    "My Notes",
+    "Create and manage your study notes."
+  );
 
-    message.style.marginTop = "12px";
-    message.style.color = "#89849a";
-    message.style.fontSize = "13px";
+  const title = document.createElement("input");
+  title.placeholder = "Note title";
 
-    message.textContent =
-      "To display official NCTB textbooks, the app needs a verified textbook database or official book links.";
+  const body = document.createElement("textarea");
+  body.placeholder = "Write your notes here...";
+  body.rows = 5;
 
-    output.append(heading, details, message);
-
-  });
-
-  /* =================================
-     NOTES SYSTEM
-  ================================= */
-
-  let notes = readStorage("easyXM_notes", []);
+  const list = document.createElement("div");
 
   function renderNotes() {
+    list.innerHTML = "";
 
-    const list = $("savedNotesList");
-
-    if (!list) return;
-
-    list.replaceChildren();
-
-    if (!notes.length) {
-
-      const empty = document.createElement("p");
-      empty.className = "muted";
-      empty.textContent = "No saved notes yet.";
-
-      list.appendChild(empty);
-      return;
-    }
-
-    notes.forEach(function (note) {
-
+    getNotes().forEach((note, index) => {
       const card = document.createElement("div");
-
       card.className = "card";
       card.style.marginTop = "12px";
 
-      const title = document.createElement("h3");
-      title.textContent = note.title;
+      const heading = document.createElement("h3");
+      heading.textContent = note.title;
 
-      const subject = document.createElement("p");
-      subject.className = "muted";
-      subject.style.marginTop = "6px";
-      subject.textContent = note.subject;
+      const text = document.createElement("p");
+      text.textContent = note.body;
 
-      const content = document.createElement("p");
-      content.style.marginTop = "12px";
-      content.style.whiteSpace = "pre-wrap";
-      content.textContent = note.content;
-
-      const removeButton = document.createElement("button");
-
-      removeButton.className = "secondary-btn";
-      removeButton.textContent = "Delete Note";
-      removeButton.style.marginTop = "14px";
-
-      removeButton.addEventListener("click", function () {
-
-        notes = notes.filter(item => item.id !== note.id);
-
-        if (writeStorage("easyXM_notes", notes)) {
-          renderNotes();
-        }
-
+      const edit = toolButton("Edit", () => {
+        title.value = note.title;
+        body.value = note.body;
+        getNotes().splice(index, 1);
+        saveNotes(getNotes());
+        renderNotes();
       });
 
-      card.append(title, subject, content, removeButton);
+      edit.classList.add("secondary");
 
+      const remove = toolButton("Delete", () => {
+        const notes = getNotes();
+        notes.splice(index, 1);
+        saveNotes(notes);
+        renderNotes();
+      });
+
+      card.append(heading, text, edit, remove);
       list.appendChild(card);
-
     });
-
   }
 
-  $("saveNoteBtn")?.addEventListener("click", function () {
-
-    const title = $("noteTitle").value.trim();
-    const subject = $("noteSubject").value;
-    const content = $("noteContent").value.trim();
-
-    if (!title || !content) {
-      alert("Please enter a note title and note content.");
+  const save = toolButton("Save Note", () => {
+    if (!title.value.trim() || !body.value.trim()) {
+      alert("Enter a title and note.");
       return;
     }
 
-    const note = {
-      id: Date.now() + Math.random(),
-      title: title,
-      subject: subject,
-      content: content
-    };
-
-    notes.push(note);
-
-    if (writeStorage("easyXM_notes", notes)) {
-
-      $("noteTitle").value = "";
-      $("noteContent").value = "";
-
-      renderNotes();
-
-      alert("Your note has been saved!");
-
-    } else {
-      notes.pop();
-    }
-
-  });
-
-  renderNotes();
-
-  /* =================================
-     QUIZ SELECTION
-  ================================= */
-
-  let selectedQuizType = "";
-
-  document.querySelectorAll(".quiz-type-card")
-    .forEach(function (button) {
-
-      button.addEventListener("click", function () {
-
-        selectedQuizType = this.dataset.quiz;
-
-        const names = {
-          cq: "Creative Questions (CQ)",
-          sq: "Short Questions (SQ)",
-          mcq: "Multiple Choice Questions (MCQ)"
-        };
-
-        $("quizHeading").textContent = names[selectedQuizType];
-
-        $("quizWorkspace").classList.remove("hidden");
-
-        $("quizOutput").textContent =
-          "Choose a subject and chapter to prepare your " +
-          names[selectedQuizType] + " practice.";
-
-        $("quizWorkspace").scrollIntoView({
-          behavior: "smooth",
-          block: "start"
-        });
-
-      });
-
+    const notes = getNotes();
+    notes.push({
+      title: title.value.trim(),
+      body: body.value.trim()
     });
 
-  $("startQuizBtn")?.addEventListener("click", function () {
+    saveNotes(notes);
+    title.value = "";
+    body.value = "";
+    renderNotes();
+  });
 
-    const subject = $("quizSubject").value;
-    const chapter = $("quizChapter").value;
+  content.append(title, body, save, list);
+  renderNotes();
+}
 
-    if (!selectedQuizType) {
-      showMessage($("quizOutput"),
-        "Please select a question type first.", true);
+/* ---------- NCTB BOOKS ---------- */
+
+function booksTool() {
+  const content = setToolContent(
+    "NCTB Books",
+    "Find your National Curriculum and Textbook Board books."
+  );
+
+  const books = [
+    "Bangla",
+    "English",
+    "Mathematics",
+    "Science",
+    "Bangladesh and Global Studies",
+    "ICT",
+    "Islam and Moral Education"
+  ];
+
+  const select = document.createElement("select");
+
+  books.forEach(book => {
+    const option = document.createElement("option");
+    option.textContent = book;
+    option.value = book;
+    select.appendChild(option);
+  });
+
+  const button = toolButton("Find Book", () => {
+    const query = encodeURIComponent(select.value + " NCTB textbook PDF Bangladesh");
+    window.open(
+      "https://www.google.com/search?q=" + query,
+      "_blank",
+      "noopener"
+    );
+  });
+
+  content.append(select, button);
+
+  const note = document.createElement("p");
+  note.className = "muted small";
+  note.style.marginTop = "15px";
+  note.textContent = "Search for official textbook resources and available PDFs.";
+  content.appendChild(note);
+}
+
+/* ---------- CQ / SQ ---------- */
+
+function questionTool(type) {
+  const content = setToolContent(
+    type + " Practice",
+    "Choose a subject and chapter to practise."
+  );
+
+  const subject = document.createElement("input");
+  subject.placeholder = "Enter subject";
+
+  const chapter = document.createElement("input");
+  chapter.placeholder = "Enter chapter number or name";
+
+  const result = document.createElement("div");
+  result.className = "card";
+
+  const button = toolButton("Create " + type + " Practice", () => {
+    if (!subject.value.trim() || !chapter.value.trim()) {
+      alert("Enter your subject and chapter.");
       return;
     }
 
-    if (!subject || !chapter) {
-      showMessage($("quizOutput"),
-        "Please select a subject and chapter.", true);
+    result.textContent =
+      type + " practice for " + subject.value +
+      ", chapter " + chapter.value +
+      " is ready for question generation in Part 5.";
+  });
+
+  content.append(subject, chapter, button, result);
+}
+
+/* ---------- EXAM ---------- */
+
+function examTool() {
+  const content = setToolContent(
+    "Exam Centre",
+    "Prepare for your exams with practice tests."
+  );
+
+  const subject = document.createElement("input");
+  subject.placeholder = "Enter subject";
+
+  const chapters = document.createElement("input");
+  chapters.placeholder = "Enter chapter numbers";
+
+  const button = toolButton("Prepare Exam", () => {
+    if (!subject.value.trim() || !chapters.value.trim()) {
+      alert("Enter a subject and chapters.");
       return;
     }
 
-    const names = {
-      cq: "Creative Questions",
-      sq: "Short Questions",
-      mcq: "Multiple Choice Questions"
+    questionTool("Exam");
+  });
+
+  content.append(subject, chapters, button);
+}
+
+/* ---------- QUIZ DATA ---------- */
+
+const quizQuestions = [
+  {
+    question: "Which planet is known as the Red Planet?",
+    answers: ["Earth", "Mars", "Venus", "Jupiter"],
+    correct: 1
+  },
+  {
+    question: "What is the largest ocean?",
+    answers: ["Indian", "Atlantic", "Pacific", "Arctic"],
+    correct: 2
+  },
+  {
+    question: "How many sides does a triangle have?",
+    answers: ["Two", "Three", "Four", "Five"],
+    correct: 1
+  },
+  {
+    question: "Which organ pumps blood?",
+    answers: ["Lungs", "Brain", "Heart", "Kidney"],
+    correct: 2
+  },
+  {
+    question: "What is H2O commonly called?",
+    answers: ["Oxygen", "Water", "Hydrogen", "Salt"],
+    correct: 1
+  }
+];
+
+let quizIndex = 0;
+let quizScore = 0;
+let quizSelected = null;
+
+function quizTool() {
+  quizIndex = 0;
+  quizScore = 0;
+  quizSelected = null;
+
+  const content = setToolContent(
+    "Practice Quiz",
+    "Answer five questions and check your score."
+  );
+
+  renderQuiz(content);
+}
+
+function renderQuiz(content) {
+  content.innerHTML = "";
+
+  if (quizIndex >= quizQuestions.length) {
+    const heading = document.createElement("h2");
+    heading.textContent = "Quiz Completed";
+
+    const result = document.createElement("h3");
+    result.textContent =
+      "Your score: " + quizScore + " / " + quizQuestions.length;
+
+    const restart = toolButton("Try Again", quizTool);
+
+    content.append(heading, result, restart);
+    return;
+  }
+
+  const q = quizQuestions[quizIndex];
+
+  const progress = document.createElement("p");
+  progress.textContent =
+    "Question " + (quizIndex + 1) + " of " + quizQuestions.length;
+
+  const heading = document.createElement("h3");
+  heading.textContent = q.question;
+
+  const options = document.createElement("div");
+
+  q.answers.forEach((answer, index) => {
+    const label = document.createElement("label");
+    label.style.display = "block";
+    label.style.padding = "12px";
+    label.style.margin = "8px 0";
+    label.style.border = "1px solid var(--border)";
+    label.style.borderRadius = "12px";
+
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = "quizAnswer";
+    radio.value = index;
+    radio.style.width = "auto";
+    radio.style.margin = "0 10px 0 0";
+
+    radio.addEventListener("change", () => {
+      quizSelected = index;
+    });
+
+    label.append(radio, document.createTextNode(answer));
+    options.appendChild(label);
+  });
+
+  const next = toolButton("Submit Answer", () => {
+    if (quizSelected === null) {
+      alert("Select an answer first.");
+      return;
+    }
+
+    if (quizSelected === q.correct) quizScore++;
+
+    quizIndex++;
+    quizSelected = null;
+    renderQuiz(content);
+  });
+
+  content.append(progress, heading, options, next);
+}
+
+/* ---------- GOOGLE IDENTITY SERVICES ---------- */
+
+/*
+  Add your Google OAuth Client ID in Part 5.
+  Google authentication will not work until configured.
+*/
+
+function initializeGoogleSignIn() {
+  if (!window.google || !window.google.accounts) return;
+
+  if (!window.EASY_XM_GOOGLE_CLIENT_ID) return;
+
+  google.accounts.id.initialize({
+    client_id: window.EASY_XM_GOOGLE_CLIENT_ID,
+    callback: handleGoogleCredential
+  });
+}
+
+function handleGoogleCredential(response) {
+  try {
+    const parts = response.credential.split(".");
+    const payload = JSON.parse(atob(
+      parts[1].replace(/-/g, "+").replace(/_/g, "/")
+    ));
+
+    if (!payload.email || !payload.sub) {
+      showMessage("Google account information is invalid.", "error");
+      return;
+    }
+
+    const user = {
+      name: payload.name || "Student",
+      email: payload.email,
+      googleId: payload.sub,
+      points: 0
     };
 
-    const settings = {
-      type: selectedQuizType,
-      subject: subject,
-      chapter: chapter
-    };
-
-    writeStorage("easyXM_quizSettings", settings);
-
-    showMessage(
-      $("quizOutput"),
-      names[selectedQuizType] +
-      " practice selected successfully! Class, subject and chapter settings are ready. Connect a question bank to load actual questions."
+    localStorage.setItem(
+      "easyXM_currentUser",
+      JSON.stringify(user)
     );
 
-  });
+    enterApp();
+  } catch (error) {
+    showMessage("Google sign-in failed. Please try again.", "error");
+  }
+}
 
-  /* =================================
-     PROFILE SYSTEM
-  ================================= */
+/* ---------- CONNECT TOOL BUTTONS ---------- */
 
-  let profile = readStorage("easyXM_profile", {
-    name: "",
-    email: "",
-    photo: ""
-  });
+function openTool(tool) {
+  const actions = {
+    "Homework Help": homeworkHelp,
+    "Study Buddy": studyBuddy,
+    "Exam": examTool,
+    "NCTB Books": booksTool,
+    "Notes": notesTool,
+    "CQ": () => questionTool("CQ"),
+    "SQ": () => questionTool("SQ"),
+    "MCQ": quizTool,
+    "Quizzes": quizTool
+  };
 
-  function renderProfile() {
+  if (actions[tool]) {
+    actions[tool]();
+  } else {
+    const content = setToolContent(tool, "This workspace is being prepared.");
+  }
+}
 
-    if ($("profileName")) {
-      $("profileName").value = profile.name || "";
-    }
+/* ---------- GOOGLE INITIALIZATION ---------- */
 
-    if ($("profileEmail")) {
-      $("profileEmail").value =
-        profile.email || localStorage.getItem("easyXM_email") || "";
-    }
+window.addEventListener("load", () => {
+  if (window.google && window.google.accounts) {
+    initializeGoogleSignIn();
+  }
+});
+</script>
 
-    const image =
-      profile.photo ||
-      "https://placehold.co/120x120/ece5ff/7956d9?text=U";
+<!-- GOOGLE IDENTITY SERVICES -->
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 
-    if ($("profileImage")) {
-      $("profileImage").src = image;
-    }
+<!-- END OF PART 4 -->
 
-    if ($("topProfileImage")) {
-      $("topProfileImage").src = image;
-    }
+<!-- =====================================
+ EASY XM — PART 5
+ FINAL CONNECTIONS + STYLING
+===================================== -->
 
-    if ($("topProfileName")) {
-      $("topProfileName").textContent =
-        profile.name || "Student";
-    }
+<style>
+/* FINAL DESIGN */
 
+.logo-icon {
+  font-weight:900;
+  letter-spacing:-2px;
+  color:#7652d8;
+}
+
+.quick-item {
+  min-height:105px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  transition:.2s;
+}
+
+.quick-item:hover {
+  border-color:var(--primary);
+  transform:translateY(-3px);
+}
+
+.quick-item .emoji {
+  font-size:21px;
+  font-weight:800;
+  color:var(--primary);
+  letter-spacing:1px;
+}
+
+.card h3 {margin-bottom:12px}
+
+.bottom-nav {
+  box-shadow:0 -5px 20px rgba(50,35,90,.04);
+}
+
+.nav-btn.active {
+  color:var(--primary);
+}
+
+.avatar {
+  border:2px solid #e8dfff;
+  overflow:hidden;
+}
+
+.avatar img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+button:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+#toolContent {
+  line-height:1.7;
+}
+
+#toolContent button {
+  margin-top:8px;
+  margin-right:6px;
+}
+
+.google-btn {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+}
+
+@media(max-width:380px) {
+  .nav-btn {padding:5px 7px}
+  .nav-btn span {font-size:10px}
+  .login-heading {font-size:23px}
+}
+</style>
+
+<script>
+"use strict";
+
+/* ---------- GOOGLE CONFIGURATION ---------- */
+
+/*
+  Replace this value with your Google OAuth
+  Web Client ID from Google Cloud Console.
+*/
+
+window.EASY_XM_GOOGLE_CLIENT_ID =
+  "YOUR_GOOGLE_CLIENT_ID";
+
+/* ---------- REAL GOOGLE BUTTON ---------- */
+
+let googleInitialized = false;
+
+function initializeGoogleSignIn() {
+  if (googleInitialized) return;
+
+  if (!window.google || !window.google.accounts) return;
+
+  const clientId = window.EASY_XM_GOOGLE_CLIENT_ID;
+
+  if (!clientId || clientId === "YOUR_GOOGLE_CLIENT_ID") {
+    return;
   }
 
-  $("profilePhotoInput")?.addEventListener("change", function () {
+  const originalButton = document.querySelector(".google-btn");
 
-    const file = this.files && this.files[0];
+  if (!originalButton) return;
+
+  google.accounts.id.initialize({
+    client_id: clientId,
+    callback: handleGoogleCredential
+  });
+
+  const container = document.createElement("div");
+  container.id = "googleButtonContainer";
+
+  originalButton.replaceWith(container);
+
+  google.accounts.id.renderButton(container, {
+    theme: "outline",
+    size: "large",
+    shape: "rectangular",
+    text: "continue_with",
+    width: 300
+  });
+
+  googleInitialized = true;
+}
+
+/* ---------- GOOGLE BUTTON FALLBACK ---------- */
+
+function googleLogin() {
+  if (!window.EASY_XM_GOOGLE_CLIENT_ID ||
+      window.EASY_XM_GOOGLE_CLIENT_ID === "YOUR_GOOGLE_CLIENT_ID") {
+    showMessage(
+      "Google sign-in needs your Google OAuth Client ID.",
+      "error"
+    );
+    return;
+  }
+
+  if (!window.google || !window.google.accounts) {
+    showMessage(
+      "Google sign-in is loading. Please try again.",
+      "error"
+    );
+    return;
+  }
+
+  initializeGoogleSignIn();
+
+  showMessage("Use the Google sign-in button when it appears.");
+}
+
+/* ---------- GOOGLE LOAD CHECK ---------- */
+
+let googleAttempts = 0;
+
+const googleLoader = setInterval(() => {
+  googleAttempts++;
+
+  if (window.google && window.google.accounts) {
+    initializeGoogleSignIn();
+    clearInterval(googleLoader);
+  }
+
+  if (googleAttempts >= 100) {
+    clearInterval(googleLoader);
+  }
+}, 200);
+
+/* ---------- PROFILE PICTURE ---------- */
+
+function addProfilePictureOption() {
+  const profileCard = document.querySelector("#profileTab .card");
+
+  if (!profileCard ||
+      document.getElementById("profilePictureInput")) return;
+
+  const input = document.createElement("input");
+  input.type = "file";
+  input.id = "profilePictureInput";
+  input.accept = "image/*";
+
+  const label = document.createElement("label");
+  label.textContent = "Change Profile Picture";
+  label.className = "btn secondary";
+  label.htmlFor = "profilePictureInput";
+  label.style.display = "inline-block";
+  label.style.marginBottom = "15px";
+
+  const avatar = document.getElementById("profileAvatar");
+
+  input.addEventListener("change", function() {
+    const file = input.files[0];
 
     if (!file) return;
 
     if (!file.type.startsWith("image/")) {
-      alert("Please select a valid image.");
-      this.value = "";
+      alert("Please choose an image.");
       return;
     }
 
     if (file.size > 2 * 1024 * 1024) {
       alert("Please choose an image smaller than 2 MB.");
-      this.value = "";
+      input.value = "";
       return;
     }
 
     const reader = new FileReader();
 
-    reader.onload = function () {
+    reader.onload = function(event) {
+      const imageData = event.target.result;
 
-      profile.photo = reader.result;
-
-      if (writeStorage("easyXM_profile", profile)) {
-        renderProfile();
+      try {
+        localStorage.setItem("easyXM_profilePicture", imageData);
+      } catch (error) {
+        alert("Image storage is full. Please choose a smaller image.");
+        return;
       }
 
-    };
-
-    reader.onerror = function () {
-      alert("Could not read the selected image.");
+      displayProfilePicture(imageData);
     };
 
     reader.readAsDataURL(file);
-
   });
 
-  $("saveProfileBtn")?.addEventListener("click", function () {
+  avatar.after(label, input);
+}
 
-    const name = $("profileName").value.trim();
+function displayProfilePicture(imageData) {
+  const avatar = document.getElementById("profileAvatar");
 
-    if (!name) {
-      alert("Please enter your name.");
-      return;
-    }
+  if (!avatar) return;
 
-    profile.name = name;
+  avatar.innerHTML = "";
 
-    if (writeStorage("easyXM_profile", profile)) {
+  const image = document.createElement("img");
+  image.src = imageData;
+  image.alt = "Profile picture";
 
-      renderProfile();
+  avatar.appendChild(image);
+}
 
-      alert("Profile saved successfully!");
+/* ---------- RESTORE PROFILE PICTURE ---------- */
 
-    }
+function restoreProfilePicture() {
+  const picture = localStorage.getItem("easyXM_profilePicture");
 
-  });
+  if (picture) {
+    displayProfilePicture(picture);
+  }
+}
 
-  renderProfile();
+/* ---------- SAVE QUIZ POINTS ---------- */
 
-  /* =================================
-     SETTINGS — LIGHT AND DARK MODE
-  ================================= */
+const originalQuizTool = quizTool;
 
-  function applyTheme(theme) {
+quizTool = function() {
+  originalQuizTool();
+};
 
-    const root = document.documentElement;
+/* ---------- SETTINGS ---------- */
 
-    if (theme === "dark") {
+function restoreSettings() {
+  const savedLanguage =
+    localStorage.getItem("easyXM_language");
 
-      root.style.setProperty("--background", "#171421");
-      root.style.setProperty("--surface", "#252033");
-      root.style.setProperty("--text", "#f4efff");
-      root.style.setProperty("--muted", "#b4adc4");
-      root.style.setProperty("--border", "#393248");
+  const languageSelect =
+    document.getElementById("languageSelect");
 
-    } else {
-
-      root.style.setProperty("--background", "#f7f5fc");
-      root.style.setProperty("--surface", "#ffffff");
-      root.style.setProperty("--text", "#28233a");
-      root.style.setProperty("--muted", "#89849a");
-      root.style.setProperty("--border", "#eeeaf5");
-
-    }
-
-    if ($("themeSelect")) {
-      $("themeSelect").value = theme;
-    }
-
+  if (savedLanguage && languageSelect) {
+    languageSelect.value = savedLanguage;
   }
 
   const savedTheme =
-    localStorage.getItem("easyXM_theme") || "light";
+    localStorage.getItem("easyXM_theme");
 
-  applyTheme(savedTheme);
+  document.body.classList.toggle(
+    "dark",
+    savedTheme === "dark"
+  );
+}
 
-  $("themeSelect")?.addEventListener("change", function () {
+/* ---------- STARTUP CHECKS ---------- */
 
-    const theme = this.value;
+const previousEnterApp = enterApp;
 
-    localStorage.setItem("easyXM_theme", theme);
+enterApp = function() {
+  previousEnterApp();
 
-    applyTheme(theme);
+  addProfilePictureOption();
+  restoreProfilePicture();
+  restoreSettings();
+};
 
-  });
+/* ---------- LOGIN PAGE CHECK ---------- */
 
-  /* =================================
-     SETTINGS SHORTCUTS
-  ================================= */
+function checkAppStartup() {
+  const user = getCurrentUser();
 
-  $("settingsProfileBtn")?.addEventListener("click", function () {
-
-    window.EasyXM?.showPage("profilePage");
-
-  });
-
-  $("settingsLogoutBtn")?.addEventListener("click", function () {
-
-    $("logoutBtn")?.click();
-
-  });
-
-  console.log("Easy XM Part 6 loaded successfully.");
-
-});
-       
-      
-/* =====================================
-   EASY XM — PART 7
-   LOGIN & AUTHENTICATION
-===================================== */
-
-document.addEventListener("DOMContentLoaded", function () {
-
-  const $ = id => document.getElementById(id);
-
-  const loginPage = $("loginPage");
-  const mainApp = $("mainApp");
-  const loginForm = $("loginForm");
-  const passwordInput = $("passwordInput");
-  const togglePassword = $("togglePassword");
-  const loginError = $("loginError");
-  const createAccount = $("createAccount");
-  const forgotLink = $("forgotLink");
-
-  let signupMode = false;
-
-  /* SHOW LOGIN ERROR */
-
-  function showError(message) {
-    loginError.textContent = message;
-    loginError.style.display = "block";
-  }
-
-  function clearError() {
-    loginError.textContent = "";
-    loginError.style.display = "none";
-  }
-
-  /* PASSWORD HASHING */
-
-  async function hashPassword(password, salt) {
-
-    if (!window.crypto?.subtle) {
-      throw new Error(
-        "Secure password processing requires HTTPS or localhost."
-      );
-    }
-
-    const encoded = new TextEncoder().encode(
-      salt + password
-    );
-
-    const result = await crypto.subtle.digest(
-      "SHA-256",
-      encoded
-    );
-
-    return Array.from(new Uint8Array(result))
-      .map(byte => byte.toString(16).padStart(2, "0"))
-      .join("");
-
-  }
-
-  /* PASSWORD VISIBILITY */
-
-  togglePassword?.addEventListener("click", function () {
-
-    const showing = passwordInput.type === "text";
-
-    passwordInput.type = showing ? "password" : "text";
-
-    togglePassword.textContent = showing ? "Show" : "Hide";
-
-  });
-
-  /* CREATE CONFIRM PASSWORD FIELD */
-
-  function addConfirmPassword() {
-
-    if ($("confirmPasswordGroup")) return;
-
-    const group = document.createElement("div");
-
-    group.className = "form-group";
-    group.id = "confirmPasswordGroup";
-
-    const label = document.createElement("label");
-    label.htmlFor = "confirmPassword";
-    label.textContent = "Confirm Password";
-
-    const input = document.createElement("input");
-
-    input.type = "password";
-    input.id = "confirmPassword";
-    input.placeholder = "Enter your password again";
-    input.autocomplete = "new-password";
-    input.required = true;
-
-    group.append(label, input);
-
-    const options = document.querySelector(".login-options");
-
-    loginForm.insertBefore(group, options);
-
-  }
-
-  function removeConfirmPassword() {
-    $("confirmPasswordGroup")?.remove();
-  }
-
-  /* CREATE ACCOUNT MODE */
-
-  createAccount?.addEventListener("click", function (event) {
-
-    event.preventDefault();
-
-    signupMode = !signupMode;
-
-    clearError();
-
-    if (signupMode) {
-
-      addConfirmPassword();
-
-      document.querySelector(".login-welcome h1").textContent =
-        "Create Your Account";
-
-      document.querySelector(".login-welcome p").textContent =
-        "Join Easy XM and start learning.";
-
-      loginForm.querySelector(".login-submit").textContent =
-        "Create Account";
-
-      createAccount.textContent = "Login instead";
-
-      passwordInput.autocomplete = "new-password";
-
-    } else {
-
-      removeConfirmPassword();
-
-      document.querySelector(".login-welcome h1").textContent =
-        "Welcome to Easy XM!";
-
-      document.querySelector(".login-welcome p").innerHTML =
-        "Your learning journey starts here.<br>Sign in to continue.";
-
-      loginForm.querySelector(".login-submit").textContent =
-        "Login";
-
-      createAccount.textContent = "Create account";
-
-      passwordInput.autocomplete = "current-password";
-
-    }
-
-    passwordInput.value = "";
-    passwordInput.type = "password";
-    togglePassword.textContent = "Show";
-
-  });
-
-  /* FORGOT PASSWORD */
-
-  forgotLink?.addEventListener("click", function (event) {
-
-    event.preventDefault();
-
-    alert(
-      "Password recovery is not available in this offline prototype. " +
-      "A verified email service and authentication backend are needed " +
-      "to reset your password safely."
-    );
-
-  });
-
-  /* ACCOUNT CREATION AND LOGIN */
-
-  loginForm?.addEventListener("submit", async function (event) {
-
-    event.preventDefault();
-
-    clearError();
-
-    const email = $("emailInput").value.trim().toLowerCase();
-    const password = passwordInput.value;
-
-    if (!email || !password) {
-      showError("Please enter your email and password.");
-      return;
-    }
-
-    if (password.length < 8) {
-      showError("Password must contain at least 8 characters.");
-      return;
-    }
-
-    const submitButton =
-      loginForm.querySelector(".login-submit");
-
-    submitButton.disabled = true;
-    submitButton.textContent = "Please wait...";
-
-    try {
-
-      if (signupMode) {
-
-        const confirmPassword = $("confirmPassword")?.value;
-
-        if (password !== confirmPassword) {
-          showError("Passwords do not match.");
-          return;
-        }
-
-        const existingAccount =
-          localStorage.getItem("easyXM_account");
-
-        if (existingAccount) {
-
-          const account = JSON.parse(existingAccount);
-
-          if (account.email === email) {
-            showError("An account with this email already exists.");
-            return;
-          }
-
-          showError(
-            "This offline version supports one local account. " +
-            "A backend is needed for multiple accounts."
-          );
-
-          return;
-
-        }
-
-        const saltArray = crypto.getRandomValues(
-          new Uint8Array(16)
-        );
-
-        const salt = Array.from(saltArray)
-          .map(byte => byte.toString(16).padStart(2, "0"))
-          .join("");
-
-        const passwordHash =
-          await hashPassword(password, salt);
-
-        const account = {
-          email: email,
-          salt: salt,
-          passwordHash: passwordHash,
-          createdAt: new Date().toISOString()
-        };
-
-        localStorage.setItem(
-          "easyXM_account",
-          JSON.stringify(account)
-        );
-
-        localStorage.setItem("easyXM_email", email);
-
-        localStorage.setItem("easyXM_loggedIn", "true");
-
-        openDashboard();
-
-      } else {
-
-        const savedAccount =
-          localStorage.getItem("easyXM_account");
-
-        if (!savedAccount) {
-          showError(
-            "No account found. Please create an account first."
-          );
-          return;
-        }
-
-        const account = JSON.parse(savedAccount);
-
-        if (account.email !== email) {
-          showError("Incorrect email or password.");
-          return;
-        }
-
-        const enteredHash =
-          await hashPassword(password, account.salt);
-
-        if (enteredHash !== account.passwordHash) {
-          showError("Incorrect email or password.");
-          return;
-        }
-
-        localStorage.setItem("easyXM_loggedIn", "true");
-        localStorage.setItem("easyXM_email", email);
-
-        openDashboard();
-
-      }
-
-    } catch (error) {
-
-      console.error("Easy XM authentication error:", error);
-
-      showError(
-        error.message ||
-        "Something went wrong. Please try again."
-      );
-
-    } finally {
-
-      submitButton.disabled = false;
-
-      submitButton.textContent =
-        signupMode ? "Create Account" : "Login";
-
-    }
-
-  });
-
-  /* OPEN DASHBOARD */
-
-  function openDashboard() {
-
-    const account = JSON.parse(
-      localStorage.getItem("easyXM_account") || "{}"
-    );
-
-    loginPage.classList.add("hidden");
-    mainApp.classList.remove("hidden");
-
-    if (account.email) {
-
-      if ($("profileEmail")) {
-        $("profileEmail").value = account.email;
-      }
-
-    }
-
-    window.EasyXM?.showPage("dashboardPage");
-
-  }
-
-  /* LOGOUT */
-
-  window.EasyXM = window.EasyXM || {};
-
-  window.EasyXM.logout = function () {
-
-    localStorage.removeItem("easyXM_loggedIn");
-
-    mainApp.classList.add("hidden");
-    loginPage.classList.remove("hidden");
-
-    loginForm.reset();
-
-    clearError();
-
-    signupMode = false;
-
-    removeConfirmPassword();
-
-    document.querySelector(".login-welcome h1").textContent =
-      "Welcome to Easy XM!";
-
-    document.querySelector(".login-welcome p").innerHTML =
-      "Your learning journey starts here.<br>Sign in to continue.";
-
-    loginForm.querySelector(".login-submit").textContent =
-      "Login";
-
-    createAccount.textContent = "Create account";
-
-    passwordInput.type = "password";
-    togglePassword.textContent = "Show";
-
-  };
-
-  /* INITIAL AUTHENTICATION STATE */
-
-  const isLoggedIn =
-    localStorage.getItem("easyXM_loggedIn") === "true";
-
-  const savedAccount =
-    localStorage.getItem("easyXM_account");
-
-  if (isLoggedIn && savedAccount) {
-
-    openDashboard();
-
+  if (user) {
+    enterApp();
   } else {
+    document.getElementById("loginPage")
+      .classList.add("active");
 
-    mainApp.classList.add("hidden");
-    loginPage.classList.remove("hidden");
-
+    document.getElementById("appPage")
+      .classList.remove("active");
   }
+}
 
-  console.log("Easy XM Part 7 loaded successfully.");
+checkAppStartup();
 
-});
+</script>
+
+<!-- END OF EASY XM PART 5 -->
