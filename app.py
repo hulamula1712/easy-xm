@@ -62,6 +62,13 @@ def chat():
         if not message:
             return jsonify({"error": "Message is empty"}), 400
 
+        
+import time
+
+response = None
+
+for attempt in range(3):
+    try:
         response = client.models.generate_content(
             model="gemini-3.5-flash-lite",
             contents=message,
@@ -69,6 +76,16 @@ def chat():
                 "system_instruction": SYSTEM_INSTRUCTION
             }
         )
+        break
+
+    except Exception as e:
+        if "503" in str(e) and attempt < 2:
+            time.sleep(2 * (attempt + 1))
+        else:
+            raise
+
+if response is None or not response.text:
+    raise Exception("Easy XM AI could not generate an answer.")
 
         return jsonify({"reply": response.text})
 
