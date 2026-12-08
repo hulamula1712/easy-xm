@@ -1357,45 +1357,55 @@ function makeButton(text,callback,secondary=false) {
 
 /* GEMINI CONNECTION */
 
-async function askGemini(message,mode="study") {
-  const response=await fetch("/api/chat",{
-    method:"POST",
-    headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({message,mode})
-  });
+async function askGemini(message, mode = "study") {
+  const response = await fetch(
+    "https://easy-xm-app.onrender.com/chat",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ message, mode })
+    }
+  );
 
-  if(!response.ok) {
-    throw new Error("AI server returned status "+response.status);
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(
+      errorData.error || "AI server returned status " + response.status
+    );
   }
 
-  const data=await response.json();
-  const reply=data.reply||data.text;
+  const data = await response.json();
+  const reply = data.reply || data.text;
 
-  if(!reply) throw new Error("The AI server returned no answer.");
+  if (!reply) {
+    throw new Error("The AI server returned no answer.");
+  }
 
   return reply;
 }
 
-async function runAI(button,output,prompt,mode) {
-  if(!prompt.trim()) {
-    output.textContent="Please enter your question first.";
+async function runAI(button, output, prompt, mode) {
+  if (!prompt.trim()) {
+    output.textContent = "Please enter your question first.";
     return;
   }
 
-  button.disabled=true;
-  button.textContent="Thinking...";
-  output.textContent="Easy XM AI is preparing your answer...";
+  button.disabled = true;
+  button.textContent = "Thinking...";
+  output.textContent = "Easy XM AI is preparing your answer...";
 
   try {
-    const answer=await askGemini(prompt,mode);
-    output.textContent=answer;
+    const answer = await askGemini(prompt, mode);
+    output.textContent = answer;
     addPoints(1);
-  } catch(error) {
-    console.error("Easy XM AI error:",error);
-    output.textContent="AI connection is not ready yet. Please check that your Render server has the /api/chat endpoint configured.";
+  } catch (error) {
+    console.error("Easy XM AI error:", error);
+    output.textContent = "AI connection error: " + error.message;
   } finally {
-    button.disabled=false;
-    button.textContent="Ask AI";
+    button.disabled = false;
+    button.textContent = "Ask AI";
   }
 }
 
