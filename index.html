@@ -265,7 +265,7 @@ h1,h2,h3{margin-top:0}
     </form>
 
     <p class="muted" style="text-align:center">New here?</p>
-    <button class="secondary-btn" style="width:100%" onclick="registerUser()">Create Account</button>
+    <button type="button" class="secondary-btn" style="width:100%" onclick="registerUser()">Create Account</button>
     <p id="loginMessage" class="muted"></p>
   </div>
 </section>
@@ -411,16 +411,48 @@ function updateDashboard(){
   document.getElementById("rewardPoints").textContent=data.points||0;
 }
 
+
 function registerUser(){
   const email=document.getElementById("loginEmail").value.trim().toLowerCase();
   const password=document.getElementById("loginPassword").value;
   const message=document.getElementById("loginMessage");
-  if(!email||!password){message.textContent="Enter your email and password.";return;}
-  const users=getUsers();
-  if(users[email]){message.textContent="An account already exists. Please log in.";return;}
-  users[email]={password,points:0,quizzes:0,streak:0};
-  saveUsers(users);
-  message.textContent="Account created. You can now log in.";
+
+  if(!email||!password){
+    message.textContent="Enter your email and password.";
+    return;
+  }
+
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    message.textContent="Please enter a valid email address.";
+    return;
+  }
+
+  if(password.length<6){
+    message.textContent="Password must be at least 6 characters.";
+    return;
+  }
+
+  try{
+    const users=getUsers();
+
+    if(users[email]){
+      message.textContent="Account already exists. Please log in.";
+      return;
+    }
+
+    users[email]={
+      password:password,
+      points:0,
+      quizzes:0,
+      streak:0
+    };
+
+    saveUsers(users);
+
+    message.textContent="Account created successfully! You can now log in.";
+  }catch(error){
+    message.textContent="Unable to create account. Please try again.";
+  }
 }
 
 document.getElementById("loginForm").addEventListener("submit",function(e){
