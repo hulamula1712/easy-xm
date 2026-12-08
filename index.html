@@ -12,500 +12,238 @@
   --primary:#7652d8;
   --primary-light:#eee8fa;
   --bg:#f8f6fb;
-  --card:#fff;
+  --card:#ffffff;
   --text:#292638;
-  --muted:#898595;
-  --border:#eae6ef;
-  --shadow:0 3px 12px rgba(50,35,80,.035);
+  --muted:#888398;
+  --border:#ece8f3;
+  --green:#21a366;
+  --red:#e5484d;
 }
-
-* {box-sizing:border-box}
-
-body {
+*{box-sizing:border-box}
+body{
   margin:0;
   font-family:Arial,sans-serif;
   background:var(--bg);
   color:var(--text);
 }
-
-body.dark {
-  --bg:#171522;
-  --card:#242133;
-  --text:#f4f0ff;
-  --muted:#aaa3bd;
-  --border:#383248;
-  --primary-light:#34294b;
-}
-
-button,input,select,textarea {font:inherit}
-button {cursor:pointer}
-.hidden {display:none!important}
-
-.page {display:none;min-height:100vh}
-.page.active {display:block}
-
-.container {
-  width:100%;
-  max-width:1200px;
-  margin:auto;
-  padding:22px;
-}
-
-.card {
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.page{display:none;min-height:100vh}
+.page.active{display:block}
+.container{max-width:1100px;margin:auto;padding:22px}
+.card{
   background:var(--card);
   border:1px solid var(--border);
-  border-radius:20px;
+  border-radius:18px;
   padding:20px;
-  box-shadow:var(--shadow);
+  margin-bottom:16px;
 }
-
-.btn {
+.primary-btn{
   border:0;
-  border-radius:12px;
-  padding:13px 18px;
   background:var(--primary);
   color:white;
+  padding:13px 18px;
+  border-radius:12px;
   font-weight:700;
 }
-
-.btn.secondary {
-  background:var(--primary-light);
-  color:var(--primary);
+.secondary-btn{
+  border:1px solid var(--border);
+  background:var(--card);
+  color:var(--text);
+  padding:12px 16px;
+  border-radius:12px;
 }
-
-.btn.full {width:100%}
-
-input,select,textarea {
+input,select,textarea{
   width:100%;
   padding:13px;
-  margin:7px 0 15px;
   border:1px solid var(--border);
   border-radius:11px;
-  background:var(--bg);
+  background:var(--card);
   color:var(--text);
+  margin:7px 0 14px;
+  outline:none;
 }
-
-textarea {resize:vertical}
-
-button:focus-visible,input:focus-visible {
-  outline:2px solid var(--primary);
-  outline-offset:3px;
-}
+input:focus,select:focus,textarea:focus{border-color:var(--primary)}
+label{font-size:14px;font-weight:700}
+h1,h2,h3{margin-top:0}
+.muted{color:var(--muted)}
+.hidden{display:none!important}
 
 /* LOGIN */
-
-#loginPage {
+#loginPage{
   min-height:100vh;
   display:none;
   align-items:center;
   justify-content:center;
   padding:20px;
-  background:linear-gradient(145deg,#faf8ff,#eee8ff);
 }
-
-#loginPage.active {display:flex}
-
-.login-card {
-  width:min(100%,410px);
-  background:white;
-  color:#29243c;
-  padding:30px 25px;
-  border-radius:25px;
-  box-shadow:0 15px 50px #6245a51c;
-}
-
-.logo {
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:12px;
-  color:var(--primary);
-}
-
-.logo-icon {
-  width:48px;
-  height:48px;
-  border-radius:15px;
-  background:#eee8ff;
-  display:grid;
-  place-items:center;
-  font-size:23px;
-  font-weight:900;
-}
-
-.logo-name {
-  font-size:26px;
-  font-weight:800;
-}
-
-.tagline {
-  font-size:10px;
-  letter-spacing:2px;
-  color:#89849b;
-}
-
-.login-card .logo {margin-bottom:28px}
-
-.login-heading {
-  text-align:center;
-  font-size:26px;
-}
-
-.login-sub {
-  text-align:center;
-  color:#89849b;
-  font-size:14px;
-}
-
-.field-label {
-  font-size:13px;
-  font-weight:700;
-}
-
-.password-wrap {position:relative}
-.password-wrap input {padding-right:75px}
-
-.show-password {
-  position:absolute;
-  right:10px;
-  top:17px;
-  border:0;
-  background:none;
-  color:var(--primary);
-  font-size:12px;
-  font-weight:700;
-}
-
-.login-links {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:17px;
-  font-size:12px;
-}
-
-.login-links button,.switch-auth {
-  border:0;
-  background:none;
-  color:var(--primary);
-  font-weight:700;
-}
-
-.divider {
-  display:flex;
-  align-items:center;
-  gap:12px;
-  margin:20px 0;
-  color:#aaa3b6;
-  font-size:12px;
-}
-
-.divider:before,.divider:after {
-  content:"";
-  height:1px;
-  background:#eee;
-  flex:1;
-}
-
-.google-btn {
+#loginPage.active{display:flex}
+.login-card{
   width:100%;
-  padding:13px;
-  background:white;
-  border:1px solid #e8e4ed;
-  border-radius:12px;
-  font-weight:700;
-  color:#383342;
+  max-width:420px;
+  padding:32px;
+  border-radius:22px;
+  background:var(--card);
+  border:1px solid var(--border);
+  box-shadow:0 12px 40px #34215c12;
 }
-
-.auth-message {
-  text-align:center;
-  font-size:13px;
+.logo{
+  font-size:30px;
+  font-weight:800;
   color:var(--primary);
-  min-height:18px;
+  margin-bottom:8px;
 }
-
-/* MAIN APP */
-
-#appPage {padding-bottom:100px}
-
-.topbar {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
+.login-welcome{
+  color:var(--muted);
   margin-bottom:25px;
 }
 
-.topbar .logo {justify-content:flex-start}
-
-.topbar .logo-icon {
-  width:40px;
-  height:40px;
-  font-size:19px;
-}
-
-.topbar .logo-name {font-size:21px}
-
-.icon-btn {
-  border:1px solid var(--border);
-  background:var(--card);
-  color:var(--text);
-  border-radius:12px;
-  padding:11px 15px;
-}
-
-/* STAT CARDS */
-
-.stats-grid {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:18px;
-  margin-bottom:18px;
-}
-
-.stat-card {
-  min-height:145px;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-}
-
-.stat-card h3 {
-  color:#65449c;
-  font-size:17px;
-  margin-bottom:16px;
-}
-
-.stat-number {
-  font-size:35px;
-  font-weight:800;
-  margin-bottom:9px;
-}
-
-.stat-card p {
-  color:var(--muted);
-  margin:0;
-  font-size:14px;
-}
-
-.medal-card {
+/* HEADER */
+.header{
   display:flex;
   align-items:center;
-  gap:18px;
-  min-height:145px;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:25px;
 }
-
-.medal-icon {
-  flex-shrink:0;
-  width:62px;
-  height:62px;
-  border-radius:17px;
+.header-logo{font-size:25px;font-weight:800;color:var(--primary)}
+.profile-mini{
+  border:0;
   background:var(--primary-light);
   color:var(--primary);
+  padding:10px 14px;
+  border-radius:12px;
+}
+
+/* HOME */
+.greeting{font-size:27px;margin-bottom:6px}
+.stats-grid{
   display:grid;
-  place-items:center;
-  font-size:27px;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
 }
-
-.medal-card h3 {
-  color:#65449c;
-  margin-bottom:12px;
-  font-size:17px;
+.stat{
+  background:var(--primary-light);
+  padding:17px;
+  border-radius:15px;
 }
-
-.medal-card .stat-number {
-  font-size:34px;
-  margin-bottom:7px;
-}
-
-/* STUDY PROGRESS */
-
-.progress-card {margin-bottom:30px}
-
-.progress-card h3 {
-  color:#65449c;
-  font-size:17px;
-  margin-bottom:24px;
-}
-
-.progress-info {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  font-size:14px;
-  margin-bottom:15px;
-}
-
-.progress-track {
-  height:11px;
-  background:#eeeaf3;
-  border-radius:20px;
-  overflow:hidden;
-}
-
-.progress-fill {
-  height:100%;
-  width:0%;
-  background:var(--primary);
-  border-radius:20px;
-  transition:width .3s;
-}
-
-/* QUICK ACCESS */
-
-.section-title {
-  font-size:27px;
-  margin:30px 0 24px;
-}
-
-.quick-grid {
+.stat strong{font-size:24px;color:var(--primary);display:block}
+.section-title{font-size:25px;margin:30px 0 20px}
+.quick-grid{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
   gap:16px;
-  width:100%;
 }
-
-.quick-item {
-  width:100%;
-  min-width:0;
+.quick-item{
+  text-align:left;
   min-height:130px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  gap:10px;
-  padding:17px 10px;
+  padding:17px 13px;
   border:1px solid var(--border);
   background:var(--card);
   color:var(--text);
-  border-radius:19px;
-  box-shadow:var(--shadow);
-  transition:.2s;
-}
-
-.quick-item:hover {
-  border-color:var(--primary);
-  transform:translateY(-2px);
-}
-
-.quick-icon {
-  width:48px;
-  height:48px;
-  flex-shrink:0;
-  border-radius:14px;
-  display:grid;
-  place-items:center;
-  background:var(--primary-light);
-  color:var(--primary);
-}
-
-.quick-icon svg {
-  display:block;
-  width:29px;
-  height:29px;
-}
-
-.quick-item strong {
-  display:block;
-  font-size:14px;
-  line-height:1.35;
+  border-radius:17px;
   font-weight:700;
-  margin:0;
+}
+.quick-item:hover{border-color:var(--primary);background:var(--primary-light)}
+.quick-item small{
+  display:block;
+  margin-top:9px;
+  color:var(--muted);
+  font-weight:400;
 }
 
-/* BOTTOM NAVIGATION */
-
-.bottom-nav {
+/* BOTTOM NAV */
+.bottom-nav{
   position:fixed;
+  bottom:0;
   left:0;
   right:0;
-  bottom:0;
-  z-index:50;
   display:flex;
   justify-content:space-around;
-  align-items:center;
   background:var(--card);
   border-top:1px solid var(--border);
-  padding:10px 5px max(10px,env(safe-area-inset-bottom));
-  box-shadow:0 -4px 15px rgba(50,35,90,.04);
+  padding:12px 5px;
+  z-index:10;
 }
-
-.nav-btn {
+.bottom-nav button{
   border:0;
-  background:none;
+  background:transparent;
   color:var(--muted);
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:5px;
-  padding:5px 12px;
-  font-size:12px;
+  padding:7px;
+  font-size:13px;
 }
+.bottom-nav button.active{color:var(--primary);font-weight:700}
+#appPage{padding-bottom:80px}
 
-.nav-icon {
-  font-size:25px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-}
-
-.nav-btn.active {
-  color:var(--primary);
-  font-weight:800;
-}
-
-/* TOOL WORKSPACE */
-
-.tab-content {display:none}
-.tab-content.active {display:block}
-
-#toolTab {padding-top:5px}
-
-.tool-header {
+/* TOOL PAGES */
+.tool-top{
   display:flex;
   align-items:center;
   gap:12px;
   margin-bottom:20px;
 }
-
-.tool-header h2 {margin:0}
-
-.tool-output {
+.back-btn{
+  border:0;
+  background:var(--primary-light);
+  color:var(--primary);
+  border-radius:10px;
+  padding:10px 14px;
+}
+.output{
   white-space:pre-wrap;
   line-height:1.7;
   overflow-wrap:anywhere;
 }
-
-.tool-actions {
+.action-row{display:flex;gap:10px;flex-wrap:wrap}
+.quiz-option{
+  display:block;
+  width:100%;
+  text-align:left;
+  background:#fff;
+  color:#292638;
+  border:2px solid #e9e5ef;
+  border-radius:12px;
+  padding:14px;
+  margin:10px 0;
+}
+.quiz-option.selected{
+  background:#7652d8;
+  border-color:#7652d8;
+  color:white;
+}
+.quiz-option.correct{
+  background:#21a366;
+  border-color:#21a366;
+  color:white;
+}
+.quiz-option.incorrect{
+  background:#e5484d;
+  border-color:#e5484d;
+  color:white;
+}
+.quiz-feedback{font-weight:700;margin:15px 0}
+.correct-text{color:var(--green)}
+.incorrect-text{color:var(--red)}
+.book-cover{
+  width:100px;
+  height:135px;
+  background:var(--primary-light);
+  color:var(--primary);
+  border-radius:10px;
   display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  margin-top:15px;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:10px;
+  font-weight:700;
 }
-
-.tool-actions button {flex:1}
-
-.muted {color:var(--muted)}
-
-@media(max-width:600px) {
-  .container {padding:16px}
-  .quick-grid {gap:12px}
-  .quick-item {min-height:125px;padding:13px 7px}
-  .quick-item strong {font-size:13px}
-  .medal-card {gap:10px}
-  .medal-icon {width:52px;height:52px}
-  .section-title {font-size:25px}
-}
-
-@media(max-width:360px) {
-  .quick-grid {
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:7px;
-  }
-  .quick-item {padding:10px 4px}
-  .quick-item strong {font-size:11px}
-  .quick-icon {width:42px;height:42px}
-  .nav-btn {padding:5px 7px}
+@media(max-width:600px){
+  .container{padding:16px}
+  .quick-grid{gap:10px}
+  .quick-item{min-height:112px;padding:13px 10px;font-size:14px}
+  .stats-grid{gap:8px}
+  .stat{padding:12px}
+  .stat strong{font-size:20px}
 }
 </style>
 </head>
@@ -513,937 +251,124 @@ button:focus-visible,input:focus-visible {
 <body>
 
 <!-- LOGIN PAGE -->
-
 <section id="loginPage" class="page active">
   <div class="login-card">
+    <div class="logo">Easy XM</div>
+    <p class="login-welcome">Welcome! Log in to continue your learning journey.</p>
 
-    <div class="logo">
-      <div class="logo-icon">EX</div>
-      <div>
-        <div class="logo-name">Easy XM</div>
-        <div class="tagline">LEARN · PRACTICE · EXCEL</div>
-      </div>
-    </div>
-
-    <h1 class="login-heading" id="authHeading">Welcome to Easy XM!</h1>
-    <p class="login-sub" id="authSubtitle">Your learning journey starts here.</p>
-
-    <form id="authForm">
-
-      <div id="nameField" class="hidden">
-        <label class="field-label">Your name</label>
-        <input id="authName" type="text" placeholder="Enter your name">
-      </div>
-
-      <label class="field-label">Email address</label>
-      <input id="authEmail" type="email" placeholder="Enter your email" required>
-
-      <label class="field-label">Password</label>
-
-      <div class="password-wrap">
-        <input id="Passwordinput" type="password" placeholder="Enter your password" minlength="6" required>
-        <button type="button" class="show-password" onclick="togglePassword()">SHOW</button>
-      </div>
-
-      <div class="login-links" id="loginLinks">
-        <label>
-          <input id="rememberMe" type="checkbox" style="width:auto;margin:0">
-          Remember me
-        </label>
-
-        <button type="button" onclick="forgotPassword()">Forgot password?</button>
-      </div>
-
-      <button class="btn full" type="submit" id="authSubmit">Login</button>
+    <form id="loginForm">
+      <label>Email</label>
+      <input id="loginEmail" type="email" placeholder="Enter your email" required>
+      <label>Password</label>
+      <input id="loginPassword" type="password" placeholder="Enter your password" required>
+      <button class="primary-btn" style="width:100%" type="submit">Log In</button>
     </form>
 
-    <div class="divider">OR</div>
-
-    <button class="google-btn" type="button" onclick="googleLogin()">
-      Continue with Google
-    </button>
-
-    <p class="auth-message" id="authMessage"></p>
-
-    <p style="text-align:center;color:#89849b;font-size:13px">
-      <span id="switchText">Don't have an account?</span>
-      <button class="switch-auth" id="switchAuth" type="button" onclick="switchAuthMode()">Create account</button>
-    </p>
-
+    <p class="muted" style="text-align:center">New here?</p>
+    <button class="secondary-btn" style="width:100%" onclick="registerUser()">Create Account</button>
+    <p id="loginMessage" class="muted"></p>
   </div>
 </section>
 
 <!-- MAIN APP -->
-
 <section id="appPage" class="page">
-<div class="container">
+  <div class="container">
 
-<header class="topbar">
+    <header class="header">
+      <div class="header-logo">Easy XM</div>
+      <button class="profile-mini" onclick="showPage('profilePage')">Profile</button>
+    </header>
 
-  <div class="logo">
-    <div class="logo-icon">EX</div>
-    <div>
-      <div class="logo-name">Easy XM</div>
-      <div class="tagline">LEARN · PRACTICE · EXCEL</div>
-    </div>
-  </div>
+    <!-- HOME -->
+    <section id="homePage" class="subpage">
+      <h1 class="greeting" id="greeting">Hello!</h1>
+      <p class="muted">Ready to learn something new today?</p>
 
-  <button class="icon-btn" onclick="toggleTheme()">Theme</button>
-
-</header>
-
-<!-- HOME -->
-
-<section id="homeTab" class="tab-content active">
-
-  <div class="stats-grid">
-
-    <div class="card stat-card">
-      <h3>Total Points</h3>
-      <div class="stat-number" id="totalPoints">0</div>
-      <p>Keep learning to earn points</p>
-    </div>
-
-    <div class="card stat-card">
-      <h3>Completed Chapters</h3>
-      <div class="stat-number" id="completedChapters">0</div>
-      <p>Chapters completed</p>
-    </div>
-
-    <div class="card medal-card">
-      <div class="medal-icon">☆</div>
-      <div>
-        <h3>My Medals</h3>
-        <div class="stat-number" id="medalCount">0</div>
-        <p class="muted">20 points = 1 medal</p>
+      <div class="stats-grid">
+        <div class="stat"><strong id="points">0</strong><span>Points</span></div>
+        <div class="stat"><strong id="quizCount">0</strong><span>Quizzes</span></div>
+        <div class="stat"><strong id="streak">0</strong><span>Study days</span></div>
       </div>
-    </div>
 
-    <div class="card medal-card">
-      <div class="medal-icon">♜</div>
-      <div>
-        <h3>My Big Awards</h3>
-        <div class="stat-number" id="awardCount">0</div>
-        <p class="muted">10 medals = 1 big award</p>
+      <h2 class="section-title">Quick Access</h2>
+      <div class="quick-grid">
+        <button class="quick-item" onclick="homeworkTool()">Homework Help<small>Get help with homework</small></button>
+        <button class="quick-item" onclick="studyBuddyTool()">Study Buddy<small>Ask your study assistant</small></button>
+        <button class="quick-item" onclick="questionTool('CQ')">CQ<small>Creative questions</small></button>
+
+        <button class="quick-item" onclick="examTool()">Exam<small>Prepare for exams</small></button>
+        <button class="quick-item" onclick="textbooksTool()">NCTB Books<small>Find textbooks</small></button>
+        <button class="quick-item" onclick="questionTool('SQ')">SQ<small>Short questions</small></button>
+
+        <button class="quick-item" onclick="notesTool()">Notes<small>Write your notes</small></button>
+        <button class="quick-item" onclick="quizTool()">Quizzes<small>Test your knowledge</small></button>
+        <button class="quick-item" onclick="questionTool('MCQ')">MCQ<small>Multiple choice questions</small></button>
       </div>
-    </div>
+    </section>
+
+    <!-- TOOL AREA -->
+    <section id="toolPage" class="subpage hidden">
+      <div class="tool-top">
+        <button class="back-btn" onclick="goHome()">Back</button>
+        <h2 id="toolTitle" style="margin:0">Tool</h2>
+      </div>
+      <div id="toolContent"></div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="profilePage" class="subpage hidden">
+      <h2>Profile</h2>
+      <div class="card">
+        <p id="profileEmail"></p>
+        <p>Points: <strong id="profilePoints">0</strong></p>
+        <button class="secondary-btn" onclick="logout()">Log Out</button>
+      </div>
+    </section>
+
+    <!-- REWARDS -->
+    <section id="rewardsPage" class="subpage hidden">
+      <h2>Rewards</h2>
+      <div class="card">
+        <h3>Your Points</h3>
+        <p id="rewardPoints">0</p>
+        <p class="muted">Earn points by practising and completing quizzes.</p>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="settingsPage" class="subpage hidden">
+      <h2>Settings</h2>
+      <div class="card">
+        <label>Appearance</label>
+        <select id="themeSelect" onchange="changeTheme(this.value)">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+        <button class="secondary-btn" onclick="logout()">Log Out</button>
+      </div>
+    </section>
 
   </div>
 
-  <div class="card progress-card">
-    <h3>Study Progress</h3>
-    <div class="progress-info">
-      <span class="muted">Overall progress</span>
-      <strong id="progressPercent">0%</strong>
-    </div>
-    <div class="progress-track">
-      <div class="progress-fill" id="progressFill"></div>
-    </div>
-  </div>
-
-  <!-- QUICK ACCESS: ONE GRID, NINE BUTTONS -->
-
-  <h2 class="section-title">Quick Access</h2>
-
-  <div class="quick-grid">
-
-    <button class="quick-item" onclick="openTool('Homework Help')">
-      <span class="quick-icon">
-        <svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="6" y="4" width="20" height="24" rx="2"/>
-          <path d="M11 11h10M11 16h10M11 21h7"/>
-        </svg>
-      </span>
-      <strong>Homework Help</strong>
-    </button>
-
-    <button class="quick-item" onclick="openTool('Study Buddy')">
-      <span class="quick-icon">
-        <svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M5 7h22v15H15l-7 5v-5H5z"/>
-          <path d="M10 13h12M10 17h8"/>
-        </svg>
-      </span>
-      <strong>Study Buddy</strong>
-    </button>
-
-    <button class="quick-item" onclick="openTool('CQ')">
-      <span class="quick-icon">
-        <svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-          <path d="M7 4h14l5 5v19H7z"/>
-          <path d="M21 4v6h5M11 15h11M11 20h11M11 25h7"/>
-        </svg>
-      </span>
-      <strong>CQ</strong>
-    </button>
-
-    <button class="quick-item" onclick="openTool('Exam')">
-      <span class="quick-icon">
-        <svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="7" y="5" width="18" height="24" rx="3"/>
-          <path d="M12 5V3h8v2M11 15l3 3 7-7M11 23h10"/>
-        </svg>
-      </span>
-      <strong>Exam</strong>
-    </button>
-
-    <button class="quick-item" onclick="openTool('NCTB Books')">
-      <span class="quick-icon">
-        <svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M16 8C12 5 7 5 4 7v19c4-2 8-2 12 1z"/>
-          <path d="M16 8c4-3 9-3 12-1v19c-4-2-8-2-12 1zM16 8v19"/>
-        </svg>
-      </span>
-      <strong>Textbooks</strong>
-    </button>
-
-    <button class="quick-item" onclick="openTool('SQ')">
-      <span class="quick-icon">
-        <svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M5 6h22v17H15l-7 5v-5H5z"/>
-          <path d="M11 12h10M11 17h7"/>
-        </svg>
-      </span>
-      <strong>SQ</strong>
-    </button>
-
-    <button class="quick-item" onclick="openTool('Notes')">
-      <span class="quick-icon">
-        <svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M7 4h13l6 6v18H7z"/>
-          <path d="M20 4v7h6M11 16h11M11 21h11"/>
-        </svg>
-      </span>
-      <strong>Notes</strong>
-    </button>
-
-    <button class="quick-item" onclick="openTool('Quizzes')">
-      <span class="quick-icon">
-        <svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="16" cy="16" r="12"/>
-          <path d="M12 12a4 4 0 0 1 8 1c0 3-4 3-4 6M16 23v.2"/>
-        </svg>
-      </span>
-      <strong>Quizzes</strong>
-    </button>
-
-    <button class="quick-item" onclick="openTool('MCQ')">
-      <span class="quick-icon">
-        <svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-          <circle cx="9" cy="9" r="2"/>
-          <circle cx="9" cy="16" r="2"/>
-          <circle cx="9" cy="23" r="2"/>
-          <path d="M15 9h11M15 16h11M15 23h11"/>
-        </svg>
-      </span>
-      <strong>MCQ</strong>
-    </button>
-
-  </div>
-
+  <nav class="bottom-nav">
+    <button class="active" onclick="showPage('homePage',this)">Home</button>
+    <button onclick="showPage('rewardsPage',this)">Rewards</button>
+    <button onclick="showPage('profilePage',this)">Profile</button>
+    <button onclick="showPage('settingsPage',this)">Settings</button>
+  </nav>
 </section>
-
-<!-- REWARDS -->
-
-<section id="rewardsTab" class="tab-content">
-
-  <h1 class="section-title">Rewards</h1>
-
-  <div class="stats-grid">
-
-    <div class="card stat-card">
-      <h3>Total Points</h3>
-      <div class="stat-number" id="rewardsPoints">0</div>
-      <p>Your earned learning points</p>
-    </div>
-
-    <div class="card stat-card">
-      <h3>My Medals</h3>
-      <div class="stat-number" id="rewardsMedals">0</div>
-      <p>Earn medals by learning</p>
-    </div>
-
-  </div>
-
-  <div class="card">
-    <h2>My Achievements</h2>
-    <p class="muted">Complete quizzes and study activities to earn rewards.</p>
-    <div id="achievementList">
-      <p class="muted">Your achievements will appear here.</p>
-    </div>
-  </div>
-
-</section>
-
-<!-- PROFILE -->
-
-<section id="profileTab" class="tab-content">
-
-  <h1 class="section-title">My Profile</h1>
-
-  <div class="card">
-
-    <div id="profileAvatar" style="width:75px;height:75px;border-radius:50%;background:var(--primary-light);color:var(--primary);display:grid;place-items:center;font-size:28px;font-weight:800">
-      EX
-    </div>
-
-    <h2 id="profileName">Student</h2>
-    <p class="muted" id="profileEmail">student@example.com</p>
-
-    <button class="btn secondary" onclick="editProfile()">Edit Profile</button>
-
-    <hr style="border:0;border-top:1px solid var(--border);margin:22px 0">
-
-    <h3>Profile Picture</h3>
-
-    <label class="btn secondary" for="profilePictureInput" style="display:inline-block">
-      Change Picture
-    </label>
-
-    <input type="file" id="profilePictureInput" accept="image/*">
-
-  </div>
-
-  <div class="card" style="margin-top:16px">
-    <h3>Learning Statistics</h3>
-    <p>Completed Chapters: <strong id="profileChapters">0</strong></p>
-    <p>Total Points: <strong id="profilePoints">0</strong></p>
-    <p>Completed Quizzes: <strong id="profileQuizzes">0</strong></p>
-  </div>
-
-</section>
-
-<!-- SETTINGS -->
-
-<section id="settingsTab" class="tab-content">
-
-  <h1 class="section-title">Settings</h1>
-
-  <div class="card">
-
-    <h3>Appearance</h3>
-
-    <button class="btn secondary full" onclick="toggleTheme()">
-      Toggle Dark / Light Mode
-    </button>
-
-    <hr style="border:0;border-top:1px solid var(--border);margin:22px 0">
-
-    <h3>Language</h3>
-
-    <select id="languageSelect" onchange="changeLanguage(this.value)">
-      <option value="English">English</option>
-      <option value="Bangla">বাংলা</option>
-    </select>
-
-    <hr style="border:0;border-top:1px solid var(--border);margin:10px 0 22px">
-
-    <h3>Account</h3>
-
-    <button class="btn secondary full" onclick="logout()">Log Out</button>
-
-  </div>
-
-</section>
-
-<!-- TOOL WORKSPACE -->
-
-<section id="toolTab" class="tab-content">
-
-  <div class="tool-header">
-    <button class="btn secondary" onclick="openTab('home')">Back</button>
-    <h2 id="toolHeading">Learning Tool</h2>
-  </div>
-
-  <div class="card" id="toolContent">
-    <p>Select a learning tool to get started.</p>
-  </div>
-
-</section>
-
-</div>
-
-<!-- BOTTOM NAVIGATION -->
-
-<nav class="bottom-nav">
-
-  <button class="nav-btn active" id="navHome" onclick="openTab('home')">
-    <span class="nav-icon">⌂</span>
-    <span>Home</span>
-  </button>
-
-  <button class="nav-btn" id="navRewards" onclick="openTab('rewards')">
-    <span class="nav-icon">♜</span>
-    <span>Rewards</span>
-  </button>
-
-  <button class="nav-btn" id="navProfile" onclick="openTab('profile')">
-    <span class="nav-icon">○</span>
-    <span>Profile</span>
-  </button>
-
-  <button class="nav-btn" id="navSettings" onclick="openTab('settings')">
-
-    <span class="nav-icon">
-      <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="3"/>
-        <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.7 2.9-.2-.1a1.7 1.7 0 0 0-1.8-.1 1.7 1.7 0 0 0-1 1.5v.2h-3.4v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.1l-.2.1-1.7-2.9.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H5v-3.4h.5a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1 1.7-2.9.2.1a1.7 1.7 0 0 0 1.8.1 1.7 1.7 0 0 0 1-1.5V3h3.4v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.1l.2-.1 1.7 2.9-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1h.5v3.4h-.5a1.7 1.7 0 0 0-1.5 1z"/>
-      </svg>
-    </span>
-
-    <span>Settings</span>
-  </button>
-
-</nav>
-
-</section>
-
-<div id="globalMessage" class="hidden"></div>
-
-<!-- JAVASCRIPT -->
 
 <script>
-"use strict";
-
-/* STORAGE */
-
-const STORAGE = {
-  users:"easyXM_users",
-  current:"easyXM_currentUser",
-  theme:"easyXM_theme",
-  notes:"easyXM_notes",
-  language:"easyXM_language",
-  picture:"easyXM_profilePicture",
-  progress:"easyXM_progress",
-  history:"easyXM_quizHistory"
-};
-
-function readData(key,fallback) {
-  try {
-    const value=localStorage.getItem(key);
-    return value ? JSON.parse(value) : fallback;
-  } catch {
-    return fallback;
-  }
-}
-
-function saveData(key,value) {
-  localStorage.setItem(key,JSON.stringify(value));
-}
-
-function getUsers() {
-  return readData(STORAGE.users,[]);
-}
-
-function getCurrentUser() {
-  return readData(STORAGE.current,null);
-}
-
-function updateCurrentUser(user) {
-  saveData(STORAGE.current,user);
-
-  const users=getUsers();
-  const index=users.findIndex(item=>item.email===user.email);
-
-  if(index!==-1) {
-    users[index]={...users[index],name:user.name,points:user.points||0};
-    saveData(STORAGE.users,users);
-  }
-}
-
-/* MESSAGES */
-
-function showMessage(message,type="info") {
-  const box=document.getElementById("authMessage");
-  if(!box) return;
-
-  box.textContent=message;
-  box.style.color=type==="error" ? "#d94343" : "#7652d8";
-}
-
-/* LOGIN */
-
-let authMode="login";
-
-function togglePassword() {
-  const password=document.getElementById("Passwordinput");
-  const button=document.querySelector(".show-password");
-
-  const visible=password.type==="password";
-  password.type=visible ? "text" : "password";
-  button.textContent=visible ? "HIDE" : "SHOW";
-}
-
-function switchAuthMode() {
-  authMode=authMode==="login" ? "register" : "login";
-  const register=authMode==="register";
-
-  document.getElementById("authHeading").textContent=
-    register ? "Create Your Account" : "Welcome to Easy XM!";
-
-  document.getElementById("authSubtitle").textContent=
-    register ? "Start your learning journey." : "Your learning journey starts here.";
-
-  document.getElementById("authSubmit").textContent=
-    register ? "Create Account" : "Login";
-
-  document.getElementById("nameField").classList.toggle("hidden",!register);
-  document.getElementById("loginLinks").classList.toggle("hidden",register);
-  document.getElementById("switchText").textContent=
-    register ? "Already have an account?" : "Don't have an account?";
-
-  document.getElementById("switchAuth").textContent=
-    register ? "Login" : "Create account";
-
-  document.getElementById("authName").required=register;
-  document.getElementById("authForm").reset();
-  showMessage("");
-}
-
-document.getElementById("authForm").addEventListener("submit",function(event) {
-  event.preventDefault();
-
-  const email=document.getElementById("authEmail").value.trim().toLowerCase();
-  const password=document.getElementById("Passwordinput").value;
-  const name=document.getElementById("authName").value.trim();
-
-  if(password.length<6) {
-    showMessage("Password must contain at least 6 characters.","error");
-    return;
-  }
-
-  const users=getUsers();
-
-  if(authMode==="register") {
-    if(!name) {
-      showMessage("Please enter your name.","error");
-      return;
-    }
-
-    if(users.some(user=>user.email===email)) {
-      showMessage("This email is already registered.","error");
-      return;
-    }
-
-    users.push({name,email,password,points:0});
-    saveData(STORAGE.users,users);
-
-    switchAuthMode();
-    showMessage("Account created. You can now log in.");
-    return;
-  }
-
-  const user=users.find(item=>item.email===email && item.password===password);
-
-  if(!user) {
-    showMessage("Incorrect email or password.","error");
-    return;
-  }
-
-  saveData(STORAGE.current,{
-    name:user.name,
-    email:user.email,
-    points:user.points||0
-  });
-
-  enterApp();
-});
-
-/* FORGOT PASSWORD */
-
-function forgotPassword() {
-  const email=document.getElementById("authEmail").value.trim().toLowerCase();
-
-  if(!email) {
-    showMessage("Enter your registered email first.","error");
-    return;
-  }
-
-  const users=getUsers();
-  const user=users.find(item=>item.email===email);
-
-  if(!user) {
-    showMessage("No account found with this email.","error");
-    return;
-  }
-
-  const password=prompt("Enter your new password:");
-
-  if(password===null) return;
-
-  if(password.length<6) {
-    showMessage("Password must contain at least 6 characters.","error");
-    return;
-  }
-
-  user.password=password;
-  saveData(STORAGE.users,users);
-  showMessage("Password updated. Please log in.");
-}
-
-/* GOOGLE SIGN IN */
-
-function googleLogin() {
-  if(window.EASY_XM_GOOGLE_CLIENT_ID &&
-     window.google?.accounts?.id) {
-    window.google.accounts.id.prompt();
-    return;
-  }
-
-  showMessage("Google sign-in is not configured yet. Please use email login.","error");
-}
-
-function handleGoogleCredential(response) {
-  try {
-    const parts=response.credential.split(".");
-    const payload=JSON.parse(atob(parts[1].replace(/-/g,"+").replace(/_/g,"/")));
-
-    if(!payload.email || !payload.email_verified) {
-      showMessage("Google account could not be verified.","error");
-      return;
-    }
-
-    const users=getUsers();
-    let user=users.find(item=>item.email===payload.email.toLowerCase());
-
-    if(!user) {
-      user={
-        name:payload.name||"Student",
-        email:payload.email.toLowerCase(),
-        googleId:payload.sub,
-        points:0
-      };
-
-      users.push(user);
-      saveData(STORAGE.users,users);
-    }
-
-    saveData(STORAGE.current,{
-      name:user.name,
-      email:user.email,
-      points:user.points||0
-    });
-
-    enterApp();
-  } catch(error) {
-    showMessage("Google sign-in failed.","error");
-  }
-}
-
-/* APP STARTUP */
-
-function enterApp() {
-  const user=getCurrentUser();
-  if(!user) return;
-
-  document.getElementById("loginPage").classList.remove("active");
-  document.getElementById("appPage").classList.add("active");
-
-  document.getElementById("profileName").textContent=user.name;
-  document.getElementById("profileEmail").textContent=user.email;
-
-  refreshDashboard();
-  restoreProfilePicture();
-  openTab("home");
-}
-
-function logout() {
-  if(!confirm("Are you sure you want to log out?")) return;
-
-  localStorage.removeItem(STORAGE.current);
-
-  document.getElementById("appPage").classList.remove("active");
-  document.getElementById("loginPage").classList.add("active");
-  document.getElementById("authForm").reset();
-
-  if(authMode==="register") switchAuthMode();
-
-  showMessage("You have logged out successfully.");
-}
-
-/* NAVIGATION */
-
-const tabNames=["home","rewards","profile","settings","tool"];
-
-function openTab(tab) {
-  if(!tabNames.includes(tab)) return;
-
-  tabNames.forEach(name=>{
-    const section=document.getElementById(name+"Tab");
-    if(section) section.classList.toggle("active",name===tab);
-  });
-
-  ["home","rewards","profile","settings"].forEach(name=>{
-    const button=document.getElementById("nav"+name.charAt(0).toUpperCase()+name.slice(1));
-
-    if(button) button.classList.toggle("active",name===tab);
-  });
-
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-
-/* THEME */
-
-function toggleTheme() {
-  const dark=document.body.classList.toggle("dark");
-  localStorage.setItem(STORAGE.theme,dark?"dark":"light");
-}
-
-function loadTheme() {
-  document.body.classList.toggle("dark",localStorage.getItem(STORAGE.theme)==="dark");
-}
-
-/* DASHBOARD */
-
-function getProgress() {
-  return readData(STORAGE.progress,{chapters:0,quizzes:0});
-}
-
-function refreshDashboard() {
-  const user=getCurrentUser();
-  if(!user) return;
-
-  const progress=getProgress();
-  const points=user.points||0;
-  const medals=Math.floor(points/20);
-  const awards=Math.floor(medals/10);
-
-  const values={
-    totalPoints:points,
-    completedChapters:progress.chapters,
-    medalCount:medals,
-    awardCount:awards,
-    rewardsPoints:points,
-    rewardsMedals:medals,
-    profileChapters:progress.chapters,
-    profilePoints:points,
-    profileQuizzes:progress.quizzes
-  };
-
-  Object.entries(values).forEach(([id,value])=>{
-    const element=document.getElementById(id);
-    if(element) element.textContent=value;
-  });
-
-  const percent=Math.min(100,progress.chapters*5);
-
-  document.getElementById("progressPercent").textContent=percent+"%";
-  document.getElementById("progressFill").style.width=percent+"%";
-
-  document.getElementById("achievementList").textContent=
-    points>=200 ? "Big award achieved!" :
-    points>=20 ? "You have earned medals!" :
-    "Keep learning to earn your first medal.";
-}
-
-function addPoints(amount) {
-  const user=getCurrentUser();
-  if(!user) return;
-
-  user.points=(user.points||0)+amount;
-  updateCurrentUser(user);
-  refreshDashboard();
-}
-
-/* PROFILE */
-
-function editProfile() {
-  const user=getCurrentUser();
-  if(!user) return;
-
-  const name=prompt("Enter your new name:",user.name);
-  if(!name || !name.trim()) return;
-
-  user.name=name.trim();
-  updateCurrentUser(user);
-  document.getElementById("profileName").textContent=user.name;
-}
-
-document.getElementById("profilePictureInput").addEventListener("change",function() {
-  const file=this.files[0];
-  if(!file) return;
-
-  if(!file.type.startsWith("image/")) {
-    alert("Please choose an image.");
-    return;
-  }
-
-  if(file.size>2*1024*1024) {
-    alert("Choose an image smaller than 2 MB.");
-    return;
-  }
-
-  const reader=new FileReader();
-
-  reader.onload=function() {
-    try {
-      localStorage.setItem(STORAGE.picture,reader.result);
-      displayProfilePicture(reader.result);
-    } catch {
-      alert("Image storage is full. Choose a smaller image.");
-    }
-  };
-
-  reader.readAsDataURL(file);
-});
-
-function displayProfilePicture(source) {
-  const avatar=document.getElementById("profileAvatar");
-  avatar.innerHTML="";
-
-  const image=document.createElement("img");
-  image.src=source;
-  image.alt="Profile picture";
-  image.style.width="100%";
-  image.style.height="100%";
-  image.style.objectFit="cover";
-  image.style.borderRadius="50%";
-
-  avatar.appendChild(image);
-}
-
-function restoreProfilePicture() {
-  const picture=localStorage.getItem(STORAGE.picture);
-  if(picture) displayProfilePicture(picture);
-}
-
-/* LANGUAGE */
-
-function changeLanguage(language) {
-  localStorage.setItem(STORAGE.language,language);
-
-  alert(language==="Bangla" ? "বাংলা ভাষা নির্বাচন করা হয়েছে।" : "English selected.");
-}
-
-/* TOOL HELPERS */
-
-function setToolContent(title,description) {
-  openTab("tool");
-
-  document.getElementById("toolHeading").textContent=title;
-
-  const content=document.getElementById("toolContent");
-  content.innerHTML="";
-
-  const heading=makeElement("h3",title);
-  const paragraph=makeElement("p",description);
-
-  content.append(heading,paragraph);
-  return content;
-}
-
-function makeElement(tag,text,className) {
-  const element=document.createElement(tag);
-  if(text!==undefined) element.textContent=text;
-  if(className) element.className=className;
-  return element;
-}
-
-function makeInput(placeholder,tag="input") {
-  const element=document.createElement(tag);
-  element.placeholder=placeholder;
-  if(tag==="textarea") element.rows=4;
-  return element;
-}
-
-function makeButton(text,callback,secondary=false) {
-  const button=document.createElement("button");
-  button.className=secondary?"btn secondary":"btn";
-  button.textContent=text;
-  button.type="button";
-  button.addEventListener("click",callback);
-  return button;
-}
-
-/* GEMINI CONNECTION */
-
-async function askGemini(message, mode = "study") {
-  const response = await fetch(
-    "https://easy-xm-app.onrender.com/chat",
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ message, mode })
-    }
-  );
-
-  if (!response.ok) {
-    const errorData = await response.json().catch(() => ({}));
-    throw new Error(
-      errorData.error || "AI server returned status " + response.status
-    );
-  }
-
-  const data = await response.json();
-  const reply = data.reply || data.text;
-
-  if (!reply) {
-    throw new Error("The AI server returned no answer.");
-  }
-
-  return reply;
-}
-
-async function runAI(button, output, prompt, mode) {
-  if (!prompt.trim()) {
-    output.textContent = "Please enter your question first.";
-    return;
-  }
-
-  button.disabled = true;
-  button.textContent = "Thinking...";
-  output.textContent = "Easy XM AI is preparing your answer...";
-
-  try {
-    const answer = await askGemini(prompt, mode);
-    output.textContent = answer;
-    addPoints(1);
-  } catch (error) {
-    console.error("Easy XM AI error:", error);
-    output.textContent = "AI connection error: " + error.message;
-  } finally {
-    button.disabled = false;
-    button.textContent = "Ask AI";
-  }
-}
-
-/* HOMEWORK HELP */
-
-function homeworkHelp() {
-  const content=setToolContent("Homework Help","Ask Easy XM AI to explain your homework step by step.");
-
-  const input=makeInput("Write your homework question...","textarea");
-  const output=makeElement("div","","card tool-output");
-  output.style.marginTop="18px";
-
-  const button=makeButton("Get Homework Help",()=>{
-    runAI(button,output,input.value,"homework");
-  });
-
-  content.append(input,button,output);
-}
-
-/* STUDY BUDDY */
-
-function studyBuddy() {
-  const content=setToolContent("Study Buddy","Chat with your AI study companion.");
-
-  const input=makeInput("Ask anything about your studies...","textarea");
-  const output=makeElement("div","","card tool-output");
-  output.style.marginTop="18px";
-
-  const button=makeButton("Send Message",()=>{
-    runAI(button,output,input.value,"study");
-  });
-
-  content.append(input,button,output);
-}
-
-/* TEXTBOOKS */
-
-const textbookSubjects=[
+const API_URL = "https://easy-xm-app.onrender.com/chat";
+
+let currentUser = localStorage.getItem("easyXM_currentUser");
+let quizQuestions = [];
+let quizIndex = 0;
+let selectedAnswer = null;
+let answered = false;
+let quizScore = 0;
+
+const subjects = [
   "Bangla",
   "English",
   "Mathematics",
@@ -1453,490 +378,433 @@ const textbookSubjects=[
   "Islam and Moral Education"
 ];
 
-function nctbSearch() {
-  const content=setToolContent("NCTB Books","Find official textbook resources.");
+function getUsers(){
+  return JSON.parse(localStorage.getItem("easyXM_users") || "{}");
+}
+function saveUsers(users){
+  localStorage.setItem("easyXM_users",JSON.stringify(users));
+}
+function userData(){
+  const users=getUsers();
+  return users[currentUser] || {points:0,quizzes:0,streak:0};
+}
+function saveUserData(data){
+  const users=getUsers();
+  users[currentUser]=data;
+  saveUsers(users);
+}
+function addPoints(amount){
+  const data=userData();
+  data.points=(data.points||0)+amount;
+  saveUserData(data);
+  updateDashboard();
+}
+function updateDashboard(){
+  if(!currentUser)return;
+  const data=userData();
+  document.getElementById("greeting").textContent="Hello, "+(currentUser.split("@")[0])+"!";
+  document.getElementById("points").textContent=data.points||0;
+  document.getElementById("quizCount").textContent=data.quizzes||0;
+  document.getElementById("streak").textContent=data.streak||0;
+  document.getElementById("profileEmail").textContent=currentUser;
+  document.getElementById("profilePoints").textContent=data.points||0;
+  document.getElementById("rewardPoints").textContent=data.points||0;
+}
 
-  const subject=document.createElement("select");
+function registerUser(){
+  const email=document.getElementById("loginEmail").value.trim().toLowerCase();
+  const password=document.getElementById("loginPassword").value;
+  const message=document.getElementById("loginMessage");
+  if(!email||!password){message.textContent="Enter your email and password.";return;}
+  const users=getUsers();
+  if(users[email]){message.textContent="An account already exists. Please log in.";return;}
+  users[email]={password,points:0,quizzes:0,streak:0};
+  saveUsers(users);
+  message.textContent="Account created. You can now log in.";
+}
 
-  textbookSubjects.forEach(item=>{
-    const option=makeElement("option",item);
-    option.value=item;
-    subject.appendChild(option);
-  });
-
-  const classSelect=document.createElement("select");
-
-  for(let i=6;i<=10;i++) {
-    const option=makeElement("option","Class "+i);
-    option.value=i;
-    classSelect.appendChild(option);
+document.getElementById("loginForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  const email=document.getElementById("loginEmail").value.trim().toLowerCase();
+  const password=document.getElementById("loginPassword").value;
+  const users=getUsers();
+  if(!users[email]||users[email].password!==password){
+    document.getElementById("loginMessage").textContent="Incorrect email or password.";
+    return;
   }
+  currentUser=email;
+  localStorage.setItem("easyXM_currentUser",email);
+  enterApp();
+});
 
-  const button=makeButton("Find Textbook",()=>{
-    const query=encodeURIComponent(
-      "site:nctb.gov.bd Class "+classSelect.value+" "+subject.value+" textbook PDF"
+function enterApp(){
+  document.getElementById("loginPage").classList.remove("active");
+  document.getElementById("appPage").classList.add("active");
+  updateDashboard();
+  goHome();
+}
+function logout(){
+  localStorage.removeItem("easyXM_currentUser");
+  currentUser=null;
+  document.getElementById("appPage").classList.remove("active");
+  document.getElementById("loginPage").classList.add("active");
+}
+function showPage(id,button){
+  document.querySelectorAll(".subpage").forEach(p=>p.classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+  document.querySelectorAll(".bottom-nav button").forEach(b=>b.classList.remove("active"));
+  if(button)button.classList.add("active");
+  if(id==="profilePage"||id==="rewardsPage")updateDashboard();
+}
+function goHome(){
+  document.querySelectorAll(".subpage").forEach(p=>p.classList.add("hidden"));
+  document.getElementById("homePage").classList.remove("hidden");
+  document.querySelectorAll(".bottom-nav button").forEach(b=>b.classList.remove("active"));
+  document.querySelector(".bottom-nav button").classList.add("active");
+}
+function openTool(title,html){
+  showPage("toolPage");
+  document.getElementById("toolTitle").textContent=title;
+  document.getElementById("toolContent").innerHTML=html;
+}
+function changeTheme(theme){
+  if(theme==="dark"){
+    document.documentElement.style.setProperty("--bg","#171521");
+    document.documentElement.style.setProperty("--card","#242131");
+    document.documentElement.style.setProperty("--text","#f4f1fa");
+    document.documentElement.style.setProperty("--muted","#aaa4ba");
+    document.documentElement.style.setProperty("--border","#393448");
+  }else{
+    document.documentElement.style.setProperty("--bg","#f8f6fb");
+    document.documentElement.style.setProperty("--card","#ffffff");
+    document.documentElement.style.setProperty("--text","#292638");
+    document.documentElement.style.setProperty("--muted","#888398");
+    document.documentElement.style.setProperty("--border","#ece8f3");
+  }
+  localStorage.setItem("easyXM_theme",theme);
+}
+
+/* AI CONNECTION */
+async function askAI(message,mode="study"){
+  const response=await fetch(API_URL,{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({message,mode})
+  });
+  if(!response.ok)throw new Error("AI server error ("+response.status+"). Please try again.");
+  const data=await response.json();
+  const reply=data.reply||data.text;
+  if(!reply)throw new Error("The AI returned an empty response.");
+  return reply;
+}
+async function runAI(button,output,prompt,mode="study"){
+  button.disabled=true;
+  button.textContent="Please wait...";
+  output.textContent="Easy XM is preparing your answer...";
+  try{
+    output.textContent=await askAI(prompt,mode);
+    addPoints(1);
+  }catch(error){
+    output.textContent="AI Connection Error: "+error.message;
+  }finally{
+    button.disabled=false;
+    button.textContent="Generate";
+  }
+}
+function classOptions(){
+  return [6,7,8,9,10].map(n=>`<option value="${n}">Class ${n}</option>`).join("");
+}
+function subjectOptions(){
+  return subjects.map(s=>`<option value="${s}">${s}</option>`).join("");
+}
+function detailsForm(){
+  return `
+  <label>Class</label>
+  <select id="qClass">${classOptions()}</select>
+  <label>Subject</label>
+  <select id="qSubject">${subjectOptions()}</select>
+  <label>Chapter</label>
+  <input id="qChapter" placeholder="Enter chapter name or number" required>
+  `;
+}
+
+/* MCQ, CQ AND SQ */
+function questionTool(type){
+  openTool(type+" Generator",`
+    <div class="card">
+      ${detailsForm()}
+      <label>Number of questions</label>
+      <select id="qCount">
+        <option value="5">5 Questions</option>
+        <option value="10" selected>10 Questions</option>
+        <option value="15">15 Questions</option>
+        <option value="20">20 Questions</option>
+      </select>
+      <button class="primary-btn" onclick="generateQuestionSet('${type}')">Generate ${type}</button>
+    </div>
+    <div class="card output" id="questionOutput">Your questions will appear here.</div>
+  `);
+}
+async function generateQuestionSet(type){
+  const cls=document.getElementById("qClass").value;
+  const subject=document.getElementById("qSubject").value;
+  const chapter=document.getElementById("qChapter").value.trim();
+  const count=document.getElementById("qCount").value;
+  const output=document.getElementById("questionOutput");
+  if(!chapter){output.textContent="Please enter a chapter.";return;}
+  const prompts={
+    MCQ:`Create ${count} MCQ questions ONLY from the NCTB Class ${cls} ${subject} textbook, chapter "${chapter}". Give four options (A, B, C, D), mark the correct answer, and provide a short explanation. Do not create CQ or SQ questions.`,
+    CQ:`Create ${count} creative questions (CQ) ONLY from the NCTB Class ${cls} ${subject} textbook, chapter "${chapter}". Use proper creative-question structure with উদ্দীপক and ক, খ, গ, ঘ parts. Include answer guidance separately. Do not create MCQs or short questions.`,
+    SQ:`Create ${count} short questions (SQ) ONLY from the NCTB Class ${cls} ${subject} textbook, chapter "${chapter}". Give concise answers. Do not create CQ or MCQ questions.`
+  };
+  output.textContent="Generating...";
+  try{
+    output.textContent=await askAI(prompts[type],"questions");
+    addPoints(1);
+  }catch(e){output.textContent="AI Connection Error: "+e.message;}
+}
+
+/* QUIZ */
+function quizTool(){
+  openTool("Quizzes",`
+    <div class="card">
+      ${detailsForm()}
+      <label>Number of questions</label>
+      <select id="quizCountSelect">
+        <option value="5">5 Questions</option>
+        <option value="10" selected>10 Questions</option>
+        <option value="15">15 Questions</option>
+        <option value="20">20 Questions</option>
+      </select>
+      <button class="primary-btn" onclick="generateQuiz()">Start Quiz</button>
+    </div>
+    <div id="quizArea"></div>
+  `);
+}
+async function generateQuiz(){
+  const cls=document.getElementById("qClass").value;
+  const subject=document.getElementById("qSubject").value;
+  const chapter=document.getElementById("qChapter").value.trim();
+  const count=Number(document.getElementById("quizCountSelect").value);
+  const area=document.getElementById("quizArea");
+  if(!chapter){area.textContent="Please enter a chapter.";return;}
+  area.textContent="Preparing your quiz...";
+  const prompt=`Create exactly ${count} MCQ quiz questions based on the NCTB Class ${cls} ${subject} textbook, chapter "${chapter}". Return ONLY valid JSON in this format: {"questions":[{"question":"Question text","options":["Option A","Option B","Option C","Option D"],"answer":0,"explanation":"Short explanation"}]}. The answer must be a zero-based option index. Do not include markdown fences or any text outside JSON. Use only information from the selected chapter.`;
+  try{
+    const raw=await askAI(prompt,"quiz");
+    const cleaned=raw.replace(/```json|```/gi,"").trim();
+    const parsed=JSON.parse(cleaned);
+    if(!Array.isArray(parsed.questions)||!parsed.questions.length)throw new Error("No quiz questions were returned.");
+    quizQuestions=parsed.questions.filter(q=>
+      q.question&&Array.isArray(q.options)&&q.options.length===4&&
+      Number.isInteger(Number(q.answer))&&Number(q.answer)>=0&&Number(q.answer)<=3
     );
-
-    window.open("https://www.google.com/search?q="+query,"_blank","noopener");
-  });
-
-  content.append(
-    classSelect,
-    subject,
-    button,
-    makeElement("p","Use official NCTB resources for accurate textbook content.","muted")
-  );
-}
-
-function booksTool() {
-  const content=setToolContent("AI Textbooks","Select your class, subject and chapter.");
-
-  const classSelect=document.createElement("select");
-
-  for(let i=6;i<=10;i++) {
-    const option=makeElement("option","Class "+i);
-    option.value=i;
-    classSelect.appendChild(option);
+    if(!quizQuestions.length)throw new Error("The quiz format was invalid.");
+    quizIndex=0;quizScore=0;
+    renderQuestion();
+  }catch(e){
+    area.textContent="Could not prepare the quiz: "+e.message+". Please try again.";
   }
-
-  const subject=document.createElement("select");
-
-  textbookSubjects.forEach(item=>{
-    const option=makeElement("option",item);
-    option.value=item;
-    subject.appendChild(option);
+}
+function renderQuestion(){
+  selectedAnswer=null;
+  answered=false;
+  const q=quizQuestions[quizIndex];
+  const area=document.getElementById("quizArea");
+  area.innerHTML=`
+    <div class="card">
+      <p class="muted">Question ${quizIndex+1} of ${quizQuestions.length}</p>
+      <h3>${escapeHTML(q.question)}</h3>
+      <div id="quizOptions">
+        ${q.options.map((o,i)=>`
+          <button class="quiz-option" onclick="selectAnswer(${i})">${escapeHTML(o)}</button>
+        `).join("")}
+      </div>
+      <div id="quizFeedback" class="quiz-feedback"></div>
+      <div id="quizExplanation" class="muted"></div>
+      <button id="quizAction" class="primary-btn" onclick="submitAnswer()">Submit Answer</button>
+    </div>
+  `;
+}
+function selectAnswer(index){
+  if(answered)return;
+  selectedAnswer=index;
+  document.querySelectorAll(".quiz-option").forEach((btn,i)=>{
+    btn.classList.toggle("selected",i===index);
   });
-
-  const chapter=makeInput("Enter chapter number or name");
-  const output=makeElement("div","","card tool-output");
-  output.style.marginTop="18px";
-
-  const summary=makeButton("Chapter Summary",()=>{
-    generateTextbook("Give a chapter summary with important points and definitions.",summary);
-  });
-
-  const explanation=makeButton("Explain Chapter",()=>{
-    generateTextbook("Explain this chapter step by step in simple language.",explanation);
-  },true);
-
-  async function generateTextbook(task,button) {
-    const prompt="Class "+classSelect.value+", subject "+subject.value+
-      ", chapter "+chapter.value+". "+task+
-      " Explain in clear student-friendly language. Do not invent textbook facts.";
-
-    await runAI(button,output,prompt,"textbook");
+}
+function submitAnswer(){
+  if(answered){
+    quizIndex++;
+    if(quizIndex<quizQuestions.length)renderQuestion();
+    else finishQuiz();
+    return;
   }
-
-  const questions=makeButton("Generate Chapter Questions",()=>{
-    questionToolWithDetails(classSelect.value,subject.value,chapter.value,"CQ, SQ and MCQ");
-  },true);
-
-  const actions=makeElement("div","","tool-actions");
-  actions.append(summary,explanation);
-
-  content.append(
-    makeElement("h3","Choose Class"),classSelect,
-    makeElement("h3","Choose Subject"),subject,
-    makeElement("h3","Choose Chapter"),chapter,
-    actions,questions,output
-  );
-}
-
-/* CQ / SQ / MCQ */
-
-function questionTool(type) {
-  const content=setToolContent(type+" Practice","Generate questions from your selected chapter using AI.");
-
-  const classSelect=document.createElement("select");
-
-  for(let i=6;i<=10;i++) {
-    const option=makeElement("option","Class "+i);
-    option.value=i;
-    classSelect.appendChild(option);
+  if(selectedAnswer===null){
+    document.getElementById("quizFeedback").textContent="Please select an answer first.";
+    return;
   }
-
-  const subject=document.createElement("select");
-
-  textbookSubjects.forEach(item=>{
-    const option=makeElement("option",item);
-    option.value=item;
-    subject.appendChild(option);
+  answered=true;
+  const q=quizQuestions[quizIndex];
+  const correct=Number(q.answer);
+  const options=document.querySelectorAll(".quiz-option");
+  options.forEach((btn,i)=>{
+    btn.classList.remove("selected");
+    if(i===correct)btn.classList.add("correct");
+    else if(i===selectedAnswer)btn.classList.add("incorrect");
   });
-
-  const chapter=makeInput("Chapter number or name");
-  const output=makeElement("div","","card tool-output");
-  output.style.marginTop="18px";
-
-  const button=makeButton("Generate "+type,()=>{
-    runAI(
-      button,
-      output,
-      "Generate 5 "+type+" questions with answers for Class "+
-      classSelect.value+", subject "+subject.value+", chapter "+
-      chapter.value+". Use accurate textbook content.",
-      "questions"
-    );
-  });
-
-  content.append(
-    makeElement("h3","Class"),classSelect,
-    makeElement("h3","Subject"),subject,
-    makeElement("h3","Chapter"),chapter,
-    button,output
-  );
+  const feedback=document.getElementById("quizFeedback");
+  if(selectedAnswer===correct){
+    feedback.textContent="You Are Correct.";
+    feedback.className="quiz-feedback correct-text";
+    quizScore++;
+  }else{
+    feedback.textContent="Oops, Lets try another question";
+    feedback.className="quiz-feedback incorrect-text";
+  }
+  document.getElementById("quizExplanation").textContent=q.explanation||"";
+  document.getElementById("quizAction").textContent=
+    quizIndex===quizQuestions.length-1?"Finish Quiz":"Next Question";
+}
+function finishQuiz(){
+  const data=userData();
+  data.quizzes=(data.quizzes||0)+1;
+  data.points=(data.points||0)+quizScore;
+  saveUserData(data);
+  updateDashboard();
+  document.getElementById("quizArea").innerHTML=`
+    <div class="card">
+      <h2>Quiz Completed!</h2>
+      <h3>Your Score: ${quizScore} / ${quizQuestions.length}</h3>
+      <button class="primary-btn" onclick="quizTool()">Try Another Quiz</button>
+    </div>
+  `;
 }
 
-async function questionToolWithDetails(className,subject,chapter,type) {
-  const content=setToolContent("Chapter Questions","Generate practice questions from your selected textbook chapter.");
-
-  const output=makeElement("div","","card tool-output");
-
-  const button=makeButton("Generate Questions",async()=>{
-    await runAI(
-      button,
-      output,
-      "Generate "+type+" for Class "+className+", "+subject+
-      ", chapter "+chapter+". Include answers and explanations.",
-      "questions"
-    );
-  });
-
-  content.append(button,output);
+/* TEXTBOOKS */
+function textbooksTool(){
+  openTool("NCTB Textbooks",`
+    <div class="card">
+      <label>Class</label>
+      <select id="bookClass" onchange="updateBookVersions()">${classOptions()}</select>
+      <label>Version</label>
+      <select id="bookVersion">
+        <option value="Bangla">Bangla Version</option>
+        <option value="English">English Version</option>
+      </select>
+      <label>Book</label>
+      <select id="bookSubject">${subjectOptions()}</select>
+      <button class="primary-btn" onclick="findBook()">Find Textbook</button>
+    </div>
+    <div id="bookResult"></div>
+  `);
+}
+function updateBookVersions(){}
+function findBook(){
+  const cls=document.getElementById("bookClass").value;
+  const version=document.getElementById("bookVersion").value;
+  const book=document.getElementById("bookSubject").value;
+  const query=encodeURIComponent(`NCTB Class ${cls} ${version} ${book} textbook PDF Bangladesh`);
+  document.getElementById("bookResult").innerHTML=`
+    <div class="card">
+      <div class="book-cover">${escapeHTML(book)}</div>
+      <h3>Class ${cls} — ${escapeHTML(book)}</h3>
+      <p>${version} Version</p>
+      <a href="https://www.google.com/search?q=${query}" target="_blank" rel="noopener">
+        Search for the official textbook PDF
+      </a>
+      <p class="muted">Check that the PDF is from the official NCTB source and matches your selected class and version.</p>
+    </div>
+  `;
 }
 
-function mcqTool() {
-  questionTool("MCQ");
+/* HOMEWORK HELP */
+function homeworkTool(){
+  openTool("Homework Help",`
+    <div class="card">
+      <label>Your question</label>
+      <textarea id="homeworkInput" rows="5" placeholder="Write your homework question..."></textarea>
+      <button class="primary-btn" onclick="homeworkGenerate()">Generate</button>
+    </div>
+    <div class="card output" id="homeworkOutput"></div>
+  `);
+}
+async function homeworkGenerate(){
+  const prompt=document.getElementById("homeworkInput").value.trim();
+  if(!prompt)return;
+  const out=document.getElementById("homeworkOutput");
+  out.textContent="Working...";
+  try{out.textContent=await askAI("Help me understand and solve this school homework step by step: "+prompt,"homework");addPoints(1);}
+  catch(e){out.textContent="AI Connection Error: "+e.message;}
+}
+
+/* STUDY BUDDY */
+function studyBuddyTool(){
+  openTool("Study Buddy",`
+    <div class="card">
+      <label>Ask your Study Buddy</label>
+      <textarea id="buddyInput" rows="4" placeholder="Ask anything about your studies..."></textarea>
+      <button class="primary-btn" onclick="buddyGenerate()">Send</button>
+    </div>
+    <div class="card output" id="buddyOutput"></div>
+  `);
+}
+async function buddyGenerate(){
+  const prompt=document.getElementById("buddyInput").value.trim();
+  if(!prompt)return;
+  const out=document.getElementById("buddyOutput");
+  out.textContent="Thinking...";
+  try{out.textContent=await askAI(prompt,"study");addPoints(1);}
+  catch(e){out.textContent="AI Connection Error: "+e.message;}
 }
 
 /* NOTES */
-
-function notesTool() {
-  const content=setToolContent("My Notes","Create, edit and save your study notes.");
-
-  const title=makeInput("Note title");
-  const body=makeInput("Write your notes...","textarea");
-  const list=makeElement("div");
-
-  function renderNotes() {
-    list.innerHTML="";
-    const notes=readData(STORAGE.notes,[]);
-
-    notes.forEach((note,index)=>{
-      const card=makeElement("div","","card");
-      card.style.marginTop="12px";
-
-      card.append(
-        makeElement("h3",note.title),
-        makeElement("p",note.body,"muted")
-      );
-
-      card.append(
-        makeButton("Edit",()=>{
-          title.value=note.title;
-          body.value=note.body;
-          notes.splice(index,1);
-          saveData(STORAGE.notes,notes);
-          renderNotes();
-        },true),
-
-        makeButton("Delete",()=>{
-          notes.splice(index,1);
-          saveData(STORAGE.notes,notes);
-          renderNotes();
-        })
-      );
-
-      list.appendChild(card);
-    });
-  }
-
-  const save=makeButton("Save Note",()=>{
-    if(!title.value.trim()||!body.value.trim()) {
-      alert("Enter a title and note.");
-      return;
-    }
-
-    const notes=readData(STORAGE.notes,[]);
-
-    notes.push({
-      title:title.value.trim(),
-      body:body.value.trim()
-    });
-
-    saveData(STORAGE.notes,notes);
-    title.value="";
-    body.value="";
-    renderNotes();
-  });
-
-  content.append(title,body,save,list);
-  renderNotes();
+function notesTool(){
+  const notes=localStorage.getItem("easyXM_notes")||"";
+  openTool("Notes",`
+    <div class="card">
+      <label>Your Notes</label>
+      <textarea id="notesInput" rows="12" placeholder="Write your notes here...">${escapeHTML(notes)}</textarea>
+      <button class="primary-btn" onclick="saveNotes()">Save Notes</button>
+      <p id="notesMessage" class="muted"></p>
+    </div>
+  `);
+}
+function saveNotes(){
+  localStorage.setItem("easyXM_notes",document.getElementById("notesInput").value);
+  document.getElementById("notesMessage").textContent="Notes saved.";
 }
 
-/* QUIZZES */
-
-function quizTool() {
-  const content=setToolContent("AI Chapter Quiz","Create a quiz from your selected chapter.");
-
-  const classSelect=document.createElement("select");
-
-  for(let i=6;i<=10;i++) {
-    const option=makeElement("option","Class "+i);
-    option.value=i;
-    classSelect.appendChild(option);
-  }
-
-  const subject=document.createElement("select");
-
-  textbookSubjects.forEach(item=>{
-    const option=makeElement("option",item);
-    option.value=item;
-    subject.appendChild(option);
-  });
-
-  const chapter=makeInput("Enter chapter");
-
-  const count=document.createElement("select");
-
-  [5,10,15,20].forEach(number=>{
-    const option=makeElement("option",number+" Questions");
-    option.value=number;
-    count.appendChild(option);
-  });
-
-  const output=makeElement("div","","card tool-output");
-  output.style.marginTop="18px";
-
-  const button=makeButton("Generate Quiz",async()=>{
-    button.disabled=true;
-    button.textContent="Generating...";
-    output.textContent="Preparing your quiz...";
-
-    try {
-      const reply=await askGemini(
-        "Create exactly "+count.value+
-        " multiple-choice questions for Class "+classSelect.value+
-        ", subject "+subject.value+", chapter "+chapter.value+
-        ". Return ONLY valid JSON in this format: "+
-        '{"questions":[{"question":"Question","answers":["A","B","C","D"],"correct":0,"explanation":"Explanation"}]}.',
-        "quiz"
-      );
-
-      const cleaned=reply.replace(/```json/gi,"").replace(/```/g,"").trim();
-      const start=cleaned.indexOf("{");
-      const end=cleaned.lastIndexOf("}");
-
-      if(start===-1||end===-1) throw new Error("Invalid quiz format.");
-
-      const data=JSON.parse(cleaned.slice(start,end+1));
-
-      if(!Array.isArray(data.questions)||!data.questions.length) {
-        throw new Error("No questions returned.");
-      }
-
-      startInteractiveQuiz(data.questions,output);
-
-    } catch(error) {
-      console.error(error);
-      output.textContent="Quiz could not be generated. Check the AI connection and try again.";
-    } finally {
-      button.disabled=false;
-      button.textContent="Generate Quiz";
-    }
-  });
-
-  content.append(
-    makeElement("h3","Class"),classSelect,
-    makeElement("h3","Subject"),subject,
-    makeElement("h3","Chapter"),chapter,
-    makeElement("h3","Number of Questions"),count,
-    button,output
-  );
+/* CHAPTER QUESTIONS IN SEPARATE TYPES */
+function examTool(){
+  openTool("Exam Preparation",`
+    <div class="card">
+      <p>Choose the question type you want to practise.</p>
+      <button class="secondary-btn" onclick="questionTool('MCQ')">MCQ</button>
+      <button class="secondary-btn" onclick="questionTool('CQ')">CQ</button>
+      <button class="secondary-btn" onclick="questionTool('SQ')">SQ</button>
+    </div>
+  `);
 }
 
-function startInteractiveQuiz(questions,output) {
-  let index=0;
-  let score=0;
-  let answered=false;
-
-  function renderQuestion() {
-    output.innerHTML="";
-    answered=false;
-
-    if(index>=questions.length) {
-      output.append(
-        makeElement("h2","Quiz Completed"),
-        makeElement("h3","Your Score: "+score+" / "+questions.length)
-      );
-
-      const progress=getProgress();
-      progress.quizzes++;
-      saveData(STORAGE.progress,progress);
-
-      addPoints(score*2);
-      refreshDashboard();
-
-      const history=readData(STORAGE.history,[]);
-      history.push({
-        score,
-        total:questions.length,
-        date:new Date().toLocaleDateString()
-      });
-
-      saveData(STORAGE.history,history);
-      return;
-    }
-
-    const q=questions[index];
-
-    output.append(
-      makeElement("p","Question "+(index+1)+" of "+questions.length,"muted"),
-      makeElement("h3",q.question)
-    );
-
-    const options=makeElement("div");
-
-    q.answers.forEach((answer,answerIndex)=>{
-      const label=document.createElement("label");
-
-      label.style.display="block";
-      label.style.padding="12px";
-      label.style.margin="9px 0";
-      label.style.border="1px solid var(--border)";
-      label.style.borderRadius="12px";
-      label.style.cursor="pointer";
-
-      const radio=document.createElement("input");
-      radio.type="radio";
-      radio.name="aiQuizAnswer";
-      radio.value=answerIndex;
-      radio.style.width="auto";
-      radio.style.margin="0 10px 0 0";
-
-      label.append(radio,document.createTextNode(answer));
-      options.appendChild(label);
-    });
-
-    const feedback=makeElement("p","");
-    feedback.style.marginTop="14px";
-
-    const submit=makeButton("Submit Answer",()=>{
-      if(answered) return;
-
-      const selected=output.querySelector('input[name="aiQuizAnswer"]:checked');
-
-      if(!selected) {
-        feedback.textContent="Select an answer first.";
-        return;
-      }
-
-      answered=true;
-
-      const isCorrect=Number(selected.value)===Number(q.correct);
-      if(isCorrect) score++;
-
-      feedback.textContent=
-        (isCorrect?"Correct! ":"Not quite. ")+
-        (q.explanation||"Review the correct answer.");
-
-      submit.textContent="Next Question";
-
-      submit.onclick=()=>{
-        index++;
-        renderQuestion();
-      };
-    });
-
-    output.append(options,submit,feedback);
-  }
-
-  renderQuestion();
-}
-
-/* EXAM CENTRE */
-
-function examTool() {
-  const content=setToolContent("Exam Centre","Create a chapter-based practice examination.");
-
-  const subject=makeInput("Enter subject");
-  const chapters=makeInput("Enter chapter numbers");
-  const marks=document.createElement("select");
-
-  [20,30,50,100].forEach(number=>{
-    const option=makeElement("option",number+" Marks");
-    option.value=number;
-    marks.appendChild(option);
-  });
-
-  const output=makeElement("div","","card tool-output");
-  output.style.marginTop="18px";
-
-  const button=makeButton("Create Exam",()=>{
-    runAI(
-      button,
-      output,
-      "Create a "+marks.value+"-mark practice examination for "+
-      subject.value+", chapters "+chapters.value+
-      ". Include CQ, SQ and MCQ, with marks and a separate answer key.",
-      "exam"
-    );
-  });
-
-  content.append(subject,chapters,marks,button,output);
-}
-
-/* TOOL CONNECTIONS */
-
-function openTool(tool) {
-  const actions={
-    "Homework Help":homeworkHelp,
-    "Study Buddy":studyBuddy,
-    "CQ":()=>questionTool("CQ"),
-    "SQ":()=>questionTool("SQ"),
-    "MCQ":mcqTool,
-    "Quizzes":quizTool,
-    "Exam":examTool,
-    "NCTB Books":nctbSearch,
-    "Notes":notesTool
-  };
-
-  if(actions[tool]) {
-    actions[tool]();
-  } else {
-    setToolContent(tool,"This learning workspace is not available yet.");
-  }
-}
-
-/* SETTINGS RESTORE */
-
-function restoreSettings() {
-  const language=localStorage.getItem(STORAGE.language);
-  const select=document.getElementById("languageSelect");
-
-  if(language&&select) select.value=language;
-
-  loadTheme();
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[char]);
 }
 
 /* STARTUP */
-
-function startEasyXM() {
-  restoreSettings();
-
-  const user=getCurrentUser();
-
-  if(user) {
+(function(){
+  const savedTheme=localStorage.getItem("easyXM_theme")||"light";
+  document.getElementById("themeSelect").value=savedTheme;
+  changeTheme(savedTheme);
+  if(currentUser&&getUsers()[currentUser]){
     enterApp();
-  } else {
+  }else{
+    localStorage.removeItem("easyXM_currentUser");
     document.getElementById("loginPage").classList.add("active");
-    document.getElementById("appPage").classList.remove("active");
   }
-}
-
-startEasyXM();
-
+})();
 </script>
-
 </body>
 </html>
-
