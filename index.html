@@ -378,31 +378,55 @@ const subjects = [
   "Islam and Moral Education"
 ];
 
+
+/* AUTHENTICATION SYSTEM */
+
 function getUsers(){
-  return JSON.parse(localStorage.getItem("easyXM_users") || "{}");
+  try{
+    const saved=localStorage.getItem("easyXM_users");
+    const users=saved?JSON.parse(saved):{};
+    return users && typeof users==="object" && !Array.isArray(users)
+      ? users : {};
+  }catch(error){
+    return {};
+  }
 }
+
 function saveUsers(users){
   localStorage.setItem("easyXM_users",JSON.stringify(users));
+
+  const check=JSON.parse(localStorage.getItem("easyXM_users")||"{}");
+
+  if(JSON.stringify(check)!==JSON.stringify(users)){
+    throw new Error("Account could not be saved.");
+  }
 }
+
 function userData(){
   const users=getUsers();
-  return users[currentUser] || {points:0,quizzes:0,streak:0};
+  return users[currentUser]||{points:0,quizzes:0,streak:0};
 }
+
 function saveUserData(data){
   const users=getUsers();
   users[currentUser]=data;
   saveUsers(users);
 }
+
 function addPoints(amount){
   const data=userData();
   data.points=(data.points||0)+amount;
   saveUserData(data);
   updateDashboard();
 }
+
 function updateDashboard(){
   if(!currentUser)return;
   const data=userData();
-  document.getElementById("greeting").textContent="Hello, "+(currentUser.split("@")[0])+"!";
+
+  document.getElementById("greeting").textContent=
+    "Hello, "+currentUser.split("@")[0]+"!";
+
   document.getElementById("points").textContent=data.points||0;
   document.getElementById("quizCount").textContent=data.quizzes||0;
   document.getElementById("streak").textContent=data.streak||0;
@@ -411,7 +435,6 @@ function updateDashboard(){
   document.getElementById("rewardPoints").textContent=data.points||0;
 }
 
-
 function registerUser(){
   const email=document.getElementById("loginEmail").value.trim().toLowerCase();
   const password=document.getElementById("loginPassword").value;
@@ -419,11 +442,6 @@ function registerUser(){
 
   if(!email||!password){
     message.textContent="Enter your email and password.";
-    return;
-  }
-
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-    message.textContent="Please enter a valid email address.";
     return;
   }
 
@@ -449,24 +467,43 @@ function registerUser(){
 
     saveUsers(users);
 
+    const savedUsers=getUsers();
+
+    if(!savedUsers[email]||savedUsers[email].password!==password){
+      throw new Error("Account verification failed.");
+    }
+
     message.textContent="Account created successfully! You can now log in.";
+
   }catch(error){
-    message.textContent="Unable to create account. Please try again.";
+    message.textContent="Account creation failed: "+error.message;
   }
 }
 
 document.getElementById("loginForm").addEventListener("submit",function(e){
   e.preventDefault();
+
   const email=document.getElementById("loginEmail").value.trim().toLowerCase();
   const password=document.getElementById("loginPassword").value;
-  const users=getUsers();
-  if(!users[email]||users[email].password!==password){
-    document.getElementById("loginMessage").textContent="Incorrect email or password.";
-    return;
+  const message=document.getElementById("loginMessage");
+
+  try{
+    const users=getUsers();
+    const user=users[email];
+
+    if(!user||user.password!==password){
+      message.textContent="Incorrect email or password.";
+      return;
+    }
+
+    currentUser=email;
+    localStorage.setItem("easyXM_currentUser",email);
+
+    enterApp();
+
+  }catch(error){
+    message.textContent="Login error: "+error.message;
   }
-  currentUser=email;
-  localStorage.setItem("easyXM_currentUser",email);
-  enterApp();
 });
 
 function enterApp(){
@@ -475,12 +512,15 @@ function enterApp(){
   updateDashboard();
   goHome();
 }
+
 function logout(){
   localStorage.removeItem("easyXM_currentUser");
   currentUser=null;
+
   document.getElementById("appPage").classList.remove("active");
   document.getElementById("loginPage").classList.add("active");
 }
+
 function showPage(id,button){
   document.querySelectorAll(".subpage").forEach(p=>p.classList.add("hidden"));
   document.getElementById(id).classList.remove("hidden");
